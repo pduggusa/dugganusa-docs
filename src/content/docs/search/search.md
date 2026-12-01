@@ -52,7 +52,10 @@ Which indexes are searched:
 
 - With `indexes`, the ones you name, if your plan includes them.
 - Without `indexes`, a query that looks like an indicator (an IP, CIDR, hash, CVE id, a single domain name, or a threat keyword such as `c2` or `ransomware`) is searched in `iocs`, `blocked` and `pulses`.
-- Without `indexes`, any other query is searched across every index your plan includes.
+- Without `indexes`, any other query is searched across the threat-intelligence indexes your plan includes. The public-document archives (`epstein_files`, `the_finders`, `bishop_accountability`, `paranormal`, `uap_files`, `icij_offshore`, `icij_relationships`) are searched only when you name them.
+- Archives and threat-intelligence indexes are never searched together. Naming both in one request returns `400` with the two lists, so make two calls. This keeps archive documents from ranking among threat results.
+- A response says which corpus answered in `data.domain` (`security` or `archive`). A search with no `indexes` also carries `data.scope_note`.
+- A security search with zero hits carries `data.zero_hits_note`: zero means we hold no record of that exact value, not that it is safe. For a bare IP it also runs the range lookup that enrichment uses and reports `data.coverage` (for example, the address sits inside a Spamhaus DROP range we carry). That is block coverage, not a detection.
 
 A bare IPv4 address or CVE id is matched as an exact phrase, so `185.39.19.176` returns records for that address rather than every record containing `185`.
 
@@ -282,7 +285,7 @@ The listing includes indexes that are not searchable by customers.
 
 Customer indexes on Pro and Enterprise include `iocs`, `blocked`, `block_events`, `pulses`, `content`, `blog`, `cisa_kev`, `adversaries`, `phishing`, `tor_relays`, `mcp_servers`, `mcp_findings`, `mcp_dependencies`, `oz_decisions`, `isp_reputations`, `precursor_history`, `paranormal`, `uap_files`, `epstein_files`, `the_finders`, `bishop_accountability`, `icij_offshore` and `icij_relationships`.
 
-On Free and Shield, a search without `indexes` covers all six included indexes. Naming two or more indexes in one request returns `403 Cross-index search restricted`; name one at a time.
+On Free and Shield, a search without `indexes` covers the included threat-intelligence indexes (`iocs`, `blocked`, `pulses`, `content`); name `epstein_files` or `the_finders` to search those archives. Naming two or more indexes in one request returns `403 Cross-index search restricted`; name one at a time.
 
 Every keyed search counts as one query against your daily quota. See [Plans](/account/plans/).
 

@@ -5,6 +5,8 @@ sidebar:
   order: 1
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
 Jeevesus is a remote MCP server over the same corpus as the API: indicators, CISA KEV, threat-actor profiles, the malicious-package deny-list and our research posts. It is read-only.
 
 | | |
@@ -16,7 +18,20 @@ Jeevesus is a remote MCP server over the same corpus as the API: indicators, CIS
 
 ## Add it to a client
 
-**Claude Code** (`.mcp.json` in your project):
+Every tool works without a key, at the anonymous limits. A free key ([register](https://analytics.dugganusa.com/stix/register)) raises the limits; Pro and Enterprise keys also get `correlate`'s neighbor rows. Send the key only as an `Authorization: Bearer` header, never in a URL. Replace `dugusa_YOUR_KEY` below, or drop the header to run anonymously.
+
+These snippets match the `install` block the server publishes at [`/api/v1/mcp`](https://analytics.dugganusa.com/api/v1/mcp), which machines can read directly.
+
+<Tabs syncKey="mcp-client">
+<TabItem label="Claude Code">
+
+Run once in your project:
+
+```sh
+claude mcp add --transport http dugganusa https://analytics.dugganusa.com/api/v1/mcp --header "Authorization: Bearer dugusa_YOUR_KEY"
+```
+
+Or add it to `.mcp.json` in the project root:
 
 ```json
 {
@@ -30,7 +45,74 @@ Jeevesus is a remote MCP server over the same corpus as the API: indicators, CIS
 }
 ```
 
-**Cursor** (`~/.cursor/mcp.json`) and **Claude Desktop** take the same `url` and `headers`. **VS Code**: see the `mcp.json` example in the [VS Code docs for MCP servers](https://code.visualstudio.com/docs/copilot/chat/mcp-servers) and use the URL above. **Microsoft Foundry**: Add tools, remote MCP server, same URL.
+</TabItem>
+<TabItem label="Claude Desktop">
+
+**Without a key:** Settings > Connectors > Add custom connector, and paste `https://analytics.dugganusa.com/api/v1/mcp`.
+
+**With a key:** `claude_desktop_config.json` starts local servers, so it cannot take a remote URL with a header directly. Bridge it with [mcp-remote](https://www.npmjs.com/package/mcp-remote) (needs Node.js). Edit `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) or `%APPDATA%\Claude\claude_desktop_config.json` (Windows), then restart Claude Desktop:
+
+```json
+{
+  "mcpServers": {
+    "dugganusa": {
+      "command": "npx",
+      "args": [
+        "-y", "mcp-remote@0.17.2",
+        "https://analytics.dugganusa.com/api/v1/mcp",
+        "--header", "Authorization:${DUGGANUSA_AUTH}"
+      ],
+      "env": { "DUGGANUSA_AUTH": "Bearer dugusa_YOUR_KEY" }
+    }
+  }
+}
+```
+
+The header value is passed through an environment variable so the space in `Bearer <key>` survives on every platform. The version is pinned; check a newer one with [check-package](/agents/check-package/) before you bump it.
+
+</TabItem>
+<TabItem label="Cursor">
+
+Add to `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project):
+
+```json
+{
+  "mcpServers": {
+    "dugganusa": {
+      "url": "https://analytics.dugganusa.com/api/v1/mcp",
+      "headers": { "Authorization": "Bearer dugusa_YOUR_KEY" }
+    }
+  }
+}
+```
+
+</TabItem>
+<TabItem label="VS Code">
+
+Add to `.vscode/mcp.json`. VS Code prompts for the key once and stores it:
+
+```json
+{
+  "inputs": [
+    { "type": "promptString", "id": "dugganusa-key", "description": "DugganUSA API key", "password": true }
+  ],
+  "servers": {
+    "dugganusa": {
+      "type": "http",
+      "url": "https://analytics.dugganusa.com/api/v1/mcp",
+      "headers": { "Authorization": "Bearer ${input:dugganusa-key}" }
+    }
+  }
+}
+```
+
+</TabItem>
+<TabItem label="Other">
+
+**Microsoft Foundry:** Add tools, remote MCP server, and use `https://analytics.dugganusa.com/api/v1/mcp`. Any client that speaks Streamable HTTP takes the same URL and, optionally, the same `Authorization` header.
+
+</TabItem>
+</Tabs>
 
 ## Tools
 
@@ -39,11 +121,13 @@ Jeevesus is a remote MCP server over the same corpus as the API: indicators, CIS
 | `search` | Free-text search across indicators, KEV, actors and research |
 | `enrich-ioc` | Everything we hold on one IP, domain, URL or hash, with sources |
 | `correlate` | For an IP or domain: do we hold it (exact), and what sits next to it (same /24 or same registrable domain, with a real count and a summary of what the neighbors are). Pro and Enterprise keys also get the neighbor rows |
-| `check-package` | Is this npm or PyPI package, at this version, safe to install? See [check-package](/agents/check-package/) |
+| `check-package` | Is this package, at this version, on our deny-list or carrying known vulnerabilities? Without a version, the answer is `unknown`. See [check-package](/agents/check-package/) |
 | `kev-vendor-risk` | Where confirmed exploitation concentrates for a vendor or product |
 | `kev-exploitation-stickiness` | How long exploitation of a KEV entry keeps going |
 | `stix-feed-summary` | What is in the feed right now |
 | `ai-model-price` | Current published price per million tokens for a model, with source |
+| `check-workflow` | Does this GitHub Actions workflow let untrusted input reach a shell (script injection)? |
+| `check-repo` | Does a stranger's repository run code when you open or install it (run-on-open and install-time lures)? |
 
 ## Correlate: held versus near
 

@@ -1,6 +1,6 @@
 ---
 title: check-package
-description: Ask before you install. A block, review or allow verdict for one npm or PyPI package and version.
+description: Ask before you install. A block, review, allow or unknown verdict for one package and version.
 sidebar:
   order: 3
 ---
@@ -30,8 +30,9 @@ One call before `npm install` or `pip install`. Available as an MCP tool on [Jee
 | `block` | The package (or this version) is on the malicious-package deny-list, or its registry reputation looks like a staging package | Refuse to install and say why |
 | `review` | Not malicious, but this version has published vulnerabilities, or sits below a security fix shipped without an advisory, or reputation is unusual | Prefer a fixed version; ask a person |
 | `allow` | No evidence against it today | Install; still pin the version |
+| `unknown` | Not on the deny-list, but the known-vulnerability check did not run: no version was given (`unknown_because: no_version_supplied`) or the lookup did not complete (`vuln_lookup_incomplete`) | Not a pass. Re-run with the exact version, or retry; ask a person if it stays unknown |
 
-**Always pass `version`.** Without it, only the name is checked: version-scoped entries and known vulnerabilities cannot be evaluated.
+**Always pass `version`.** Without it, only the name is checked: version-scoped entries and known vulnerabilities cannot be evaluated, so the verdict is `unknown` (never `allow`).
 
 ## What it checks
 
