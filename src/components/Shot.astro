@@ -1,0 +1,29 @@
+---
+// A screenshot slot. If public/img/siem/<file> exists at build time, the image renders with its caption.
+// If it does not exist yet, the page shows a plain "What you should see" note instead of a broken image.
+// Add a screenshot by copying the PNG into public/img/siem/ with the exact filename: no page edit needed.
+// Every slot is listed in SHOTLIST.md at the repo root (what to capture, what to redact).
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props { file: string; alt: string }
+const { file, alt } = Astro.props;
+const exists = fs.existsSync(path.join(process.cwd(), 'public', 'img', 'siem', file));
+const src = `/img/siem/${file}`;
+---
+
+{exists ? (
+  <figure class="shot">
+    <a href={src}><img src={src} alt={alt} loading="lazy" /></a>
+    <figcaption>{alt}</figcaption>
+  </figure>
+) : (
+  <p class="shot-pending"><strong>What you should see:</strong> {alt}</p>
+)}
+
+<style>
+  .shot { margin: 1rem 0; }
+  .shot img { border: 1px solid var(--sl-color-hairline); border-radius: 6px; max-width: 100%; height: auto; }
+  .shot figcaption { font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); margin-top: 0.35rem; }
+  .shot-pending { font-size: var(--sl-text-sm); border-left: 3px solid var(--sl-color-hairline); padding-left: 0.75rem; color: var(--sl-color-gray-2); }
+</style>

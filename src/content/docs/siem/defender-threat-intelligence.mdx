@@ -1,0 +1,106 @@
+---
+title: Our intel in Microsoft Defender
+description: Where DugganUSA indicators appear in the Microsoft Defender portal (Intel explorer, advanced hunting, workbooks), how to look one up from an alert, and how to tune what you keep with ingestion rules.
+sidebar:
+  order: 4
+---
+
+import Shot from '../../../components/Shot.astro';
+
+Once the DugganUSA feed is connected to Microsoft Sentinel and that workspace is onboarded to the Microsoft Defender portal, our indicators are ordinary threat-intelligence objects in Defender. This page shows where to find them and how to tune them. It assumes you finished [Microsoft Sentinel (Deploy to Azure)](/siem/sentinel/).
+
+| Where | What you get |
+|---|---|
+| **Threat intelligence > Intel explorer** | Browse, filter and search our indicators; read why each is listed |
+| **Intel explorer > Ingestion rules** | Drop, tag or extend indicators as they arrive |
+| **Advanced hunting** (`ThreatIntelIndicators`) | Query them and join them to your own telemetry |
+| **Microsoft Sentinel > Workbooks** | Charts of what arrived |
+
+Where they do **not** appear: Defender's entity pages (the threat-intelligence panel on an IP, domain, URL or file), Threat analytics reports and the built-in Microsoft Defender Threat Intelligence Analytics rule. Those use Microsoft's own intelligence only. Nor is DugganUSA on **Exposure management > Data connectors > External connectors**: that is Microsoft's curated list of asset and vulnerability connectors (ServiceNow, Qualys, Rapid7, Tenable, Wiz, Prisma Cloud and others), a different kind of integration. Our path in is the Sentinel data connector.
+
+## Intel explorer: browse our indicators
+
+1. Go to [security.microsoft.com](https://security.microsoft.com).
+2. In the left menu, select **Threat intelligence > Intel explorer**.
+3. Select the **Indicators** tab.
+4. Select **Add filter > Source**, and pick the connector's friendly name: **DugganUSA** if you used Deploy to Azure, or the name you typed if you set it up by hand (for example `DugganUSA-Threat-Intelligence`).
+5. Select **Apply**.
+
+<Shot file="intel-01-explorer-source-filter.png" alt="Defender portal, Threat intelligence, Intel explorer, Indicators tab, filtered to Source DugganUSA. The grid shows Value, Indicator type, Source, Tags, Confidence, Valid from and Valid until for DugganUSA indicators." />
+
+**Expected result:** a list of indicators with these columns: Value, Indicator type, Source, Tags, Created, Modified, Pattern, Threat type, Confidence, Valid from and Valid until. Confidence never exceeds 95. Indicators expire on their own: IPs and URLs after 30 days, domains 60, file hashes 120, renewed while we still list them.
+
+Viewing needs at least Microsoft Sentinel Reader on the workspace; editing an indicator (tags, expiration, confidence, revoke) needs Microsoft Sentinel Contributor.
+
+## Look up a value from an alert
+
+When an alert names an IP, domain, URL or file hash and you want to know whether, and why, DugganUSA lists it:
+
+1. Copy the value from the alert or entity page.
+2. In **Threat intelligence > Intel explorer**, paste it in the **Search** box and press Enter.
+3. Open our indicator (Source DugganUSA). Read its **Description**, **Tags** and **External references**: they say where the indicator came from, and indicators from a named campaign link the report.
+
+<Shot file="intel-02-indicator-details.png" alt="Intel explorer search for one IP address, with the DugganUSA indicator open in the details pane showing its pattern, confidence, valid until date, tags and description." />
+
+Indicators from third-party feeds we redistribute (for example abuse.ch) name that source. They are never relabeled as our own observations.
+
+The same lookup in advanced hunting (**Investigation & response > Hunting > Advanced hunting**). Replace the value with yours:
+
+```kql
+ThreatIntelIndicators
+| where ObservableValue == "203.0.113.10"
+| summarize arg_max(TimeGenerated, *) by Id
+| project SourceSystem, ObservableKey, ObservableValue, Confidence, ValidUntil, Tags,
+    Description = tostring(Data.description), References = tostring(Data.external_references)
+```
+
+## Advanced hunting: count what you hold
+
+```kql
+ThreatIntelIndicators
+| where SourceSystem has "DugganUSA"
+| summarize count() by tostring(split(ObservableKey, ':')[0])
+```
+
+One row per indicator type with a count means the feed is in. For queries that match our indicators against your devices and mail, see [Defender XDR hunting and detections](/siem/defender-xdr/).
+
+<Shot file="intel-03-advanced-hunting-count.png" alt="Advanced hunting with the count query run: a results grid of indicator types (ipv4-addr, domain-name, url, file and others) each with a count." />
+
+## Ingestion rules: keep only what you want
+
+Ingestion rules act on indicators as the connector brings them in. Use them to tag what arrives, keep indicators longer, or drop what you do not want. Common uses with our feed:
+
+- Tag everything from DugganUSA so your own rules and views can tell it apart.
+- Extend Valid until for a source you trust.
+- Drop a class of indicator you do not want. Find it in Intel explorer first and read its **Tags** column, then use that tag as the condition.
+
+Steps (this example tags everything from DugganUSA):
+
+1. In **Threat intelligence > Intel explorer**, select **Ingestion rules**.
+2. Select **Add new rule**.
+3. Give it a name, for example `DugganUSA - tag source`.
+4. Under **Conditions**, add **Source** equals your DugganUSA friendly name (`DugganUSA` if you used Deploy to Azure).
+5. Under **Actions**, choose **Add tags** and enter `dugganusa`. (The other actions are **Delete** and **Update expiration**.)
+6. Make sure the rule is **On**, then select **Save**.
+
+<Shot file="intel-04-ingestion-rule.png" alt="Ingestion rule editor with the name DugganUSA - tag source, the condition Source equals DugganUSA, and the action Add tags with the tag dugganusa." />
+
+**Expected result:** the rule appears in the Ingestion rules list. Rules take up to 15 minutes to apply and affect indicators ingested after that, not ones already stored. Ingestion rules apply to connector-ingested indicators; they do not change indicators you add by hand or through the upload API.
+
+Confidence is the other dial: every query and analytic rule on our pages has a `confidence_floor` you can raise.
+
+## Workbooks
+
+Workbooks chart what arrived over time.
+
+1. In the left menu, select **Microsoft Sentinel > Threat management > Workbooks**.
+2. Select the **Templates** tab and search **Threat Intelligence**. Microsoft's **Threat Intelligence** workbook (part of Microsoft's Threat Intelligence solution) charts indicators by source, type and age; choose source **DugganUSA** where it offers a source filter.
+3. Select it, then **Save** (pick your workspace's region) and **View saved workbook**.
+
+<Shot file="intel-05-workbook.png" alt="Microsoft's Threat Intelligence workbook in Microsoft Sentinel, showing indicator counts over time with the DugganUSA source included." />
+
+A DugganUSA workbook (active indicators by type, arrivals over time, confidence distribution and matches against your network and DNS activity) ships with our [Content hub solution](/siem/sentinel-content-hub/), which is coming soon.
+
+## Costs to know
+
+Sentinel ingestion is billed by Microsoft, including Sentinel's automatic re-write of every active indicator every 7 to 10 days. New workspaces get a 31-day trial. The DugganUSA side costs nothing on a free key polled once a day; see [Quota and polling](/siem/sentinel/#quota-and-polling).

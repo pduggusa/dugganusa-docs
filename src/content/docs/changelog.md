@@ -7,6 +7,7 @@ Corrections, including our own mistakes, are also published at [analytics.duggan
 
 ## 2026-12-02
 
+- **Microsoft Sentinel and Defender guides rewritten step by step.** [Microsoft Sentinel](/siem/sentinel/) now leads with the one-step Deploy to Azure template (exact form fields, a query that proves indicators arrived, a troubleshooting table). New pages: [Defender XDR hunting and detections](/siem/defender-xdr/), [Our intel in Microsoft Defender](/siem/defender-threat-intelligence/), and the [Sentinel Content hub solution](/siem/sentinel-content-hub/) (coming soon, pending Microsoft review).
 - **Jeevesus MCP daily allowances changed.** Without a key: 25 tool calls a day (was 50). Free key: 100 a day (was 500), counted per key rather than per address. Pro (10,000) and Enterprise (100,000) are unchanged. Claude.ai connector traffic without a key keeps a larger shared allowance while per-user sign-in is built. A used-up daily allowance now returns a readable tool result that says how to continue, instead of a bare `429`. See [Rate limits](/rate-limits/#mcp-servers).
 
 ## 2026-11-07

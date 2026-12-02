@@ -1,0 +1,85 @@
+---
+title: Sentinel Content hub solution (coming soon)
+description: The DugganUSA Threat Intelligence solution for the Microsoft Sentinel Content hub. Coming soon, pending Microsoft review; use Deploy to Azure today.
+sidebar:
+  order: 2
+  badge:
+    text: Soon
+    variant: note
+---
+
+import Shot from '../../../components/Shot.astro';
+
+:::caution[Coming soon: pending Microsoft review]
+The **DugganUSA Threat Intelligence** solution is not listed in the Microsoft Sentinel Content hub yet. Until it is, searching the Content hub for "DugganUSA" finds nothing. **To connect today, use [Deploy to Azure](/siem/sentinel/)**: it creates the same connection. This page describes the solution so you know what to expect, and we will update it when the listing is live.
+:::
+
+## What the solution adds
+
+- A data connector page, **DugganUSA Threat Intelligence (via TAXII)**, provider **DugganUSA**. It sets up the same Threat Intelligence - TAXII connection as [Deploy to Azure](/siem/sentinel/) and shows its connection status.
+- Two analytic rules: a DugganUSA IP indicator in ASIM network sessions, and a DugganUSA domain indicator in ASIM DNS activity.
+- Hunting queries, including the Defender XDR ones described in [Defender XDR hunting and detections](/siem/defender-xdr/).
+- A workbook, **DugganUSA Threat Intelligence**: active indicators by type, arrivals over time, confidence distribution, and where indicators met your network and DNS activity.
+
+The solution is community-supported: DugganUSA supports it, not Microsoft.
+
+## If you already used Deploy to Azure
+
+You do not need to do anything. When the solution is listed you can install it for the rules, hunting queries and workbook. Do **not** create a second connection from its connector page: Sentinel rejects it with `There are two connectors with different names and the same kind and context ID.` That message means you are already connected and nothing changed.
+
+## Steps (once the solution is listed)
+
+These steps are written against the Microsoft Defender portal, where Sentinel now lives. The Azure portal has the same pages under **Microsoft Sentinel**.
+
+### 1. Install the solution
+
+1. Go to [security.microsoft.com](https://security.microsoft.com).
+2. In the left menu, select **Microsoft Sentinel > Content management > Content hub**.
+3. In the search box, type `DugganUSA`.
+4. Select **DugganUSA Threat Intelligence** (provider DugganUSA), then **Install**.
+5. Wait for the status to change to **Installed**.
+
+<Shot file="contenthub-01-search-install.png" alt="Microsoft Sentinel Content hub with DugganUSA typed in the search box. The DugganUSA Threat Intelligence solution is selected and its details pane shows the provider DugganUSA and the Install button." />
+
+### 2. Open the connector
+
+1. Select **Microsoft Sentinel > Configuration > Data connectors**.
+2. In **Search by name or provider**, type `DugganUSA`.
+3. Select **DugganUSA Threat Intelligence (via TAXII)** (provider DugganUSA). In a narrow window the name is cut off as "DugganUSA Th...".
+4. In the details pane, select **Open connector page**.
+
+<Shot file="contenthub-02-data-connectors-classic.png" alt="Defender portal, Microsoft Sentinel, Configuration, Data connectors (classic page). The connector list shows a row named DugganUSA Threat Intelligence (via TAXII), truncated to DugganUSA Th..., with provider DugganUSA. A banner at the top reads Connectors is moving to Data and connectors, with a Try the new connectors page button." />
+
+**If you see the banner "Connectors is moving to Data & connectors":** Microsoft is replacing this page. Either page works. To use the new one, select **Try the new connectors page**, search `DugganUSA`, and open the same connector from there.
+
+<Shot file="contenthub-03-data-connectors-new.png" alt="The new Data and connectors page in the Defender portal, searched for DugganUSA, showing the DugganUSA Threat Intelligence (via TAXII) connector by DugganUSA." />
+
+### 3. Connect
+
+On the connector page you have two choices:
+
+- **Deploy to Azure** (recommended): select the button and fill in the same form as [step 3 of the Sentinel guide](/siem/sentinel/#step-3-fill-in-the-form): resource group, workspace **name** (not a display name), API key, **OnceADay** polling on a free key, and the default 7-day import. Then **Review + create**, **Create**.
+- **By hand**: the page lists the values to enter in Microsoft's **Threat Intelligence - TAXII** connector. They are the same values as [Set it up by hand](/siem/sentinel/#set-it-up-by-hand-instead).
+
+<Shot file="contenthub-04-connector-page.png" alt="The DugganUSA Threat Intelligence (via TAXII) connector page: description on the left, connection status and the Deploy to Azure button with the manual TAXII values on the right." />
+
+### 4. Verify
+
+Run the verification query from [step 5 of the Sentinel guide](/siem/sentinel/#step-5-verify-that-indicators-arrived):
+
+```kql
+ThreatIntelIndicators
+| where SourceSystem has "DugganUSA"
+| summarize count() by tostring(split(ObservableKey, ':')[0])
+```
+
+Rows with counts mean indicators are arriving. The connector page's status turns to connected once indicators have arrived in the last 7 days.
+
+### 5. Turn on the analytic rules and open the workbook
+
+1. **Microsoft Sentinel > Configuration > Analytics > Rule templates**, search `DugganUSA`, select each rule, then **Create rule** and keep the defaults unless you want a different confidence threshold.
+2. **Microsoft Sentinel > Threat management > Workbooks > Templates**, search `DugganUSA`, select **DugganUSA Threat Intelligence**, then **Save** and **View saved workbook**.
+
+## Troubleshooting
+
+The errors are the same as for Deploy to Azure: see the [Sentinel troubleshooting table](/siem/sentinel/#troubleshooting) for `ResourceNotFound`, the duplicate-connector message, `401`, `429`, and zero indicators after 24 hours.

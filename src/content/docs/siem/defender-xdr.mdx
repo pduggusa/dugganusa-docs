@@ -1,0 +1,397 @@
+---
+title: Defender XDR hunting and detections
+description: Hunt for DugganUSA indicators across endpoint and email data in Microsoft Defender XDR advanced hunting, turn the hunts into custom detection rules, and what is coming for Defender for Endpoint custom indicators.
+sidebar:
+  order: 3
+---
+
+import Shot from '../../../components/Shot.astro';
+
+Once our indicators are in your Sentinel workspace, Microsoft Defender XDR can match them against what your devices and mailboxes actually did. This page covers three things:
+
+1. **Advanced hunting:** paste a query, see which devices or messages touched a DugganUSA indicator.
+2. **Custom detection rules:** turn a hunt into an hourly alert in your incident queue.
+3. **Defender for Endpoint custom indicators** (alert or block on devices without Sentinel): coming soon.
+
+Everything runs in your tenant. Your Microsoft credentials never reach us, and nothing about your devices or mail is sent to DugganUSA.
+
+:::note[Where DugganUSA is not]
+The Defender portal page **Exposure management > Data connectors > External connectors** (ServiceNow, Qualys, Rapid7, Tenable, Wiz, Prisma Cloud and others) is a Microsoft-curated list of asset and vulnerability connectors. DugganUSA is not on it and does not need to be. Our intelligence comes in through **Microsoft Sentinel** (the TAXII connector), which is what this page builds on.
+:::
+
+## Before you start
+
+| You need | Why | How to check |
+|---|---|---|
+| The DugganUSA feed in Sentinel | Every query here reads `ThreatIntelIndicators` | Follow [Microsoft Sentinel (Deploy to Azure)](/siem/sentinel/) and run its step 5 query |
+| That Sentinel workspace connected to the Defender portal | Sentinel tables only appear in Defender's advanced hunting once the workspace is onboarded | In [security.microsoft.com](https://security.microsoft.com), the left menu has a **Microsoft Sentinel** section. If not, connect the workspace under **Setup & configuration > Settings > Microsoft Sentinel** (older menus: **System > Settings**) |
+| Defender for Endpoint **Plan 2** (or Microsoft 365 E5) | Device tables (`DeviceNetworkEvents`, `DeviceFileEvents`, `DeviceProcessEvents`) and custom detections on them. Plan 1, Defender for Business and Microsoft 365 Business Premium do not include advanced hunting | **Investigation & response > Hunting > Advanced hunting** opens and its schema lists `DeviceNetworkEvents` |
+| Defender for Office 365 (for the email query) | `EmailEvents`, `EmailUrlInfo`; click data (`UrlClickEvents`) needs Safe Links, so Plan 1 or 2 | The schema lists `EmailEvents` |
+| Microsoft Sentinel Contributor | Creating a custom detection that reads a Sentinel table | Your role assignments on the workspace |
+
+The queries add **no** DugganUSA API calls: they read what the connector already imported, so they cost nothing against your key's quota.
+
+## Part 1: Hunt in advanced hunting
+
+### Run a query
+
+1. Go to [security.microsoft.com](https://security.microsoft.com).
+2. In the left menu, select **Investigation & response > Hunting > Advanced hunting**.
+3. Select **+** to open a new query tab, and switch the editor to **Query mode** if it shows the guided builder.
+4. Copy one of the queries below and paste it into the editor.
+5. Set the time range picker to **Last 24 hours** (the queries also set their own `lookback`).
+6. Select **Run query**.
+
+<Shot file="defender-01-advanced-hunting.png" alt="Defender portal, Advanced hunting, Query mode. The DugganUSA IP connections query is pasted in the editor, the time range is Last 24 hours, and the Run query button is highlighted." />
+
+**Expected result:** a results grid. **No results is the normal, good outcome**: it means none of your devices connected to an active DugganUSA indicator at confidence 80 or higher in the last day. To prove the query itself works, run the feed-health query first; it should always return rows.
+
+<Shot file="defender-02-hunting-results.png" alt="Advanced hunting results for the feed-health query: one row per indicator type with Active, ActiveAtFloor, MedianConfidence, LastTaxiiWrite and HoursSinceLastTaxiiWrite columns." />
+
+Each query has three settings at the top you can change:
+
+- `confidence_floor` (default `80`): lower it for broader coverage, raise it for fewer, surer matches. Our confidence never exceeds 95.
+- `lookback` (default `1d`): how far back to search your telemetry.
+- `dugganusa_identity`: our STIX identity, used so the query still works if you named the connector without "DugganUSA". Leave it.
+
+These queries pass a syntax and schema check against Microsoft's table definitions. The feed-health query reads only `ThreatIntelIndicators`, which we have queried in our own workspace. The device and email queries had not yet been run against live device and mail telemetry as of 2026-12-02; if one errors in your tenant, tell us at butterbot@dugganusa.com.
+
+### The queries
+
+| Query | Finds | Tables | Needs |
+|---|---|---|---|
+| Feed health | Is the feed arriving; active indicators by type; what expires in 7 days | `ThreatIntelIndicators` | Sentinel only |
+| IP connections | Devices that connected to, or accepted a connection from, a DugganUSA IP | `DeviceNetworkEvents` | MDE P2 |
+| Domains and URLs | Devices that reached a DugganUSA domain (or a subdomain of it) or URL | `DeviceNetworkEvents` | MDE P2 |
+| File hashes | Files written or processes run matching a DugganUSA SHA-256, SHA-1 or MD5 | `DeviceFileEvents`, `DeviceProcessEvents` | MDE P2 |
+| Email and clicks | Mail carrying a DugganUSA URL or domain, or sent from a DugganUSA domain or IP, and who clicked | `EmailEvents`, `EmailUrlInfo`, `UrlClickEvents` | Defender for Office 365 |
+
+#### Feed health
+
+Run this first. A `HoursSinceLastTaxiiWrite` above 48 means the connector stopped polling: check your key (401) and its daily quota (429) as in the [Sentinel troubleshooting table](/siem/sentinel/#troubleshooting). `MalformedIpAsDomain` counts a known DugganUSA output defect (an IP address served as a domain indicator, about 0.3% of the collection); it should fall to 0 when our fix ships.
+
+```kql
+// DugganUSA - feed health: is the feed arriving, what is active, what expires soon, and any malformed rows.
+// Needs: Sentinel onboarded to the Defender portal with the DugganUSA TAXII feed (no Defender license needed).
+// Read it as: LastTaxiiWrite older than 2 days = the connector stopped polling (check the connector page and your
+// DugganUSA key's daily quota); Active = 0 for a type = nothing of that type at your confidence floor.
+// LastUpdateMethod "LogARepublisher" rows are Sentinel's own 7-10 day re-write, not new data from us.
+let dugganusa_identity = "identity--f4a8c3d2-1b9e-4f7a-8c2d-9e3f5b6a7c8d";
+let confidence_floor = 80;
+ThreatIntelIndicators
+| where TimeGenerated > ago(14d)
+| where SourceSystem has "DugganUSA" or tostring(Data.created_by_ref) == dugganusa_identity
+| extend FromSource = LastUpdateMethod != "LogARepublisher"
+| summarize LastSourceWrite = maxif(TimeGenerated, FromSource), arg_max(TimeGenerated, *) by Id
+| extend IndicatorType = tostring(split(ObservableKey, ":")[0])
+| extend Active = IsActive == true and IsDeleted == false and (isempty(ValidUntil) or ValidUntil > now())
+// An IP address served as a domain-name indicator is a known DugganUSA output defect: count it so you can see it go to 0.
+| extend Malformed = ObservableKey == "domain-name:value" and tostring(ObservableValue) matches regex @"^\d{1,3}(\.\d{1,3}){3}$"
+| summarize
+    Active = countif(Active),
+    ActiveAtFloor = countif(Active and Confidence >= confidence_floor),
+    NoExpiry = countif(Active and isempty(ValidUntil)),
+    ExpiringIn7d = countif(Active and isnotempty(ValidUntil) and ValidUntil < now() + 7d),
+    MedianConfidence = percentile(Confidence, 50),
+    MalformedIpAsDomain = countif(Malformed),
+    LastTaxiiWrite = max(LastSourceWrite),
+    Sources = make_set(SourceSystem, 5)
+    by IndicatorType
+| extend HoursSinceLastTaxiiWrite = datetime_diff("hour", now(), LastTaxiiWrite)
+| order by Active desc
+```
+
+#### IP connections
+
+```kql
+// DugganUSA - devices that connected to (or accepted a connection from) a DugganUSA IP indicator
+// Where: Microsoft Defender portal > Investigation & response > Hunting > Advanced hunting
+// Needs: Defender for Endpoint P2 (DeviceNetworkEvents) AND a Microsoft Sentinel workspace onboarded to the
+//        Defender portal that receives the DugganUSA TAXII feed (ThreatIntelIndicators).
+// Sentinel re-writes every unexpired indicator into ThreatIntelIndicators every 7-10 days, so a 14-day window
+// sees the whole active set, including indicators first imported months ago.
+// Output keeps Timestamp, DeviceId and ReportId per event, so it can be saved as a custom detection rule as is.
+let dugganusa_identity = "identity--f4a8c3d2-1b9e-4f7a-8c2d-9e3f5b6a7c8d";
+let confidence_floor = 80;      // your dial: raise it for fewer, surer matches
+let lookback = 1d;
+let DugganUSA_IPs =
+    ThreatIntelIndicators
+    | where TimeGenerated > ago(14d)
+    | where SourceSystem has "DugganUSA" or tostring(Data.created_by_ref) == dugganusa_identity
+    | summarize arg_max(TimeGenerated, *) by Id
+    | where IsActive == true and IsDeleted == false
+    | where isempty(ValidUntil) or ValidUntil > now()
+    | where Confidence >= confidence_floor
+    | where ObservableKey in ("ipv4-addr:value", "ipv6-addr:value")
+    | project RemoteIP = tostring(ObservableValue), Confidence,
+        IndicatorName = tostring(Data.name), IndicatorDescription = tostring(Data.description),
+        IndicatorStixId = tostring(Data.id), IndicatorTags = Tags, IndicatorValidUntil = ValidUntil
+    | summarize arg_max(Confidence, *) by RemoteIP;
+DugganUSA_IPs
+| join kind=inner (
+    DeviceNetworkEvents
+    | where Timestamp > ago(lookback)
+    | where RemoteIPType == "Public"
+    | project Timestamp, DeviceId, DeviceName, ReportId, ActionType, RemoteIP, RemotePort, RemoteUrl, LocalIP,
+        Protocol, InitiatingProcessFileName, InitiatingProcessCommandLine, InitiatingProcessAccountUpn,
+        InitiatingProcessSHA1
+  ) on RemoteIP
+| project Timestamp, DeviceId, DeviceName, ReportId, ActionType, RemoteIP, RemotePort, RemoteUrl, LocalIP, Protocol,
+    InitiatingProcessFileName, InitiatingProcessCommandLine, InitiatingProcessAccountUpn, InitiatingProcessSHA1,
+    Confidence, IndicatorName, IndicatorDescription, IndicatorStixId, IndicatorTags, IndicatorValidUntil
+| order by Confidence desc, Timestamp desc
+```
+
+#### Domains and URLs
+
+For HTTPS traffic outside Microsoft Edge, `RemoteUrl` usually holds only the host, so URL indicators match mostly on HTTP; domain indicators match either way.
+
+```kql
+// DugganUSA - devices that reached a DugganUSA domain or URL indicator (DeviceNetworkEvents.RemoteUrl)
+// Needs: Defender for Endpoint P2 + Sentinel onboarded to the Defender portal with the DugganUSA TAXII feed.
+// A domain indicator matches the exact host and its subdomains (evil.example matches a.evil.example).
+// A URL indicator matches the exact URL (case-insensitive, trailing slash ignored). For HTTPS traffic outside
+// Microsoft Edge, RemoteUrl usually holds only the host, so URL indicators match mostly on HTTP.
+let dugganusa_identity = "identity--f4a8c3d2-1b9e-4f7a-8c2d-9e3f5b6a7c8d";
+let confidence_floor = 80;
+let lookback = 1d;
+let DugganUSA =
+    ThreatIntelIndicators
+    | where TimeGenerated > ago(14d)
+    | where SourceSystem has "DugganUSA" or tostring(Data.created_by_ref) == dugganusa_identity
+    | summarize arg_max(TimeGenerated, *) by Id
+    | where IsActive == true and IsDeleted == false
+    | where isempty(ValidUntil) or ValidUntil > now()
+    | where Confidence >= confidence_floor
+    | where ObservableKey in ("domain-name:value", "url:value")
+    | extend Key = iff(ObservableKey == "url:value",
+        strcat("url|", trim_end(@"/", tolower(tostring(ObservableValue)))),
+        strcat("dom|", tolower(trim_end(@"\.", tostring(ObservableValue)))))
+    // An IP literal served as domain-name is a known DugganUSA output defect (being fixed); skip it here,
+    // the IP query covers that address.
+    | where not(Key matches regex @"^dom\|\d{1,3}(\.\d{1,3}){3}$")
+    | project Key, Confidence, IndicatorType = ObservableKey,
+        IndicatorName = tostring(Data.name), IndicatorDescription = tostring(Data.description),
+        IndicatorStixId = tostring(Data.id), IndicatorTags = Tags
+    | summarize arg_max(Confidence, *) by Key;
+let Traffic =
+    DeviceNetworkEvents
+    | where Timestamp > ago(lookback)
+    | where isnotempty(RemoteUrl)
+    | extend Host = tolower(trim_end(@"\.", tostring(parse_url(iff(RemoteUrl has "://", RemoteUrl, strcat("http://", RemoteUrl))).Host)))
+    | where isnotempty(Host)
+    | extend Labels = split(Host, ".")
+    | extend Candidates = pack_array(
+        strcat("dom|", Host),
+        strcat("dom|", strcat_array(array_slice(Labels, -2, -1), ".")),
+        strcat("dom|", strcat_array(array_slice(Labels, -3, -1), ".")),
+        strcat("dom|", strcat_array(array_slice(Labels, -4, -1), ".")),
+        strcat("url|", trim_end(@"/", tolower(RemoteUrl))))
+    | mv-expand Key = Candidates to typeof(string)
+    | distinct Timestamp, DeviceId, DeviceName, ReportId, ActionType, RemoteIP, RemotePort, RemoteUrl, Host, Key,
+        InitiatingProcessFileName, InitiatingProcessCommandLine, InitiatingProcessAccountUpn;
+DugganUSA
+| join kind=inner Traffic on Key
+| extend MatchType = case(IndicatorType == "url:value", "exact URL",
+                          Key == strcat("dom|", Host), "exact host", "parent domain")
+| summarize arg_max(Confidence, *) by ReportId, DeviceId
+| project Timestamp, DeviceId, DeviceName, ReportId, ActionType, RemoteUrl, RemoteIP, RemotePort, MatchType,
+    MatchedIndicator = substring(Key, 4), IndicatorType, Confidence, IndicatorName, IndicatorDescription,
+    IndicatorStixId, IndicatorTags, InitiatingProcessFileName, InitiatingProcessCommandLine, InitiatingProcessAccountUpn
+| order by Confidence desc, Timestamp desc
+```
+
+#### File hashes
+
+```kql
+// DugganUSA - files written or processes run whose hash is a DugganUSA file-hash indicator
+// Needs: Defender for Endpoint P2 + Sentinel onboarded to the Defender portal with the DugganUSA TAXII feed.
+// Matches SHA-256, SHA-1 and MD5. Microsoft Learn notes the SHA256 column is often empty in device tables and
+// recommends SHA1, so a SHA-256-only indicator can miss; the feed carries all three hash types where known.
+let dugganusa_identity = "identity--f4a8c3d2-1b9e-4f7a-8c2d-9e3f5b6a7c8d";
+let confidence_floor = 80;
+let lookback = 1d;
+let DugganUSA_Hashes =
+    ThreatIntelIndicators
+    | where TimeGenerated > ago(14d)
+    | where SourceSystem has "DugganUSA" or tostring(Data.created_by_ref) == dugganusa_identity
+    | summarize arg_max(TimeGenerated, *) by Id
+    | where IsActive == true and IsDeleted == false
+    | where isempty(ValidUntil) or ValidUntil > now()
+    | where Confidence >= confidence_floor
+    | where ObservableKey startswith "file:hashes"
+    | project Hash = tolower(tostring(ObservableValue)), Confidence, IndicatorName = tostring(Data.name),
+        IndicatorDescription = tostring(Data.description), IndicatorStixId = tostring(Data.id), IndicatorTags = Tags
+    | summarize arg_max(Confidence, *) by Hash;
+let FileActivity =
+    union
+        (DeviceFileEvents
+         | where Timestamp > ago(lookback)
+         | project Timestamp, DeviceId, DeviceName, ReportId, ActionType, FileName, FolderPath, SHA256, SHA1, MD5,
+             FileOriginUrl, AccountUpn = InitiatingProcessAccountUpn, InitiatingProcessFileName, Source = "DeviceFileEvents"),
+        (DeviceProcessEvents
+         | where Timestamp > ago(lookback)
+         | project Timestamp, DeviceId, DeviceName, ReportId, ActionType, FileName, FolderPath, SHA256, SHA1, MD5,
+             FileOriginUrl = "", AccountUpn, InitiatingProcessFileName, Source = "DeviceProcessEvents")
+    | extend Candidates = pack_array(tolower(SHA256), tolower(SHA1), tolower(MD5))
+    | mv-expand Hash = Candidates to typeof(string)
+    | where isnotempty(Hash);
+DugganUSA_Hashes
+| join kind=inner FileActivity on Hash
+| project Timestamp, DeviceId, DeviceName, ReportId, Source, ActionType, FileName, FolderPath, SHA256, SHA1, MD5,
+    MatchedHash = Hash, FileOriginUrl, AccountUpn, InitiatingProcessFileName, Confidence, IndicatorName,
+    IndicatorDescription, IndicatorStixId, IndicatorTags
+| order by Confidence desc, Timestamp desc
+```
+
+#### Email and clicks
+
+Needs the **Email & collaboration metadata (read)** permission in Defender. `ClickedThrough` above 0 means a recipient went past the Safe Links warning.
+
+```kql
+// DugganUSA - mail that carried a DugganUSA URL/domain indicator, came from a DugganUSA sender domain or IP,
+// and whether anyone clicked it.
+// Needs: Defender for Office 365 (EmailEvents, EmailUrlInfo; UrlClickEvents needs Safe Links, so Plan 1 or 2)
+//        + Sentinel onboarded to the Defender portal with the DugganUSA TAXII feed.
+//        Email tables need the "Email & collaboration metadata (read)" permission in Defender unified RBAC.
+// One row per message and recipient, with the click outcome (if any) folded in.
+let dugganusa_identity = "identity--f4a8c3d2-1b9e-4f7a-8c2d-9e3f5b6a7c8d";
+let confidence_floor = 80;
+let lookback = 1d;
+let DugganUSA =
+    ThreatIntelIndicators
+    | where TimeGenerated > ago(14d)
+    | where SourceSystem has "DugganUSA" or tostring(Data.created_by_ref) == dugganusa_identity
+    | summarize arg_max(TimeGenerated, *) by Id
+    | where IsActive == true and IsDeleted == false
+    | where isempty(ValidUntil) or ValidUntil > now()
+    | where Confidence >= confidence_floor
+    | where ObservableKey in ("domain-name:value", "url:value", "ipv4-addr:value")
+    | extend Key = case(
+        ObservableKey == "url:value", strcat("url|", trim_end(@"/", tolower(tostring(ObservableValue)))),
+        ObservableKey == "ipv4-addr:value", strcat("ip|", tostring(ObservableValue)),
+        strcat("dom|", tolower(trim_end(@"\.", tostring(ObservableValue)))))
+    | where not(Key matches regex @"^dom\|\d{1,3}(\.\d{1,3}){3}$")
+    | project Key, Confidence, IndicatorType = ObservableKey, IndicatorName = tostring(Data.name),
+        IndicatorDescription = tostring(Data.description), IndicatorStixId = tostring(Data.id)
+    | summarize arg_max(Confidence, *) by Key;
+let UrlHits =
+    EmailUrlInfo
+    | where Timestamp > ago(lookback)
+    | extend Candidates = pack_array(strcat("dom|", tolower(UrlDomain)), strcat("url|", trim_end(@"/", tolower(Url))))
+    | mv-expand Key = Candidates to typeof(string)
+    | join kind=inner DugganUSA on Key
+    | project NetworkMessageId, MatchedOn = strcat("URL in body: ", Url), Url, Key, Confidence, IndicatorType,
+        IndicatorName, IndicatorDescription, IndicatorStixId;
+let SenderHits =
+    EmailEvents
+    | where Timestamp > ago(lookback)
+    | extend Candidates = pack_array(strcat("dom|", tolower(SenderFromDomain)), strcat("dom|", tolower(SenderMailFromDomain)),
+        strcat("ip|", SenderIPv4))
+    | mv-expand Key = Candidates to typeof(string)
+    | join kind=inner DugganUSA on Key
+    | project NetworkMessageId, MatchedOn = strcat("Sender: ", substring(Key, indexof(Key, "|") + 1)), Url = "", Key,
+        Confidence, IndicatorType, IndicatorName, IndicatorDescription, IndicatorStixId;
+let Hits = union UrlHits, SenderHits
+    | summarize arg_max(Confidence, *) by NetworkMessageId;
+Hits
+| join kind=inner (
+    EmailEvents
+    | where Timestamp > ago(lookback)
+    | project Timestamp, ReportId, NetworkMessageId, RecipientEmailAddress, SenderFromAddress, SenderFromDomain,
+        SenderIPv4, Subject, DeliveryAction, DeliveryLocation, ThreatTypes, EmailDirection
+  ) on NetworkMessageId
+| join kind=leftouter (
+    UrlClickEvents
+    | where Timestamp > ago(lookback)
+    | summarize Clicks = count(), ClickedThrough = countif(IsClickedThrough == true),
+        ClickActions = make_set(ActionType, 5), LastClick = max(Timestamp)
+        by NetworkMessageId, ClickedBy = tolower(AccountUpn)
+  ) on NetworkMessageId, $left.RecipientEmailAddress == $right.ClickedBy
+| project Timestamp, ReportId, NetworkMessageId, RecipientEmailAddress, SenderFromAddress, SenderIPv4, Subject,
+    DeliveryAction, DeliveryLocation, MatchedOn, Url, Confidence, IndicatorType, IndicatorName, IndicatorDescription,
+    IndicatorStixId, Clicks = coalesce(Clicks, 0), ClickedThrough = coalesce(ClickedThrough, 0), ClickActions, LastClick
+| order by ClickedThrough desc, Confidence desc, Timestamp desc
+```
+
+### From a match to our evidence
+
+Defender's own entity pages show Microsoft's intelligence, not ours. To read why we list an IP, domain, URL or hash, copy the value from the results and search it in **Threat intelligence > Intel explorer**: see [Our intel in Microsoft Defender](/siem/defender-threat-intelligence/). Our indicator's description says where it came from, and named-campaign indicators link the report.
+
+## Part 2: Turn a hunt into a custom detection rule
+
+A custom detection rule runs your query on a schedule and raises an alert, grouped into incidents, for every new result. We recommend two: **IP connections** and **Email and clicks**. Both queries already return the columns Defender requires (`Timestamp`, `ReportId`, and `DeviceId` or `NetworkMessageId`).
+
+Wizard labels below are as of December 2026; Microsoft renames them from time to time.
+
+1. In **Advanced hunting**, paste and run the query (Part 1). It must run without errors; zero results is fine.
+2. Above the editor, select **Manage rules > Create custom detection** (some tenants show **Create detection rule**).
+
+<Shot file="defender-03-create-detection-menu.png" alt="Advanced hunting with the IP connections query run. The Manage rules menu is open and Create custom detection is highlighted." />
+
+3. **General details.** Fill in:
+
+   | Field | IP connections rule | Email rule |
+   |---|---|---|
+   | Detection name | `DugganUSA - device connected to a DugganUSA IP indicator` | `DugganUSA - mail carried a DugganUSA indicator` |
+   | Frequency | Every hour | Every hour |
+   | Alert title | `DugganUSA: connection to a known-bad IP` | `DugganUSA: email matched a known-bad indicator` |
+   | Severity | Medium | Medium |
+   | Category | Command and control | Initial access |
+   | MITRE ATT&CK techniques | T1071 (Application Layer Protocol) | T1566 (Phishing) |
+   | Description | A device connected to, or accepted a connection from, an IP address in the DugganUSA feed at or above the confidence floor. | A message carried a URL or domain in the DugganUSA feed, or came from a DugganUSA sender domain or IP. |
+   | Recommended actions | Search the IP in Threat intelligence > Intel explorer to read our evidence. Confirm the connection on the device; contain it if it is not explained. | Search the URL or domain in Intel explorer. Check DeliveryLocation; purge the message from other mailboxes if it was delivered. |
+
+<Shot file="defender-04-detection-general.png" alt="Create custom detection wizard, General details step, filled in for the IP connections rule: name, Every hour frequency, alert title, Medium severity, Command and control category, technique T1071, description and recommended actions." />
+
+4. **Impacted entities.** For the IP rule: **Device** = `DeviceId`; under related evidence add **IP** = `RemoteIP`. For the email rule: **Mailbox** = `RecipientEmailAddress`; under related evidence add **Mail message** = `NetworkMessageId` and **URL** = `Url`.
+5. **Custom details** (optional, shown on the alert): `Confidence`, `IndicatorName`, `IndicatorStixId`; for email also `MatchedOn` and `ClickedThrough`.
+6. **Automated actions.** Leave all off to start. Add actions such as isolating a device only after you have watched the alerts for a while: confidence is a dial, not a verdict.
+7. **Summary.** Review and select **Create** (or **Submit**).
+
+<Shot file="defender-05-detection-summary.png" alt="Create custom detection wizard, Summary step, showing the rule name, hourly frequency, impacted entities Device and IP, no automated actions, and the Create button." />
+
+**Expected result:** the rule appears under **Investigation & response > Hunting > Custom detection rules** with status **Enabled**. It runs hourly; matches show up as alerts in **Investigation & response > Incidents & alerts**.
+
+<Shot file="defender-06-detection-rules-list.png" alt="Custom detection rules list with the two DugganUSA rules enabled, frequency Every hour, and their last run time." />
+
+To verify the rule fires without waiting for a real event, you would need a device to connect to an indicator, which we do not recommend. Instead, check **Last run** shows a time and **Last run status** shows success after the first hour.
+
+The same rules are also available as Microsoft Graph JSON (`POST https://graph.microsoft.com/v1.0/security/rules/detectionRules`, permission `CustomDetection.ReadWrite.All`) for teams that manage rules as code. Ask us at butterbot@dugganusa.com until they are published in the public repository.
+
+## Part 3: Defender for Endpoint custom indicators (coming soon)
+
+:::caution[Coming soon: not yet published]
+A sync that loads our highest-confidence indicators into **Defender for Endpoint custom indicators** is built and tested against simulated Microsoft APIs, and is not yet published. This section says what it will need so you can prepare. We will update it when the sync is published.
+:::
+
+It is for tenants **without Sentinel**, and it works with Defender for Endpoint Plan 1 or 2 and Defender for Business (including Microsoft 365 Business Premium). It will run in your tenant (a scheduled GitHub Action, Azure Function or cron job) with your own app registration.
+
+- **Defaults:** confidence 80 or higher, named-campaign research first, at most 5,000 indicators (Defender allows 15,000 per tenant in total, shared with your own), **alert only**. Blocking is a setting you turn on.
+- **Safe by design:** a dry run until you add `--apply`; it changes only indicators it created; it refuses to remove more than half of them in one run.
+- **Quota:** one run uses 4 of a free key's 10 daily queries. A free key can feed either Sentinel or this sync, not both; Pro covers both.
+
+To prepare now:
+
+1. In the Defender portal, go to **Setup & configuration > Settings > Endpoints > Advanced features** (older menus: **System > Settings**).
+2. Turn on **Custom network indicators** and **Allow or block file**, then **Save preferences**.
+3. Make sure network protection is in **block mode** and Microsoft Defender Antivirus is in **active mode** on your devices. IP, URL and domain indicators outside Microsoft Edge depend on network protection.
+
+<Shot file="defender-07-advanced-features.png" alt="Defender portal Settings, Endpoints, Advanced features, with the Custom network indicators and Allow or block file toggles turned on." />
+
+Microsoft Defender Antivirus on its own, on a device not onboarded to Defender for Endpoint or Defender for Business, cannot use custom indicators.
+
+## Mail-only tenants
+
+Any Exchange Online tenant has a **Tenant Allow/Block List** (500 URL block entries without Defender for Office 365; 1,000 with Plan 1; 10,000 with Plan 2). We run our feed into our own list; a customer version is not packaged yet. If you want it, ask: butterbot@dugganusa.com.
+
+## Troubleshooting
+
+| What you see | What it means | What to do |
+|---|---|---|
+| `Failed to resolve table or column expression named 'ThreatIntelIndicators'` | The Sentinel workspace is not connected to the Defender portal, or you are signed in to a different tenant | Connect the workspace under **Settings > Microsoft Sentinel**, or run the query in Sentinel **Logs** instead (device tables are then unavailable unless you stream them to Sentinel) |
+| `Failed to resolve table ... 'DeviceNetworkEvents'` or `'EmailEvents'` | Your license does not include that data | Use the queries for the data you have; see [Before you start](#before-you-start) |
+| Feed health returns no rows | No DugganUSA indicators in the workspace | Fix the connector first: [Sentinel troubleshooting](/siem/sentinel/#troubleshooting) (`401`, `429`, zero indicators after 24 hours) |
+| Feed health shows `HoursSinceLastTaxiiWrite` above 48 | The connector stopped polling | Usually a key problem (`401`) or the daily quota (`429`): see the Sentinel troubleshooting table |
+| Device or email query returns no rows | Usually good news: nothing matched | Lower `confidence_floor` or widen `lookback` to test; run feed health to confirm indicators exist |
+| Create custom detection is unavailable or fails on save | Missing columns or permissions | Run the query unmodified (it returns the required columns). You need Defender rights to manage detections and Microsoft Sentinel Contributor on the workspace |
