@@ -12,13 +12,12 @@ Each keyed request to the feed, search or enrichment counts as one query against
 | Plan | Queries per day | Max results per search |
 |---|---|---|
 | Free | 10 | 20 |
-| Shield | 300 | 50 |
 | Pro | 2,000 | 500 |
 | Enterprise | 50,000 | 1,000 |
 
 Prices and current plan details: [analytics.dugganusa.com/pricing](https://analytics.dugganusa.com/pricing). The live values are also at `GET /api/v1/billing/prices`.
 
-A TAXII client pages 100 objects per request, and each page counts as one query. On the free tier, poll once a day.
+A TAXII client pages 100 objects per request, and each page counts as one query. On the free tier, poll once a day (Sentinel: `OnceADay`); hourly polling on a free key runs past the quota and gets HTTP 429.
 
 ## Headers
 
