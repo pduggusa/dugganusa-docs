@@ -119,4 +119,6 @@ Your key does not change when you upgrade.
 
 `GET /api/v1/billing/portal` (key required) returns `{"success": true, "url": "…"}`, a Stripe customer portal link for the subscription attached to your key. Use it to update payment details, download invoices or cancel. A key with no subscription gets `404`.
 
-Purchase orders and NET-30 invoicing are available for Enterprise; contact patrick@dugganusa.com. The same address handles volume above Enterprise and redistribution (MSP) permission.
+Purchase orders and NET-30 invoicing are available for Enterprise; contact patrick@dugganusa.com. The same address handles volume above Enterprise.
+
+**MSPs:** one Enterprise subscription covers your own stack and every client you manage. Pro covers your own internal stack only.
