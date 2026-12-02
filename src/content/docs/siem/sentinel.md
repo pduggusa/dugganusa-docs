@@ -33,6 +33,10 @@ The key is read from the password field (or from the username if the password is
 2. Go to **Data connectors** and open **Threat Intelligence - TAXII**.
 3. Enter the values above.
 4. Choose how much history to import and a polling frequency (see [Quota and polling](#quota-and-polling)), then click **Add**.
+
+:::note[Free key: choose OnceADay]
+On a free key, set the polling frequency to **Once a day** (`OnceADay`). A free key allows 10 queries a day and every page of 100 objects is one query, so hourly polling (`OnceAnHour`) runs past the quota and Sentinel's polls get refused with HTTP 429: an hourly free-tier poller we measured took about 14 refusals a day. Paid keys have the quota for hourly polling.
+:::
 5. After the first poll, confirm indicators arrived. Depending on your workspace they appear in `ThreatIntelIndicators` or the older `ThreatIntelligenceIndicator` table.
 
 ## Confirm what arrived
@@ -60,8 +64,7 @@ A full poll of 10,000 objects is 100 pages, so it costs 100 queries. A poll that
 
 | Plan | Daily quota | Full polls the quota covers per day |
 |---|---|---|
-| Free | 10 | None: one poll reaches about 1,000 objects. Poll once a day |
-| Shield | 300 | 3 |
+| Free | 10 | None: one poll reaches about 1,000 objects. Poll once a day (`OnceADay`) |
 | Pro | 2,000 | 20 |
 | Enterprise | 50,000 | 500 |
 
@@ -119,7 +122,7 @@ print(len(page["objects"]), page.get("more"), page.get("next"))
 
 A response with `"more": true` and a `next` value means there is another page; pass `next` back as `?next=`. Sentinel follows pages automatically. `added_after` limits a poll to objects added after a timestamp.
 
-A request to `objects/` with no key returns `200` with an empty `objects` array. If you see that, the connector is not sending the key.
+A request to `objects/` with no key returns `401` with `An API key is required for collection content`. If the connector reports a 401, it is not sending the key; a `429` means the key has used its daily quota.
 
 ## Why not `externaldata()`
 
