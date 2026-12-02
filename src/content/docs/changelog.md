@@ -5,6 +5,10 @@ description: Changes to the API, feeds and MCP servers that affect integrations.
 
 Corrections, including our own mistakes, are also published at [analytics.dugganusa.com/updates](https://analytics.dugganusa.com/updates).
 
+## 2026-12-02
+
+- **Jeevesus MCP daily allowances changed.** Without a key: 25 tool calls a day (was 50). Free key: 100 a day (was 500), counted per key rather than per address. Pro (10,000) and Enterprise (100,000) are unchanged. Claude.ai connector traffic without a key keeps a larger shared allowance while per-user sign-in is built. A used-up daily allowance now returns a readable tool result that says how to continue, instead of a bare `429`. See [Rate limits](/rate-limits/#mcp-servers).
+
 ## 2026-11-07
 
 - **Detection rules corrected.** Five catalog rules did not do what they said: 007 (a keyword-count filter that never filtered), 011 (an `OR` that matched driver-service events from any index), 012 (a score filter equal to the lowest score, and an `OR` that escaped the `index=windows` scope, fixed later the same day), 016 (the file-creation clause was discarded by the final filter) and 017 (`=` where `==` belongs). Six Sigma thresholds written as quoted text are now numeric comparisons. If you copied these rules earlier, pull them again. Found by Matt Lucas at RedEye Security while translating the catalog for Caver.

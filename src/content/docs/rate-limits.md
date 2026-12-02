@@ -44,11 +44,14 @@ Some routes also limit by client IP, independent of your quota:
 
 ## MCP servers
 
-MCP tool calls do not use your daily quota. Jeevesus limits `tools/call` per client; listing tools and the handshake are free.
+MCP tool calls do not use your daily API quota. Jeevesus limits `tools/call` on its own; listing tools and the handshake are free. Calls with a key are counted per key, calls without one per client address. Daily allowances reset at 00:00 UTC.
 
 | Caller | Per minute | Per day |
 |---|---|---|
-| No key | 10 | 50 |
-| Free key | 60 | 500 |
+| No key | 10 | 25 |
+| Claude.ai connector, no key | 30 | 500 (per Anthropic egress address, while per-user sign-in is built) |
+| Free key | 60 | 100 |
 | Pro key | 400 | 10,000 |
 | Enterprise key | 2,000 | 100,000 |
+
+When the daily allowance is used up, `tools/call` answers HTTP `200` with a tool result marked `isError: true` whose text says how to continue: register a free key, or upgrade to [Pro](https://analytics.dugganusa.com/pricing). Your agent shows that text to you. The per-minute cap still answers `429`.

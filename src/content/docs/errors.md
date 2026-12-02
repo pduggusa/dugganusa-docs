@@ -34,7 +34,7 @@ A CSV lane without a key answers `401` with comment lines:
 # Register free (10 queries/day, no card): https://analytics.dugganusa.com/stix/register
 ```
 
-MCP servers answer in JSON-RPC. On Jeevesus, an invalid key returns error code `-32001`, and a rate limit returns HTTP `429` with error code `-32029`:
+MCP servers answer in JSON-RPC. On Jeevesus, an invalid key returns error code `-32001`, and the per-minute limit returns HTTP `429` with error code `-32029`, and a used-up daily allowance returns a readable tool result (`isError: true`) that says how to get a key or upgrade:
 
 ```json
 { "jsonrpc": "2.0", "id": null, "error": { "code": -32029, "message": "rate_limited: minute cap 60" } }
