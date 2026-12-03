@@ -214,7 +214,7 @@ KQL's `externaldata()` cannot send a request header, and the CSV lanes need your
 
 ## Using the indicators
 
-- Every indicator carries a confidence score, capped at 95: no indicator is certain. Sentinel's matching analytics apply to everything you import, so if you want only high-confidence matches, filter on `Confidence` in your analytics rules.
+- Every indicator carries a confidence score, capped at 95, because nothing is 100%. Sentinel's matching analytics apply to everything you import, so if you want only high-confidence matches, filter on `Confidence` in your analytics rules.
 - Indicators expire on their own (`ValidUntil`): IPs and URLs after 30 days, domains 60, file hashes 120, and are re-sent while they stay listed.
 - Indicators from third-party feeds DugganUSA redistributes, for example abuse.ch, say so in their source fields. They are not relabeled as DugganUSA observations.
 - Corrections, including DugganUSA's own mistakes, are published at [analytics.dugganusa.com/updates](https://analytics.dugganusa.com/updates).
