@@ -27,28 +27,25 @@ You need all four of these:
 1. **A Log Analytics workspace with Microsoft Sentinel turned on.**
 2. **Permission to deploy into that workspace's resource group.** Contributor or Owner on the resource group works. Narrower role combinations may work; we have not tested them.
 3. **A DugganUSA API key.** Register free at [analytics.dugganusa.com/stix/register](https://analytics.dugganusa.com/stix/register). The same key works for the feed, search, MCP servers and Edge Shield. Keep it out of URLs, chat and tickets: you paste it into one masked field below and nowhere else.
-4. **The workspace's exact name and resource group** (step 1).
+4. **The resource group that holds your Sentinel workspace** (step 1).
 
 A free key allows 10 queries a day, which is enough for one poll a day. See [Quota and polling](#quota-and-polling).
 
-## Step 1: Find your workspace name and resource group
+## Step 1: Find your workspace's resource group
 
-The deployment asks for the workspace **name**: the Azure resource name, for example `my-sentinel-ws`. It is not your company name and not a display name. Typing anything else fails with `ResourceNotFound` (see [Troubleshooting](#troubleshooting)).
+The form lists the workspaces in the resource group you pick, so you only need to know which **resource group** holds the workspace Sentinel uses.
 
 1. Sign in to the [Azure portal](https://portal.azure.com).
-2. In the search bar at the top, type **Log Analytics workspaces** and open it.
-3. Find the workspace Sentinel uses. Copy two values from its row:
-   - **Name**, for example `my-sentinel-ws`.
-   - **Resource group**, for example `rg-security`.
-4. If you have several workspaces and are not sure which one is Sentinel's: in the Azure portal search for **Microsoft Sentinel**; that page lists only workspaces with Sentinel turned on, with the same Name and Resource group columns.
+2. In the search bar at the top, type **Microsoft Sentinel** and open it. That page lists only workspaces with Sentinel turned on.
+3. Note the **Resource group** of the workspace you want, for example `rg-security`.
 
-<Shot file="sentinel-01-workspace-name.png" alt="Azure portal, Log Analytics workspaces list. The Name column shows the workspace name (for example my-sentinel-ws) and the Resource group column shows its resource group. These two values are what the deployment needs." />
+<Shot file="sentinel-01-workspace-name.png" alt="Azure portal, Microsoft Sentinel workspaces list. The Name column shows the workspace name (for example my-sentinel-ws) and the Resource group column shows its resource group." />
 
 ## Step 2: Open the deployment form
 
 Open this link while signed in to the Azure portal:
 
-**[Deploy to Azure: DugganUSA Threat Intelligence for Microsoft Sentinel](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fpduggusa%2Fdugganusa-sentinel%2Fmain%2FSolution%2FData%2520Connectors%2Fdugganusa-taxii-connector.json)**
+**[Deploy to Azure: DugganUSA Threat Intelligence for Microsoft Sentinel](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fpduggusa%2Fdugganusa-sentinel%2Fmain%2FSolution%2FData%2520Connectors%2Fdugganusa-taxii-connector.json/createUIDefinitionUri/https%3A%2F%2Fraw.githubusercontent.com%2Fpduggusa%2Fdugganusa-sentinel%2Fmain%2FSolution%2FData%2520Connectors%2FcreateUiDefinition.json)**
 
 It opens the Azure **Custom deployment** page with our template already loaded. The same link is the **Deploy to Azure** button on [github.com/pduggusa/dugganusa-sentinel](https://github.com/pduggusa/dugganusa-sentinel), where you can read the template before you run it.
 
@@ -60,13 +57,13 @@ On the **Basics** tab, set each field:
 |---|---|---|
 | Subscription | | The subscription that holds your Sentinel workspace |
 | Resource group | | The workspace's resource group from step 1, for example `rg-security`. Pick the existing group; do not create a new one |
-| Region | | Filled in from the resource group. Leave it |
-| Workspace Name | `workspaceName` | The workspace **name** from step 1, for example `my-sentinel-ws`. Exact spelling, no spaces added |
-| Api Key | `apiKey` | Your DugganUSA API key. The field is masked and is a secure parameter: Azure does not show it in deployment history |
-| Polling Frequency | `pollingFrequency` | **OnceADay** on a free key. **OnceAnHour** only on a Pro or Enterprise key. A free key polled hourly gets refused with HTTP 429 |
-| Import From | `importFrom` | Leave the default: indicators added in the last 7 days. Older indicators are mostly stale |
+| Microsoft Sentinel workspace | `workspaceName` | Pick it from the list. The list shows the Log Analytics workspaces in that resource group that your account can read. If it is empty, the form says so: pick another resource group, or ask an admin for read access. If the workspace does not have Sentinel turned on, the form warns you before you deploy |
+| DugganUSA API key | `apiKey` | Your DugganUSA API key. The field is masked and is a secure parameter: Azure does not show it in deployment history. The form rejects a value with spaces or one that is too short |
+| How often to poll | `pollingFrequency` | **Once a day (free key)**, or **Once an hour (paid key)** only on a Pro or Enterprise key. A free key polled hourly gets refused with HTTP 429 |
 
-<Shot file="sentinel-02-deploy-form.png" alt="Azure Custom deployment, Basics tab, filled in: Subscription and Resource group selected, Workspace Name set to the workspace's resource name, Api Key masked as dots, Polling Frequency OnceADay, Import From left at its default." />
+The template also imports indicators added in the last 7 days on first run (`importFrom`); older indicators are mostly stale. To change that, deploy with the Azure CLI as the [repository README](https://github.com/pduggusa/dugganusa-sentinel) shows.
+
+<Shot file="sentinel-02-deploy-form.png" alt="Azure Custom deployment, Basics tab, filled in: Subscription and Resource group selected, the Microsoft Sentinel workspace picked from the list, DugganUSA API key masked as dots, How often to poll set to Once a day (free key)." />
 
 ## Step 4: Create the deployment
 
@@ -116,7 +113,7 @@ Next: see the indicators themselves in **Threat intelligence > Intel explorer**:
 
 | What you see | What it means | What to do |
 |---|---|---|
-| `ResourceNotFound` naming `Microsoft.OperationalInsights/workspaces/<what you typed>` | The **Workspace Name** is not a workspace in the selected resource group. The usual cause is typing a company or display name (for example `DugganUSA`) instead of the resource name, or picking a different resource group | Redo step 1. Copy the **Name** column exactly, and select the workspace's own resource group in step 3. Then deploy again |
+| `ResourceNotFound` naming `Microsoft.OperationalInsights/workspaces/<name>` | The workspace is not in the selected resource group. The form's list prevents this; it happens with the Azure CLI or an old copy of the deployment link, where the name is typed | Use the **Deploy to Azure** link in step 2 and pick the workspace from the list. With the CLI, pass the workspace's resource **Name** exactly and its own resource group |
 | `There are two connectors with different names and the same kind and context ID.` | A DugganUSA TAXII connection already exists in this workspace. Sentinel allows one per server and collection | **You are already connected; the deployment changed nothing.** Run the step 5 query. To change the key or polling frequency, delete the existing DugganUSA entry on the **Threat Intelligence - TAXII** connector page first, then deploy again |
 | Connector status or logs show HTTP `401` | The connector is not sending a valid key: the key was mistyped, revoked, or left empty | Check the key works: in a terminal, run the [TAXII test](#test-the-taxii-server-yourself). Delete the DugganUSA entry on the TAXII connector page and deploy again with the correct key |
 | HTTP `429` | The key has used its daily quota. On a free key this almost always means hourly polling (`OnceAnHour`), or another tool sharing the same key | Redeploy with **OnceADay** (delete the existing entry first), use a separate key for the other tool, or move to Pro. The quota resets daily |
