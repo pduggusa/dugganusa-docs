@@ -89,6 +89,56 @@ Steps (this example tags everything from DugganUSA):
 
 Confidence is the other dial: every query and analytic rule on our pages has a `confidence_floor` you can raise.
 
+## Delete objects you already hold
+
+Ingestion rules only act on what arrives next. To remove objects already stored in your workspace, delete them. Indicators expire on their own at **Valid until**; relationships, threat actors and attack patterns have no expiry, so they stay until you delete them.
+
+**If you connected before December 3, 2026,** you may hold relationships of type **Uses** or **Indicates** whose other end shows as a raw ID such as `malware--3233b536-…` with a blank **Object type**. Microsoft Sentinel does not import STIX `malware` objects, so those links had nothing to point at. Our feed stopped sending them on December 3, 2026. The ones you already hold are safe to delete.
+
+### Who does this, and with what access
+
+Deleting threat intelligence is a write to your Microsoft Sentinel workspace. Give the access to the person or identity doing the job, scoped to the one workspace, for as long as the job takes.
+
+| Persona | Task | Access to grant (scope: the Sentinel workspace) |
+|---|---|---|
+| SOC analyst | Find dangling links, decide what goes | Read only: **Microsoft Sentinel Reader** (Intel explorer), plus **Log Analytics Reader** to run the KQL below |
+| Sentinel engineer or admin | Delete a few rows in the portal, or run the scripted cleanup once | **Microsoft Sentinel Contributor** on the workspace, ideally granted just in time through Privileged Identity Management (PIM) |
+| Automation (pipeline, runbook) | Repeat the cleanup on a schedule | A service principal or managed identity with **Microsoft Sentinel Contributor** on the workspace only. No subscription-level role, no Owner. |
+
+Notes:
+
+- Do not use a Global Administrator or subscription Owner account for routine cleanup. Our own run on December 3, 2026 used an Owner account. We have not yet run the delete with **Microsoft Sentinel Contributor** alone. Microsoft names that role for writing threat intelligence through its upload API, so we expect it to be enough; test one delete first.
+- If you use the Defender portal's unified role-based access control (Defender XDR RBAC) instead of Azure roles for Sentinel, the equivalent permission must cover managing Sentinel data in that workspace. Confirm with your Defender RBAC admin.
+- A delete cannot be undone from the portal. If you want a copy first, export the rows (the KQL below with `project Id, Data`) before deleting.
+- For the narrowest grant, a custom Azure role on the workspace with the action `Microsoft.SecurityInsights/threatintelligence/stixrelationships/delete` (plus read access to find the rows) should cover relationship cleanup and nothing else; it is the operation name Azure logs for each delete, but we have not yet tested a role built from it alone.
+- Every delete is recorded in the **Azure Activity log** of the workspace's resource group as operation `Microsoft.SecurityInsights/threatintelligence/stixrelationships/delete`, with the caller and a Started and Succeeded entry (verified December 3, 2026). That is your audit trail.
+
+### Delete in the portal (a few at a time)
+
+1. In **Threat intelligence > Intel explorer**, open a threat actor or indicator and select its **Relationships** tab.
+2. Tick the rows to remove, select **Delete**, then **Ok**.
+
+### Delete with the API (many at once)
+
+Microsoft's published API reference covers deleting indicators but not other STIX objects. The portal's **Delete** button calls the Microsoft Sentinel Azure Resource Manager API below (observed December 3, 2026, preview API version). You can call it yourself with an identity from the table above:
+
+```http
+DELETE https://management.azure.com/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/threatintelligence/main/stixrelationships/{id}?api-version=2023-10-01-preview
+Authorization: Bearer <token for https://management.azure.com>
+```
+
+`{id}` is the `Id` column of `ThreatIntelObjects`, URL-encoded: the base64 of the source name, three dashes, then the STIX id (for example `RHVnZ2FuVVNBLVRocmVhdC1JbnRlbGxpZ2VuY2U=---relationship--027c70f1-…`). A `200` means deleted; a `204` means it was already gone, so a run can be repeated safely. Pause between calls and honor `Retry-After` on a `429`. This list finds the dangling links described above:
+
+```kql
+ThreatIntelObjects
+| where SourceSystem has "DugganUSA" and StixType == "relationship"
+| summarize arg_max(TimeGenerated, *) by Id
+| where tostring(Data.source_ref) startswith "malware--" or tostring(Data.target_ref) startswith "malware--"
+| project Id
+```
+
+Uploading the same object again marked `revoked: true` does not remove it: the portal keeps showing it. Delete instead. Because this API version is a preview and not in Microsoft's reference, check the portal's own **Delete** still works the same way before you script a large run.
+
 ## Workbooks
 
 Workbooks chart what arrived over time.
