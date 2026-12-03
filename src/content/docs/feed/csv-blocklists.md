@@ -39,7 +39,7 @@ url,confidence,threat_type,source,first_seen
 hash,type,malware_family,confidence,first_seen,source
 ```
 
-- **`confidence`** runs from 0 to 95. We cap at 95 on purpose; no indicator is certain.
+- **`confidence`** runs from 0 to 95. We cap at 95 on purpose: nothing is 100%.
 - **`source`** names where the indicator came from. Third-party feeds we redistribute, such as ThreatFox or Spamhaus, keep their own name. `dugganusa-honeypot` and `edge-honeypot` are our own sensors.
 - **`first_seen`** is when the indicator entered our index, not when the threat began.
 
