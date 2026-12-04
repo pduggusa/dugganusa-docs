@@ -21,12 +21,15 @@ sidebar:
 
 ## Where the options fit
 
-- **Microsoft's own threat intelligence.** Already in the Defender portal, and the natural place to start. Check what your license actually includes before you assume you have the premium version.
+- **Microsoft's own threat intelligence.** Start here: it's already in the Defender portal. Microsoft folded its Defender Threat Intelligence product into Defender XDR and Microsoft Sentinel "at no additional cost" when the standalone product retired on August 1, 2026 ([Microsoft's announcement](https://techcommunity.microsoft.com/t5/microsoft-defender-threat/mdti-is-converging-into-microsoft-sentinel-and-defender-xdr/ba-p/4427991)). A paid feed should add something on top of that, not replace it.
 - **Free public lists** (abuse.ch, Spamhaus DROP, and others). Real value, zero cost, and widely used. Their limits: no single confidence scale across lists, and you build the plumbing yourself.
 - **Big commercial feeds.** Deep research teams and broad coverage, priced for large security teams. Usually "contact sales".
 - **DugganUSA.** Built for the one-person security team and the MSP. Details below.
 
 ## Where DugganUSA fits
+
+We sit on top of Microsoft's free intel, not instead of it.
+
 
 - **Plugs in:** Microsoft's built-in TAXII connector, with [one-click Deploy to Azure](/siem/sentinel/). Our Content hub solution is [submitted to Microsoft](/siem/sentinel-content-hub/) and waiting for review.
 - **Confidence on every indicator,** capped at 95, because nothing is 100.
