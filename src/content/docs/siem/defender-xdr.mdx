@@ -13,11 +13,11 @@ Once our indicators are in your Sentinel workspace, Microsoft Defender XDR can m
 
 1. **Advanced hunting:** paste a query, see which devices or messages touched a DugganUSA indicator.
 2. **Custom detection rules:** turn a hunt into an hourly alert in your incident queue.
-3. **Defender for Endpoint custom indicators** (alert or block on devices without Sentinel): coming soon.
+3. **Defender for Endpoint custom indicators:** alert on, or block, our indicators on your devices, with or without Sentinel.
 
 [![Reference architecture: the DugganUSA feed reaches Microsoft Sentinel through the TAXII connector, Defender for Endpoint through a custom-indicator sync, and Exchange Online through the Tenant Allow/Block List, all running inside your tenant](/img/siem/reference-architecture.png)](/img/siem/reference-architecture.png)
 
-Path A (Sentinel) is published today. Paths B and C are verified in our own tenant and not yet published for customers: see Part 3 and Mail-only tenants below.
+All three paths are published in the [dugganusa-sentinel repository](https://github.com/pduggusa/dugganusa-sentinel): Sentinel in `Solution/`, Defender for Endpoint and Exchange Online in [`Defender/`](https://github.com/pduggusa/dugganusa-sentinel/tree/main/Defender). See Part 3 and Mail-only tenants below.
 
 Want every new incident looked up against DugganUSA for you, with the answer written into the incident? See [Answer incidents automatically](/siem/enrich-incidents/).
 
@@ -367,18 +367,18 @@ To verify the rule fires without waiting for a real event, you would need a devi
 
 The same rules are also available as Microsoft Graph JSON (`POST https://graph.microsoft.com/v1.0/security/rules/detectionRules`, permission `CustomDetection.ReadWrite.All`) for teams that manage rules as code. Ask us at butterbot@dugganusa.com until they are published in the public repository.
 
-## Part 3: Defender for Endpoint custom indicators (coming soon)
+## Part 3: Defender for Endpoint custom indicators
 
-:::caution[Coming soon: not yet published]
-A sync that loads our highest-confidence indicators into **Defender for Endpoint custom indicators** is built and, as of December 4, 2026, verified against the real Defender for Endpoint API in our own tenant: 4,996 indicators loaded in alert-only mode and read back, and a test indicator raised a DugganUSA-titled alert (detection source CustomerTI) on an onboarded device about 11 minutes after it was created. It is not yet published for customers. This section says what it will need so you can prepare. We will update it when the sync is published.
+:::note[Published December 4, 2026]
+The sync is [`Defender/mde-indicator-sync`](https://github.com/pduggusa/dugganusa-sentinel/tree/main/Defender/mde-indicator-sync) in our public repository; setup steps are in [`Defender/README.md`](https://github.com/pduggusa/dugganusa-sentinel/tree/main/Defender#path-b-defender-for-endpoint-custom-indicators). Before publishing it we ran it against the real Defender for Endpoint API in our own tenant: 4,996 indicators loaded in alert-only mode and read back, and a test indicator raised a DugganUSA-titled alert (detection source CustomerTI) on an onboarded device about 11 minutes after it was created.
 :::
-It is for tenants **without Sentinel**, and it works with Defender for Endpoint Plan 1 or 2 and Defender for Business (including Microsoft 365 Business Premium). It will run in your tenant (a scheduled GitHub Action, Azure Function or cron job) with your own app registration.
+It is for tenants **without Sentinel**, and it works with Defender for Endpoint Plan 1 or 2 and Defender for Business (including Microsoft 365 Business Premium). It runs in your tenant (a scheduled GitHub Action, Azure Function or cron job) with your own app registration.
 
 - **Defaults:** confidence 80 or higher, named-campaign research first, at most 5,000 indicators (Defender allows 15,000 per tenant in total, shared with your own), **alert only**. Blocking is a setting you turn on.
 - **Safe by design:** a dry run until you add `--apply`; it changes only indicators it created; it refuses to remove more than half of them in one run.
 - **Quota:** one run uses 4 of a free key's 10 daily queries. A free key can feed either Sentinel or this sync, not both; Pro covers both.
 
-To prepare now:
+Before the first run:
 
 1. In the Defender portal, go to **Setup & configuration > Settings > Endpoints > Advanced features** (older menus: **System > Settings**).
 2. Turn on **Custom network indicators** and **Allow or block file**, then **Save preferences**.
@@ -390,7 +390,7 @@ Microsoft Defender Antivirus on its own, on a device not onboarded to Defender f
 
 ## Mail-only tenants
 
-Any Exchange Online tenant has a **Tenant Allow/Block List** (500 URL block entries without Defender for Office 365; 1,000 with Plan 1; 10,000 with Plan 2). We run our feed into our own list; a customer version is not packaged yet. If you want it, ask: butterbot@dugganusa.com.
+Any Exchange Online tenant has a **Tenant Allow/Block List** (500 URL block entries without Defender for Office 365; 1,000 with Plan 1; 10,000 with Plan 2). Our sync for it is [`Defender/exchange-tabl-sync`](https://github.com/pduggusa/dugganusa-sentinel/tree/main/Defender/exchange-tabl-sync) (PowerShell, Exchange Online PowerShell with a certificate). It adds our highest-confidence domains, URLs and SHA-256 hashes as blocks, in dry run until you add `-Apply`.
 
 ## Troubleshooting
 

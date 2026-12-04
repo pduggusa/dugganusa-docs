@@ -5,6 +5,10 @@ description: Changes to the API, feeds and MCP servers that affect integrations.
 
 Corrections, including our own mistakes, are also published at [analytics.dugganusa.com/updates](https://analytics.dugganusa.com/updates).
 
+## 2026-12-04
+
+- **Defender for Endpoint and Exchange Online syncs published.** The [Defender pack](https://github.com/pduggusa/dugganusa-sentinel/tree/main/Defender) is public: custom indicators for Defender for Endpoint and Defender for Business (dry run by default, alert only unless you choose block), Tenant Allow/Block List blocks for Exchange Online, hunting queries and custom detection rules. Guide: [Defender XDR](/siem/defender-xdr/), now with a reference architecture.
+
 ## 2026-12-02
 
 - **Microsoft Sentinel and Defender guides rewritten step by step.** [Microsoft Sentinel](/siem/sentinel/) now leads with the one-step Deploy to Azure template (exact form fields, a query that proves indicators arrived, a troubleshooting table). New pages: [Defender XDR hunting and detections](/siem/defender-xdr/), [Our intel in Microsoft Defender](/siem/defender-threat-intelligence/), and the [Sentinel Content hub solution](/siem/sentinel-content-hub/) (coming soon, pending Microsoft review).
