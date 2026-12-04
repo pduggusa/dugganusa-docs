@@ -194,3 +194,17 @@ Every `<Shot file="..."/>` slot in `src/content/docs/siem/*.mdx` is listed here.
 - Can reuse defender-02-hunting-results.png (same feed-health query) once it exists: copy the PNG to this filename.
 - Visible: feed-health results with HoursSinceLastTaxiiWrite under 48.
 - Redact: avatar.
+
+### enrich-01-deploy-form.png
+- Page: `siem/enrich-incidents.mdx`, step 2
+- URL: the Deploy to Azure button on that page (Custom deployment form)
+- First: pick the Sentinel resource group, type the Key Vault name, leave the DugganUSAKey field EMPTY, Mode `tag-only`. Do not select Create.
+- Visible: the Basics form with those fields.
+- Redact: avatar, subscription name and id, resource group and vault names if not generic.
+
+### enrich-02-incident-comment.png
+- Page: `siem/enrich-incidents.mdx`, step 4
+- URL: Defender portal > Investigation & response > Incidents & alerts > Incidents > an incident the playbook enriched
+- First: open the incident's comments / activity log so the DUSA enrichment table is fully visible, with the DUSA: tags in view.
+- Visible: the comment table (Indicator, Verdict, Confidence, Family / actor, Lanes, Neighbors, Seen) and the tags.
+- Redact: avatar, incident id, any internal IPs, device or user names, mail subjects. Public indicator values from a test incident are fine.
