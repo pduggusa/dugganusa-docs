@@ -376,6 +376,7 @@ It is for tenants **without Sentinel**, and it works with Defender for Endpoint 
 
 - **Defaults:** confidence 80 or higher, named-campaign research first, at most 5,000 indicators (Defender allows 15,000 per tenant in total, shared with your own), **alert only**. Blocking is a setting you turn on.
 - **Safe by design:** a dry run until you add `--apply`; it changes only indicators it created; it refuses to remove more than half of them in one run.
+- **Never blocks the platforms you depend on:** Microsoft, Google and other providers, CDNs, mail-security link rewriters and shared hosting are never made into indicators (a single customer's host on a shared platform still is). Add your own domains with `DUGGANUSA_PROTECTED_DOMAINS`; blocking mode refuses to run without it.
 - **Quota:** one run uses 4 of a free key's 10 daily queries. A free key can feed either Sentinel or this sync, not both; Pro covers both.
 
 Before the first run:
