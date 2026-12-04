@@ -14,6 +14,7 @@ Plain CSV, one indicator per row, refreshed continuously. All lanes need a key. 
 | URLs | `/api/v1/stix-feed/urls.csv` |
 | File hashes | `/api/v1/stix-feed/hashes.csv` |
 | TLS certificates | `/api/v1/stix-feed/certs.csv` |
+| Tor v3 onion services | `/api/v1/stix-feed/onions.csv` (also `onions.json`) |
 
 ```sh
 curl -sS -H "Authorization: Bearer $DUGGANUSA_API_KEY" \
@@ -42,6 +43,16 @@ hash,type,malware_family,confidence,first_seen,source
 - **`confidence`** runs from 0 to 95. We cap at 95 on purpose: nothing is 100%.
 - **`source`** names where the indicator came from. Third-party feeds we redistribute, such as ThreatFox or Spamhaus, keep their own name. `dugganusa-honeypot` and `edge-honeypot` are our own sensors.
 - **`first_seen`** is when the indicator entered our index, not when the threat began.
+
+## Onion lane
+
+`onions.csv` lists every Tor v3 onion service we hold, one row per address. Each value is checked: 56 base32 characters plus `.onion`, version 3, valid checksum. Truncated, v2 and mistyped addresses are left out and counted in the `X-Onion-Rejected` header. URL and port forms are reduced to the address and merged.
+
+```csv
+onion,first_seen,last_seen,sources,max_confidence,malware_family,actor,threat_type,record_count
+```
+
+`days=N` (1 to 3650) keeps onions last seen in the past N days. Without it you get them all. `sources` lists every source, separated by `;`. Send the key as a Bearer header; `?api_key=` is refused on this lane. `domains.csv` is a 7-day DNS blocklist and only carries the onions seen that week.
 
 ## Choosing a confidence floor
 

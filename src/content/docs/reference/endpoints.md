@@ -23,6 +23,7 @@ Base URL: `https://analytics.dugganusa.com`
 | GET | `/api/v1/stix-feed/urls.csv` | key | URLs | CSV |
 | GET | `/api/v1/stix-feed/hashes.csv` | key | File hashes. `format=plain` for one per line | CSV or text |
 | GET | `/api/v1/stix-feed/certs.csv` | key | C&C TLS certificate fingerprints | CSV |
+| GET | `/api/v1/stix-feed/onions.csv` | key | Tor v3 onion services, one row per address, first and last seen, all sources. `onions.json` for JSON | CSV or JSON |
 | GET | `/api/v1/stix-feed/packages.csv` | key | Malicious npm and PyPI packages | CSV |
 | GET | `/api/v1/stix-feed/packages.json` | key | Malicious npm and PyPI packages | JSON |
 | GET | `/api/v1/stix-feed/misp/manifest.json` | key | MISP feed manifest | JSON |
