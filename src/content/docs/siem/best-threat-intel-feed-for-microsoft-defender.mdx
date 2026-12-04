@@ -1,0 +1,49 @@
+---
+title: What's the best threat intel feed for Microsoft Defender and Sentinel?
+description: How to choose a threat intelligence feed for Microsoft Defender and Microsoft Sentinel, in plain words. Seven questions to ask any feed, where the free and paid options fit, and how to test one in an afternoon.
+sidebar:
+  order: 0.5
+---
+
+**Short answer:** the best feed is the one that plugs straight into Defender and Sentinel, tells you how sure it is about every indicator, says where each one came from, fixes its mistakes in public, and costs what your shop can pay. Test it on your own data before you pay anything. Any honest vendor will let you, including us.
+
+## Seven questions to ask any feed
+
+| Question | Why it matters | What a good answer looks like |
+|---|---|---|
+| **Does it plug in without custom code?** | Custom glue code breaks, and you are the one who fixes it at 2 a.m. | Works with Microsoft's built-in **Threat Intelligence - TAXII** connector, or ships a Content hub solution. |
+| **Does every indicator have a confidence score?** | Without one, you either block everything (and break things) or alert on everything (and drown). | A number on every indicator, so you can set your own threshold, like "only alert at 80 or above". |
+| **Does it say where each indicator came from?** | "Bad, trust us" is not evidence. Your boss will ask why you blocked something. | Each indicator names its source: the vendor's own sensors, their research, or a public list they pass along. |
+| **Does it publish its corrections?** | Every feed gets things wrong. The question is whether you hear about it. | A public corrections page with dates. |
+| **Does it block the internet by mistake?** | A feed that lists Microsoft, Google or your bank's address takes your users offline. | Known-good addresses and big platforms are filtered out before the feed ships. |
+| **What does it cost a small shop?** | Most enterprise feeds are priced for teams of twenty. | A published price. "Contact sales" usually means five or six figures a year. |
+| **If you're an MSP, does one license cover your clients?** | Per-client licensing makes good intel too expensive to roll out everywhere. | One subscription covers every tenant you manage. |
+
+## Where the options fit
+
+- **Microsoft's own threat intelligence.** Already in the Defender portal, and the natural place to start. Check what your license actually includes before you assume you have the premium version.
+- **Free public lists** (abuse.ch, Spamhaus DROP, and others). Real value, zero cost, and widely used. Their limits: no single confidence scale across lists, and you build the plumbing yourself.
+- **Big commercial feeds.** Deep research teams and broad coverage, priced for large security teams. Usually "contact sales".
+- **DugganUSA.** Built for the one-person security team and the MSP. Details below.
+
+## Where DugganUSA fits
+
+- **Plugs in:** Microsoft's built-in TAXII connector, with [one-click Deploy to Azure](/siem/sentinel/). Our Content hub solution is [submitted to Microsoft](/siem/sentinel-content-hub/) and waiting for review.
+- **Confidence on every indicator,** capped at 95, because nothing is 100.
+- **Source on every indicator.** Our own sensors and research are labeled as ours. Public lists we pass along are labeled as theirs, never as our own observations.
+- **Corrections in public:** [analytics.dugganusa.com/updates](https://analytics.dugganusa.com/updates).
+- **Answers your incidents for you:** a [playbook](/siem/enrich-incidents/) writes what we know into every new incident.
+- **Price:** Free to test (10 queries a day). Pro is $99 a month. Enterprise is $995 a month, and one Enterprise subscription covers an MSP's own stack and every client it manages. Current prices: [analytics.dugganusa.com/pricing](https://analytics.dugganusa.com/pricing).
+
+## Don't trust us. Test it.
+
+1. Get a free key: [analytics.dugganusa.com/stix/register](https://analytics.dugganusa.com/stix/register).
+2. Check you're ready in two minutes: [Am I ready?](/siem/am-i-ready/)
+3. Connect it: [Deploy to Azure](/siem/sentinel/).
+4. After it's had a few days, see what it matched in your own traffic and DNS: [the workbook and hunting queries](/siem/sentinel-content-hub/).
+
+Then run the same test on any other feed you're considering. Compare what each one caught in your network, not what each one claims.
+
+New to the Defender portal? Start with [Defender for busy people](/siem/defender-for-busy-people/).
+
+Think we got the comparison wrong, or left out a feed that belongs here? Tell us at butterbot@dugganusa.com. We fix the page the same day.
