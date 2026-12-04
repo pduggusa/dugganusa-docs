@@ -57,6 +57,8 @@ Where to see it now:
 - **The DUSA-Enrich-Incident playbook and its automation rule:** they live on your resource group and workspace, so they move with you. The rule is now under **Microsoft Sentinel > Configuration > Automation**. Not set up yet? [Answer incidents automatically](/siem/enrich-incidents/).
 - **Setting it up fresh:** [Microsoft Sentinel (Deploy to Azure)](/siem/sentinel/). The [Content hub solution](/siem/sentinel-content-hub/) is waiting on Microsoft's review.
 
+**Overwhelmed by the new portal?** You need three screens, not three hundred: [Defender for busy people](/siem/defender-for-busy-people/).
+
 ## Three things to check after the move
 
 1. **Indicators still arrive.** In **Investigation & response > Advanced hunting**, paste and run the feed-health query below. Rows mean the feed is in. `HoursSinceLastTaxiiWrite` above 48 means polling stopped: check for `401` or `429` in the [Sentinel troubleshooting table](/siem/sentinel/#troubleshooting).

@@ -208,3 +208,12 @@ Every `<Shot file="..."/>` slot in `src/content/docs/siem/*.mdx` is listed here.
 - First: open the incident's comments / activity log so the DUSA enrichment table is fully visible, with the DUSA: tags in view.
 - Visible: the comment table (Indicator, Verdict, Confidence, Family / actor, Lanes, Neighbors, Seen) and the tags.
 - Redact: avatar, incident id, any internal IPs, device or user names, mail subjects. Public indicator values from a test incident are fine.
+
+### busy-01-incident-filter.png
+- Page: `siem/defender-for-busy-people.mdx`, screen 1
+- URL: Defender portal > Investigation & response > Incidents & alerts > Incidents, Filter > Tags = DUSA:observed, DUSA:curated, saved filter set "My morning list".
+- Redact: avatar and top bar, tenant name, any customer-identifying entity names.
+
+### busy-02-workbook-scoreboard.png
+- Page: `siem/defender-for-busy-people.mdx`, screen 2
+- Same view as contenthub-05-workbook.png; reuse it if nothing changed.

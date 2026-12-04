@@ -1,0 +1,56 @@
+---
+title: Defender for busy people (three screens)
+description: The Microsoft Defender portal has hundreds of screens. If you run security alone or for a small team, you need three. Which ones, what each is for, and how to make them one click away.
+sidebar:
+  order: 1.6
+---
+
+import Shot from '../../../components/Shot.astro';
+
+The Microsoft Defender portal is built for a full security operations team. There are hundreds of pages, dozens of alert sources, and a badge on everything. If you are one person with twenty minutes a day for security, most of it is not for you yet. That is fine. You can ignore it.
+
+With the DugganUSA feed connected, you need three screens.
+
+## 1. Incidents: your to-do list
+
+**Investigation & response > Incidents & alerts > Incidents**
+
+This is where work shows up. Each incident is something that might need you. If you run our [incident playbook](/siem/enrich-incidents/), every new incident already has a comment from us before you open it. The comment says what we know about each address, domain or file in it, how sure we are, and where that came from. It also gets a tag that tells you how strong our evidence is.
+
+Make it show only what matters:
+
+1. Select **Filter**, then **Tags**, and pick `DUSA:observed` and `DUSA:curated` (our strongest evidence). Add `DUSA:unknown` too: those need a second look, never a pass. **Service/detection sources** > **Microsoft Sentinel** narrows it to Sentinel incidents.
+2. Select **Saved filter queries > Create filter set** (or **Save** if you have none yet) and name it, for example `My morning list`.
+3. Bookmark the page in your browser. The filters are in the address, so the bookmark opens your list exactly as you left it.
+
+Work it top to bottom. When it's empty, you're done for the day.
+
+<Shot file="busy-01-incident-filter.png" alt="The Incidents page in the Defender portal filtered to DugganUSA tags, with a saved filter set named My morning list and two incidents in the list." />
+
+## 2. The DugganUSA workbook: your scoreboard
+
+**Dashboards & reports > Workbooks**, then **DugganUSA Threat Intelligence**
+
+One page that tells you what you are protected against and what touched your network: how many indicators you hold, how strong they are, and which of them matched your own traffic and DNS. Look at it once a week, or when your boss asks "are we OK?" If you have not saved the workbook yet, see [Content hub solution, step 5](/siem/sentinel-content-hub/).
+
+<Shot file="busy-02-workbook-scoreboard.png" alt="The DugganUSA Threat Intelligence workbook showing active indicators, average confidence, indicators the rules use, and matches in the last 24 hours." />
+
+## 3. Intel explorer: when you want to look something up
+
+**Threat intelligence > Intel explorer**
+
+Got a weird IP address in an email header or a firewall log? Paste it here. Filter **Source** to `DugganUSA` to see only ours. You will not need this daily. See [Our intel in Microsoft Defender](/siem/defender-threat-intelligence/).
+
+## Make them one click away
+
+- **Pin them.** Most Defender pages have a pin next to the page title (**Pin to Favorites**). Pin these three and they sit at the top of the left menu.
+- **Bookmark your incident filter** (step 1 above). It's the fastest way back to your list.
+- **Ignore the rest for now.** Secure score, exposure management, attack simulation, cloud apps: all useful later. None of them is today's job.
+
+## What you can safely skip
+
+Badges and counters elsewhere in the portal are not a to-do list. If something needs you, it becomes an incident, and incidents are on screen 1. That's the whole trick: one list to work, one page to check, one box to search.
+
+Moving over from Sentinel in the Azure portal? Start with [Moving Sentinel to the Defender portal](/siem/sentinel-to-defender-portal/).
+
+Found a screen we put in the wrong place, or a fourth one you can't live without? Tell us at butterbot@dugganusa.com. We fix the page the same day.
