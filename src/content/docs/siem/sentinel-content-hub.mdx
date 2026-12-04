@@ -1,24 +1,24 @@
 ---
-title: Sentinel Content hub solution (coming soon)
-description: The DugganUSA Threat Intelligence solution for the Microsoft Sentinel Content hub. Coming soon, not yet submitted to Microsoft; use Deploy to Azure today.
+title: Sentinel Content hub solution (submitted)
+description: The DugganUSA Threat Intelligence solution for the Microsoft Sentinel Content hub. Submitted to Microsoft on December 4, 2026 and waiting for review; use Deploy to Azure today.
 sidebar:
   order: 2
   badge:
-    text: Soon
+    text: Submitted
     variant: note
 ---
 
 import Shot from '../../../components/Shot.astro';
 
-:::caution[Coming soon: not yet submitted to Microsoft; use Deploy to Azure today]
-The **DugganUSA Threat Intelligence** solution is not listed in the Microsoft Sentinel Content hub yet. Until it is, searching the Content hub for "DugganUSA" finds nothing. **To connect today, use [Deploy to Azure](/siem/sentinel/)**: it creates the same connection. This page describes the solution so you know what to expect, and we will update it when the listing is live.
+:::caution[Submitted to Microsoft, waiting for review: use Deploy to Azure today]
+We sent the **DugganUSA Threat Intelligence** solution to Microsoft on December 4, 2026 ([pull request #15880](https://github.com/Azure/Azure-Sentinel/pull/15880)). Microsoft reviews it before it appears in the Content hub. Until it is, searching the Content hub for "DugganUSA" finds nothing. **To connect today, use [Deploy to Azure](/siem/sentinel/)**: it creates the same connection. This page describes the solution so you know what to expect, and we will update it when the listing is live.
 :::
 
 ## What the solution adds
 
 - A data connector page, **DugganUSA Threat Intelligence (via TAXII)**, provider **DugganUSA**. It sets up the same Threat Intelligence - TAXII connection as [Deploy to Azure](/siem/sentinel/) and shows its connection status.
-- Two analytic rules: a DugganUSA IP indicator in ASIM network sessions, and a DugganUSA domain indicator in ASIM DNS activity.
-- Hunting queries, including the Defender XDR ones described in [Defender XDR hunting and detections](/siem/defender-xdr/).
+- Five alert rules: one of our bad IP addresses talking to your network; one of our bad domains looked up by your machines; a successful sign-in to your Microsoft accounts from one of our bad IPs; a daily summary of failed sign-ins from them; and a secret key accidentally written to your logs.
+- Eight hunting queries you run by hand (the same checks over a longer window, a 30-day look back, and searches of your Defender data), including the Defender XDR ones described in [Defender XDR hunting and detections](/siem/defender-xdr/).
 - A workbook, **DugganUSA Threat Intelligence**: active indicators by type, arrivals over time, confidence distribution, and where indicators met your network and DNS activity.
 
 The solution is community-supported: DugganUSA supports it, not Microsoft.
@@ -79,6 +79,8 @@ Rows with counts mean indicators are arriving. The connector page's status turns
 
 1. **Microsoft Sentinel > Configuration > Analytics > Rule templates**, search `DugganUSA`, select each rule, then **Create rule** and keep the defaults unless you want a different confidence threshold.
 2. **Microsoft Sentinel > Threat management > Workbooks > Templates**, search `DugganUSA`, select **DugganUSA Threat Intelligence**, then **Save** and **View saved workbook**.
+
+<Shot file="contenthub-05-workbook.png" alt="What the DugganUSA workbook looks like once it is running: how many indicators you have (78.9K here), how much we trust them on average (73 out of 95), how many are strong enough for the alert rules to use (20.2K), and a breakdown by type: websites, IP addresses, files and links. The Matches box says 0 because this test workspace has no traffic logs to compare against. Yours will count real hits." />
 
 ## Troubleshooting
 

@@ -94,6 +94,12 @@ Every `<Shot file="..."/>` slot in `src/content/docs/siem/*.mdx` is listed here.
 - Visible: description, connection status, **Deploy to Azure** button and the manual TAXII values.
 - Redact: avatar, workspace id, any key (there should be none).
 
+### contenthub-05-workbook.png
+- Page: `siem/sentinel-content-hub.mdx`, step 5
+- URL: Defender portal > Microsoft Sentinel > Threat management > Workbooks > Templates > DugganUSA Threat Intelligence > View template.
+- Visible: parameters row, the four tiles, active indicators by type, top of the arrivals chart.
+- Redact: avatar and top bar (crop below it). Captured 2026-12-04 from the install test in dugganusa-logs (dark theme; the same image is the Content hub dark preview).
+
 ### defender-01-advanced-hunting.png
 - Page: `siem/defender-xdr.mdx`, Part 1
 - URL: `https://security.microsoft.com/v2/advanced-hunting`
