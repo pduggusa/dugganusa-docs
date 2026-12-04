@@ -7,7 +7,7 @@ Corrections, including our own mistakes, are also published at [analytics.duggan
 
 ## 2026-12-04
 
-- **Listed on the CSA STAR Registry.** Our Cloud Security Alliance [STAR Level 1 self-assessment](https://cloudsecurityalliance.org/star/registry/dugganusa-llc) (CAIQ v4.1) is public: 283 answers, including the 91 that are no. A self-assessment, not an audit. Our STAR for AI submission is pending review.
+- **Listed on the CSA STAR Registry.** Our Cloud Security Alliance [STAR Level 1 and STAR for AI Level 1 self-assessments](https://cloudsecurityalliance.org/star/registry/dugganusa-llc/services/dusa-for-microsoft-defender) are public: 283 cloud answers (CAIQ v4.1) and 311 AI answers (AI-CAIQ v1.0.2), including every no. Self-assessments, not audits.
 - **Defender for Endpoint and Exchange Online syncs published.** The [Defender pack](https://github.com/pduggusa/dugganusa-sentinel/tree/main/Defender) is public: custom indicators for Defender for Endpoint and Defender for Business (dry run by default, alert only unless you choose block), Tenant Allow/Block List blocks for Exchange Online, hunting queries and custom detection rules. Guide: [Defender XDR](/siem/defender-xdr/), now with a reference architecture.
 
 ## 2026-12-02
