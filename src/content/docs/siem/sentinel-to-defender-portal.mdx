@@ -1,0 +1,100 @@
+---
+title: Moving Sentinel to the Defender portal
+description: Microsoft Sentinel leaves the Azure portal after March 31, 2027. Where each page you used went in the Microsoft Defender portal, why your DugganUSA feed keeps working, and three checks to run after the move.
+sidebar:
+  order: 1.5
+---
+
+import Shot from '../../../components/Shot.astro';
+
+## What's happening
+
+Microsoft is moving Sentinel out of the Azure portal and into the Microsoft Defender portal ([security.microsoft.com](https://security.microsoft.com)). In Microsoft's words: "After **March 31, 2027**, Microsoft Sentinel will no longer be supported in the Azure portal and will be available only in the Microsoft Defender portal." After that date, Azure portal users get sent to the Defender portal. Microsoft says the move costs nothing extra, and you do not need an E5 license or Defender XDR to use Sentinel there. Your data stays in the same Log Analytics workspace; only the screens move. Source: [Microsoft Sentinel in the Microsoft Defender portal](https://learn.microsoft.com/en-us/azure/sentinel/microsoft-sentinel-defender-portal) and [Transition your Microsoft Sentinel environment to the Defender portal](https://learn.microsoft.com/en-us/azure/sentinel/move-to-defender) (Microsoft Learn, checked December 3, 2026).
+
+If your workspace is not in the Defender portal yet, connect it there under **Setup & configuration > Settings > Microsoft Sentinel**.
+
+## Where did my stuff go
+
+From Microsoft's own [quick reference](https://learn.microsoft.com/en-us/azure/sentinel/microsoft-sentinel-defender-portal#quick-reference). Most pages also still sit under a **Microsoft Sentinel** section in the left menu.
+
+| In the Azure portal (Microsoft Sentinel) | In the Defender portal |
+|---|---|
+| Data connectors | **Setup & configuration > Data management > Data & connectors**, **Connectors** tab, then pick **Classic connectors - Microsoft Sentinel** |
+| Content hub | **Content management > Content hub** |
+| Threat intelligence | **Threat intelligence > Intel explorer** |
+| Analytics | **Investigation & response > Detection > Analytics** (and **Custom detection rules** next to it) |
+| Workbooks | **Dashboards & reports > Workbooks** |
+| Logs | **Investigation & response > Advanced hunting** |
+| Hunting | **Investigation & response > Hunts** |
+| Incidents | **Investigation & response > Incidents & alerts > Incidents** |
+| Automation (rules and playbooks) | **Microsoft Sentinel > Configuration > Automation** (or **Automation** in the main menu) |
+| Watchlists | **Setup & configuration > Data management > Watchlist** |
+| Settings | **Setup & configuration > Settings > Microsoft Sentinel** |
+| Workspace manager | Not available |
+
+<Shot file="move-01-sentinel-menu.png" alt="Defender portal left menu with the Microsoft Sentinel section expanded, and the Threat intelligence > Intel explorer and Investigation & response > Advanced hunting entries visible." />
+
+### Things that change, per Microsoft Learn
+
+- **Old threat-intel table.** `ThreatIntelligenceIndicator` stopped getting new data after July 31, 2025. Use `ThreatIntelIndicators` and `ThreatIntelObjects`. Every DugganUSA query reads those. ([Learn](https://learn.microsoft.com/en-us/azure/sentinel/work-with-stix-objects-indicators))
+- **Alert-only rules go quiet.** An analytics rule with incident creation turned off makes alerts you cannot see in the Defender portal.
+- **Incidents get merged.** Defender's own engine groups alerts into incidents, and the Fusion rule is turned off. Automation rules that match on incident **title**, or on the incident **Description** field, can stop working. Match on the analytics rule name instead.
+- **Bookmarks** are not in Advanced hunting. They are still in **Investigation & response > Hunts**.
+- **Running a playbook by hand** on an alert or an entity is not supported in the Defender portal.
+- **Private Link:** if your workspace blocks public query access, Advanced hunting cannot see your Sentinel data.
+
+([Learn: transition guide](https://learn.microsoft.com/en-us/azure/sentinel/move-to-defender), [Learn: advanced hunting known issues](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-microsoft-defender#known-issues))
+
+## Your DugganUSA feed keeps working
+
+The DugganUSA connection is a **Threat Intelligence - TAXII** connector saved on your Log Analytics workspace, not on a portal page. Moving portals does not touch it: same workspace, same key, same polling. Do **not** set it up again. A second copy gets refused with `There are two connectors with different names and the same kind and context ID.`, which just means you are already connected.
+
+Where to see it now:
+
+- **The connection:** **Data & connectors** (path in the table above), search `TAXII` or `DugganUSA`.
+- **The indicators:** **Threat intelligence > Intel explorer**, filter **Source** = `DugganUSA`. See [Our intel in Microsoft Defender](/siem/defender-threat-intelligence/).
+- **Queries and alerts on your devices and mail:** [Defender XDR hunting and detections](/siem/defender-xdr/).
+- **Setting it up fresh:** [Microsoft Sentinel (Deploy to Azure)](/siem/sentinel/). The [Content hub solution](/siem/sentinel-content-hub/) is waiting on Microsoft's review.
+
+## Three things to check after the move
+
+1. **Indicators still arrive.** In **Investigation & response > Advanced hunting**, paste and run the feed-health query below. Rows mean the feed is in. `HoursSinceLastTaxiiWrite` above 48 means polling stopped: check for `401` or `429` in the [Sentinel troubleshooting table](/siem/sentinel/#troubleshooting).
+2. **Your own queries and rules don't use the old table.** Search your analytics rules, workbooks and saved queries for `ThreatIntelligenceIndicator` (singular, no "s") and switch them to `ThreatIntelIndicators`.
+3. **Your alerts still reach you.** Open **Investigation & response > Detection > Analytics** and make sure every rule you care about has incident creation turned on, then check that your automation rules don't match on incident title or Description.
+
+```kql
+// DugganUSA - feed health: is the feed arriving, what is active, what expires soon, and any malformed rows.
+// Needs: Sentinel onboarded to the Defender portal with the DugganUSA TAXII feed (no Defender license needed).
+// Read it as: LastTaxiiWrite older than 2 days = the connector stopped polling (check the connector page and your
+// DugganUSA key's daily quota); Active = 0 for a type = nothing of that type at your confidence floor.
+// LastUpdateMethod "LogARepublisher" rows are Sentinel's own 7-10 day re-write, not new data from us.
+let dugganusa_identity = "identity--f4a8c3d2-1b9e-4f7a-8c2d-9e3f5b6a7c8d";
+let confidence_floor = 80;
+ThreatIntelIndicators
+| where TimeGenerated > ago(14d)
+| where SourceSystem has "DugganUSA" or tostring(Data.created_by_ref) == dugganusa_identity
+| extend FromSource = LastUpdateMethod != "LogARepublisher"
+| summarize LastSourceWrite = maxif(TimeGenerated, FromSource), arg_max(TimeGenerated, *) by Id
+| extend IndicatorType = tostring(split(ObservableKey, ":")[0])
+| extend Active = IsActive == true and IsDeleted == false and (isempty(ValidUntil) or ValidUntil > now())
+// An IP address served as a domain-name indicator is a known DugganUSA output defect: count it so you can see it go to 0.
+| extend Malformed = ObservableKey == "domain-name:value" and tostring(ObservableValue) matches regex @"^\d{1,3}(\.\d{1,3}){3}$"
+| summarize
+    Active = countif(Active),
+    ActiveAtFloor = countif(Active and Confidence >= confidence_floor),
+    NoExpiry = countif(Active and isempty(ValidUntil)),
+    ExpiringIn7d = countif(Active and isnotempty(ValidUntil) and ValidUntil < now() + 7d),
+    MedianConfidence = percentile(Confidence, 50),
+    MalformedIpAsDomain = countif(Malformed),
+    LastTaxiiWrite = max(LastSourceWrite),
+    Sources = make_set(SourceSystem, 5)
+    by IndicatorType
+| extend HoursSinceLastTaxiiWrite = datetime_diff("hour", now(), LastTaxiiWrite)
+| order by Active desc
+```
+
+<Shot file="move-02-feed-health.png" alt="Advanced hunting in the Defender portal with the feed-health query run: one row per indicator type with Active, ActiveAtFloor, MedianConfidence, LastTaxiiWrite and a HoursSinceLastTaxiiWrite under 48." />
+
+No DugganUSA key yet? Registration is free: [analytics.dugganusa.com/stix/register](https://analytics.dugganusa.com/stix/register).
+
+Moved something we got wrong, or found a spot we missed? Tell us at butterbot@dugganusa.com: it takes one email and we fix the page the same day.

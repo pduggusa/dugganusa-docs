@@ -181,3 +181,16 @@ Every `<Shot file="..."/>` slot in `src/content/docs/siem/*.mdx` is listed here.
 - Visible: Microsoft's Threat Intelligence workbook rendering, with DugganUSA included in its source data.
 - Redact: avatar, workspace id, subscription.
 - Tell the writer whether the workbook has a source filter; the page says "where it offers a source filter".
+
+### move-01-sentinel-menu.png
+- Page: `siem/sentinel-to-defender-portal.mdx`, where did my stuff go
+- URL: `https://security.microsoft.com` (home)
+- First: expand **Microsoft Sentinel** in the left menu; also expand **Threat intelligence** and **Investigation & response**.
+- Visible: the left menu with the Microsoft Sentinel section open, Intel explorer and Advanced hunting entries.
+- Redact: avatar, tenant name if shown.
+
+### move-02-feed-health.png
+- Page: `siem/sentinel-to-defender-portal.mdx`, three things to check
+- Can reuse defender-02-hunting-results.png (same feed-health query) once it exists: copy the PNG to this filename.
+- Visible: feed-health results with HoursSinceLastTaxiiWrite under 48.
+- Redact: avatar.
