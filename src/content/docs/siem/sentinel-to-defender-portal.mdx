@@ -1,6 +1,6 @@
 ---
 title: Moving Sentinel to the Defender portal
-description: Microsoft Sentinel leaves the Azure portal after March 31, 2027. Where each page you used went in the Microsoft Defender portal, why your DugganUSA feed keeps working, and three checks to run after the move.
+description: Microsoft Sentinel leaves the Azure portal after March 31, 2027. Where each page you used went in the Microsoft Defender portal, what the Integrated Security Operations Center (ISOC) changes, why your DugganUSA feed keeps working, and three checks to run after the move.
 sidebar:
   order: 1.5
 ---
@@ -12,6 +12,21 @@ import Shot from '../../../components/Shot.astro';
 Microsoft is moving Sentinel out of the Azure portal and into the Microsoft Defender portal ([security.microsoft.com](https://security.microsoft.com)). In Microsoft's words: "After **March 31, 2027**, Microsoft Sentinel will no longer be supported in the Azure portal and will be available only in the Microsoft Defender portal." After that date, Azure portal users get sent to the Defender portal. Microsoft says the move costs nothing extra, and you do not need an E5 license or Defender XDR to use Sentinel there. Your data stays in the same Log Analytics workspace; only the screens move. Source: [Microsoft Sentinel in the Microsoft Defender portal](https://learn.microsoft.com/en-us/azure/sentinel/microsoft-sentinel-defender-portal) and [Transition your Microsoft Sentinel environment to the Defender portal](https://learn.microsoft.com/en-us/azure/sentinel/move-to-defender) (Microsoft Learn, checked December 3, 2026).
 
 If your workspace is not in the Defender portal yet, connect it there under **Setup & configuration > Settings > Microsoft Sentinel**.
+
+## The Integrated Security Operations Center (ISOC) is a separate choice
+
+At Ignite (November 2026) Microsoft named the next step for Sentinel in Defender the **Integrated Security Operations Center (ISOC)**: SIEM capabilities built into Defender for customers with **Microsoft Defender Suite, Microsoft 365 E5 or Microsoft 365 E7**. Moving your screens to the Defender portal (above) is one thing; opting your Sentinel deployment in to ISOC is another, and Microsoft does not do it for you: "Existing Microsoft Sentinel customers aren't automatically moved to ISOC."
+
+Read Microsoft's terms before opting in. From the [transition guide](https://learn.microsoft.com/en-us/azure/sentinel/transition-existing-sentinel-deployment), checked December 5, 2026:
+
+- **It is tenant-wide and one-way.** "The transition converts all Microsoft Sentinel workspaces in your tenant to ISOC. The process is permanent and can't be undone."
+- **Billing changes.** "ISOC doesn't offer commitment-tier pricing." Discounts negotiated for Sentinel don't carry over, and the Microsoft 365 benefit of 5 MB per user per day doesn't apply to ISOC usage.
+- **Status.** Microsoft's announcement at Ignite says core ISOC capabilities are generally available, while the Learn transition guide still says "ISOC is in preview." We follow the Learn pages.
+- **Not everyone can opt in yet.** Microsoft says customers who onboarded to the Sentinel data lake before September 23, 2026 can't currently opt in.
+
+**What it means for the DugganUSA feed.** Threat intelligence and non-Microsoft data are workspace capabilities in ISOC ("Add an ISOC workspace when you need additional Microsoft and non-Microsoft data ingestion, UEBA, threat intelligence, and other workspace-dependent capabilities", [ISOC overview](https://learn.microsoft.com/en-us/defender-xdr/isoc-overview)). Our feed is a threat-intelligence connector on a workspace, so it belongs on the ISOC workspace. We have **not yet** run our feed in an ISOC tenant ourselves; until we have, run the feed-health check below right after you opt in, and tell us what you see. Microsoft's pages say ingestion charges for non-Microsoft data depend on what you ingest and list no figure we could confirm, so we quote none.
+
+Not on ISOC, or not eligible? Nothing changes: everything else on this page applies, and your feed keeps working.
 
 ## Where did my stuff go
 

@@ -5,6 +5,11 @@ description: Changes to the API, feeds and MCP servers that affect integrations.
 
 Corrections, including our own mistakes, are also published at [analytics.dugganusa.com/updates](https://analytics.dugganusa.com/updates).
 
+## 2026-12-05
+
+- **Defender docs brought up to date with Ignite.** [Moving Sentinel to the Defender portal](/siem/sentinel-to-defender-portal/) now covers Microsoft's Integrated Security Operations Center (ISOC): who is eligible (Defender Suite, Microsoft 365 E5 or E7), that opting in is tenant-wide and can't be undone, the billing changes, and where the DugganUSA feed sits (on the ISOC workspace; not yet tested by us in an ISOC tenant). The [Defender XDR](/siem/defender-xdr/) summary no longer calls Defender for Endpoint custom indicators "coming": they shipped December 4.
+- **Onion addresses have their own feed.** `/api/v1/stix-feed/onions.csv` and `onions.json` list every valid v3 onion address we hold (577 on December 5), with first and last seen, source, confidence and malware family. Same key as the other feeds.
+
 ## 2026-12-04
 
 - **Listed on the CSA STAR Registry.** Our Cloud Security Alliance [STAR Level 1 and STAR for AI Level 1 self-assessments](https://cloudsecurityalliance.org/star/registry/dugganusa-llc/services/dusa-for-microsoft-defender) are public: 283 cloud answers (CAIQ v4.1) and 311 AI answers (AI-CAIQ v1.0.2), including every no. Self-assessments, not audits.
