@@ -14,7 +14,7 @@ export default defineConfig({
       logo: { src: './src/assets/mark.svg', replacesTitle: false },
       favicon: '/favicon.svg',
       customCss: ['./src/styles/brand.css'],
-      components: { ThemeProvider: './src/components/ThemeProvider.astro' },
+      components: { ThemeProvider: './src/components/ThemeProvider.astro', Footer: './src/components/Footer.astro' },
       lastUpdated: true,
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/pduggusa' },

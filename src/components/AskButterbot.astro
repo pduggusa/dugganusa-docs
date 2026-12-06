@@ -1,0 +1,191 @@
+---
+// "Ask Butterbot": a small help box that answers from these docs only (2026-12-06).
+// The answer comes from POST https://analytics.dugganusa.com/api/v1/docs/ask and is rendered as
+// TEXT (textContent, never innerHTML). Source links are built with URL() and shown only when the
+// host is docs.dugganusa.com. No cookies, no storage, no tracking: the server meters model calls.
+const ENDPOINT = 'https://analytics.dugganusa.com/api/v1/docs/ask';
+---
+
+<div class="ab-root" data-endpoint={ENDPOINT} data-pagefind-ignore="all">
+	<button type="button" class="ab-open" aria-expanded="false" aria-controls="ab-panel">
+		Ask Butterbot
+	</button>
+	<div id="ab-panel" class="ab-panel" role="dialog" aria-modal="false" aria-labelledby="ab-title" hidden>
+		<div class="ab-head">
+			<h2 id="ab-title">Ask Butterbot</h2>
+			<button type="button" class="ab-close" aria-label="Close Ask Butterbot">×</button>
+		</div>
+		<p class="ab-note">
+			Answers come from these docs only, written by an AI model running in DugganUSA's Azure.
+			Check the linked page. Please don't type keys, passwords or personal details.
+		</p>
+		<form class="ab-form">
+			<label for="ab-q">Your question about the docs</label>
+			<textarea id="ab-q" name="question" rows="3" maxlength="500" required
+				placeholder="How many queries a day does the free plan get?"></textarea>
+			<div class="ab-row">
+				<span class="ab-count" aria-hidden="true">0/500</span>
+				<button type="submit" class="ab-send">Ask</button>
+			</div>
+		</form>
+		<div class="ab-out" aria-live="polite" aria-atomic="true">
+			<p class="ab-status"></p>
+			<p class="ab-answer"></p>
+			<p class="ab-src-label" hidden>From these pages:</p>
+			<ul class="ab-sources"></ul>
+		</div>
+	</div>
+</div>
+
+<script>
+	const DOCS_HOST = 'docs.dugganusa.com';
+	const MAX = 500;
+
+	function safeDocsUrl(raw: unknown): string | null {
+		if (typeof raw !== 'string') return null;
+		try {
+			const u = new URL(raw);
+			if (u.protocol !== 'https:' || u.hostname !== DOCS_HOST || u.username || u.password || u.port) return null;
+			return u.href;
+		} catch {
+			return null;
+		}
+	}
+
+	function init(root: HTMLElement) {
+		const endpoint = root.dataset.endpoint || '';
+		const openBtn = root.querySelector<HTMLButtonElement>('.ab-open')!;
+		const panel = root.querySelector<HTMLElement>('.ab-panel')!;
+		const closeBtn = root.querySelector<HTMLButtonElement>('.ab-close')!;
+		const form = root.querySelector<HTMLFormElement>('.ab-form')!;
+		const q = root.querySelector<HTMLTextAreaElement>('#ab-q')!;
+		const send = root.querySelector<HTMLButtonElement>('.ab-send')!;
+		const count = root.querySelector<HTMLElement>('.ab-count')!;
+		const status = root.querySelector<HTMLElement>('.ab-status')!;
+		const answer = root.querySelector<HTMLElement>('.ab-answer')!;
+		const srcLabel = root.querySelector<HTMLElement>('.ab-src-label')!;
+		const sources = root.querySelector<HTMLUListElement>('.ab-sources')!;
+		let busy = false;
+
+		const open = () => {
+			panel.hidden = false;
+			openBtn.setAttribute('aria-expanded', 'true');
+			q.focus();
+		};
+		const close = () => {
+			panel.hidden = true;
+			openBtn.setAttribute('aria-expanded', 'false');
+			openBtn.focus();
+		};
+		openBtn.addEventListener('click', () => (panel.hidden ? open() : close()));
+		closeBtn.addEventListener('click', close);
+		panel.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape') { e.preventDefault(); close(); }
+		});
+		q.addEventListener('input', () => { count.textContent = `${q.value.length}/${MAX}`; });
+		q.addEventListener('keydown', (e) => {
+			if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); }
+		});
+
+		const clear = () => {
+			answer.textContent = '';
+			sources.replaceChildren();
+			srcLabel.hidden = true;
+		};
+
+		form.addEventListener('submit', async (e) => {
+			e.preventDefault();
+			if (busy) return;
+			const question = q.value.trim();
+			if (!question) return;
+			if (question.length > MAX) { status.textContent = `Please keep it under ${MAX} characters.`; return; }
+			busy = true;
+			send.disabled = true;
+			clear();
+			status.textContent = 'Looking in the docs…';
+			const ac = new AbortController();
+			const timer = setTimeout(() => ac.abort(), 30000);
+			try {
+				const r = await fetch(endpoint, {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ question }),
+					credentials: 'omit',
+					cache: 'no-store',
+					signal: ac.signal,
+				});
+				let data: any = null;
+				try { data = await r.json(); } catch { data = null; }
+				if (!r.ok || !data || typeof data.answer !== 'string') {
+					status.textContent = data && typeof data.error === 'string'
+						? data.error.slice(0, 300)
+						: 'Ask Butterbot could not answer just now. The search box at the top still works.';
+					return;
+				}
+				status.textContent = '';
+				answer.textContent = data.answer.slice(0, 2000);
+				const list = Array.isArray(data.sources) ? data.sources.slice(0, 6) : [];
+				for (const s of list) {
+					const href = safeDocsUrl(s && s.url);
+					if (!href) continue;
+					const li = document.createElement('li');
+					const a = document.createElement('a');
+					a.href = href;
+					a.textContent = typeof s.title === 'string' && s.title.trim() ? s.title.slice(0, 200) : href;
+					li.appendChild(a);
+					sources.appendChild(li);
+				}
+				srcLabel.hidden = sources.childElementCount === 0;
+			} catch {
+				status.textContent = 'Ask Butterbot could not answer just now. The search box at the top still works.';
+			} finally {
+				clearTimeout(timer);
+				busy = false;
+				send.disabled = false;
+			}
+		});
+	}
+
+	document.querySelectorAll<HTMLElement>('.ab-root').forEach(init);
+</script>
+
+<style>
+	.ab-root { position: fixed; right: 1rem; bottom: 1rem; z-index: 50; font-size: var(--sl-text-sm); }
+	.ab-open {
+		background: var(--sl-color-accent); color: var(--sl-color-white); border: 0; border-radius: 999px;
+		padding: 0.6rem 1rem; font-weight: 600; cursor: pointer; box-shadow: 0 2px 8px rgb(0 0 0 / 0.2);
+	}
+	:root[data-theme='light'] .ab-open { color: #fff; }
+	.ab-open:focus-visible, .ab-close:focus-visible, .ab-send:focus-visible, .ab-panel textarea:focus-visible {
+		outline: 2px solid var(--sl-color-accent-high); outline-offset: 2px;
+	}
+	.ab-panel {
+		position: absolute; right: 0; bottom: 3.25rem; width: min(24rem, calc(100vw - 2rem));
+		max-height: min(70vh, 36rem); overflow-y: auto; background: var(--sl-color-black);
+		color: var(--sl-color-white); border: 1px solid var(--sl-color-hairline); border-radius: 0.75rem;
+		padding: 1rem; box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+	}
+	.ab-panel[hidden] { display: none; }
+	.ab-head { display: flex; justify-content: space-between; align-items: center; }
+	.ab-head h2 { font-size: var(--sl-text-lg); margin: 0; }
+	.ab-close { background: none; border: 0; font-size: 1.5rem; line-height: 1; cursor: pointer; color: inherit; padding: 0 0.25rem; }
+	.ab-note { color: var(--sl-color-gray-2); margin: 0.5rem 0 0.75rem; }
+	.ab-form label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+	.ab-form textarea {
+		width: 100%; box-sizing: border-box; resize: vertical; font: inherit; padding: 0.5rem;
+		border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; background: var(--sl-color-gray-7, transparent); color: inherit;
+	}
+	.ab-row { display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; }
+	.ab-count { color: var(--sl-color-gray-3); }
+	.ab-send {
+		background: var(--sl-color-accent); color: #fff; border: 0; border-radius: 0.5rem; padding: 0.4rem 1rem;
+		font-weight: 600; cursor: pointer;
+	}
+	.ab-send:disabled { opacity: 0.6; cursor: wait; }
+	.ab-out { margin-top: 0.75rem; }
+	.ab-out p { margin: 0.25rem 0; }
+	.ab-answer { white-space: pre-wrap; }
+	.ab-status { color: var(--sl-color-gray-2); }
+	.ab-sources { margin: 0.25rem 0 0; padding-left: 1.25rem; }
+	@media print { .ab-root { display: none; } }
+</style>

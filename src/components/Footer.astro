@@ -1,0 +1,8 @@
+---
+// Starlight Footer override: the default footer, plus the "Ask Butterbot" help box (2026-12-06).
+import Default from '@astrojs/starlight/components/Footer.astro';
+import AskButterbot from './AskButterbot.astro';
+---
+
+<Default><slot /></Default>
+<AskButterbot />
