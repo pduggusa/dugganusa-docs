@@ -7,7 +7,7 @@ sidebar:
 
 This page is read from the ARM templates in [github.com/pduggusa/dugganusa-sentinel](https://github.com/pduggusa/dugganusa-sentinel) at release **1.9.0** (`Solution/**`, 2026-12-06), not from the README. If the README and a template disagree, the template is what deploys.
 
-**What changed in 1.9.0:** the report-hit playbook sends only exact DugganUSA matches; every call to us carries a `User-Agent` naming the playbook and version; the Key Vault grant follows `GrantResponderRole` like every other grant; and the optional AI summary left the enrich playbook for the separate [DUSA AI Pack](#7-dusa-ai-pack-pro-and-enterprise-coming) (the `AzureOpenAI*` parameters are gone: if you set them on 1.8.0, they no longer apply).
+**What changed in 1.9.0:** the report-hit playbook sends only exact DugganUSA matches; every call to us carries a `User-Agent` naming the playbook and version; the Key Vault grant follows `GrantResponderRole` like every other grant; and the optional AI summary left the enrich playbook for the separate [DUSA AI Pack](#7-dusa-ai-pack-pro-and-enterprise-live) (the `AzureOpenAI*` parameters are gone: if you set them on 1.8.0, they no longer apply).
 
 ## The picture
 
@@ -143,7 +143,7 @@ Parameters that change behaviour: `WorkspaceName` (required), `FeedSourceName` (
 
 It creates **no** automation rule. Nothing runs until you attach it to a rule or run it on an incident yourself. Read [what it sends](/defender-sentinel/data-sovereignty/#report-hit-playbook-optional) first.
 
-### 7. DUSA AI Pack (Pro and Enterprise, COMING)
+### 7. DUSA AI Pack (Pro and Enterprise, LIVE)
 
 A separate, optional pack for Pro and Enterprise customers, delivered privately rather than from the public repository. It is built and has run in our own workspace since 2026-12-06; it is not yet offered to customers. Two Logic Apps, both deployed after the enrich playbook into the same resource group:
 
@@ -155,7 +155,7 @@ A separate, optional pack for Pro and Enterprise customers, delivered privately 
 | Role assignments | Microsoft Sentinel Responder (resource group); Log Analytics Reader (workspace, summary); Key Vault Secrets User (the one secret, analyst); Cognitive Services OpenAI User (your Azure OpenAI resource, when it is in the same resource group or created here) | `GrantRoles=true` |
 | empty deployments | `pid-0d45b959-6949-41c1-a182-ca67b316ce68` (every AI Pack template) plus one per feature: see [usage attribution](/defender-sentinel/data-sovereignty/#microsoft-partner-usage-attribution) | `EnableUsageAttribution=true` |
 
-Both are advisory only: one comment per case, never a close, a severity change, a tag or a response action. What each sends, and to whom: [What we give, what we take](/defender-sentinel/data-sovereignty/#dusa-ai-pack-pro-and-enterprise-coming).
+Both are advisory only: one comment per case, never a close, a severity change, a tag or a response action. What each sends, and to whom: [What we give, what we take](/defender-sentinel/data-sovereignty/#dusa-ai-pack-pro-and-enterprise).
 
 ### Not templates: scripts you schedule
 
@@ -187,7 +187,7 @@ Each playbook has its own **system-assigned managed identity**: an identity that
 
 #### DUSA-AI-Summary, DUSA-AI-Analyst (AI Pack)
 
-- See [section 7](#7-dusa-ai-pack-pro-and-enterprise-coming). Granted when `GrantRoles=true`.
+- See [section 7](#7-dusa-ai-pack-pro-and-enterprise-live). Granted when `GrantRoles=true`.
 
 **What the person deploying needs:**
 

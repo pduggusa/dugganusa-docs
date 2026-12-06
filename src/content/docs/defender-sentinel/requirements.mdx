@@ -56,7 +56,7 @@ Pick a tab: **Sentinel** pieces, **Playbooks** (Logic Apps), **Defender and Exch
 - **Template grants:** Sentinel Responder (resource group), Log Analytics Reader (workspace), Key Vault Secrets User (one secret), optionally Sentinel Automation Contributor for Sentinel's own account
 - **DugganUSA plan that is enough:** **Free** works: the verdict only, 25 lookups a day. **Pro** fills every column (confidence, family, neighbours, what it did at our edge, tooling), 2,000 lookups a day. Each indicator looked up is one lookup; up to 10 per incident by default
 
-#### DUSA AI Pack (`DUSA-AI-Summary`, `DUSA-AI-Analyst`; COMING)
+#### DUSA AI Pack (`DUSA-AI-Summary`, `DUSA-AI-Analyst`; LIVE)
 
 - **Microsoft licence or product:** The enrich playbook first. An Azure OpenAI resource you own (or let the template create one) with a chat model deployment (measured: `gpt-5.4-mini`, GlobalStandard). The analyst also needs the Responses API with MCP tools and a deployment of 30 or more capacity (one run uses about 4,000 to 5,000 tokens)
 - **Installer needs (Azure role):** as for the enrich playbook, plus rights to assign a role on the Azure OpenAI resource (or grant it by hand)
@@ -142,6 +142,6 @@ From release 1.9.0, `GrantResponderRole=false` switches off every role assignmen
 | Feed pulls (TAXII polls, CSV files) | 24 a day per collection or file; past that, HTTP 429 | 24 a day per collection or file; past that, each pull uses a query | same as Pro |
 | Enrichment lookups (the enrich playbook) | 25 a day, verdict only | 2,000 a day, every column | from the 50,000-a-day query allowance, every column |
 | Queries (search API) | 10 a day | 2,000 a day | 50,000 a day |
-| DUSA AI Pack (COMING) | no | yes | yes |
+| DUSA AI Pack (LIVE) | no | yes | yes |
 
 Full plan comparison and the reasons behind it: [Free, Pro and Enterprise](/defender-sentinel/plans/).
