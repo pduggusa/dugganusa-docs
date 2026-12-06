@@ -6,7 +6,7 @@ sidebar:
   label: FAQ
 ---
 
-Answers come from the templates and scripts themselves: release **1.9.0** of [dugganusa-sentinel](https://github.com/pduggusa/dugganusa-sentinel), and the separate DUSA AI Pack (Pro and Enterprise). Where we have not tested something, we say so.
+Answers come from the templates and scripts themselves: release **1.9.1** of [dugganusa-sentinel](https://github.com/pduggusa/dugganusa-sentinel), and the separate DUSA AI Pack (Pro and Enterprise). Where we have not tested something, we say so.
 
 ## For the small IT team (most readers)
 
@@ -126,7 +126,7 @@ Indicator values that the playbooks look up, your key, and the usual connection 
 
 ### What is the DUSA AI Pack, and can it close my cases?
 
-A separate pack for **Pro and Enterprise** customers, delivered privately (it is not in the public repository and not open source). It is **coming**: built and running in our own workspace since 2026-12-06, not yet offered.
+A separate pack for **Pro and Enterprise** customers, delivered privately (it is not in the public repository and not open source). It is **live** since 2026-12-06: your Pro or Enterprise key downloads it, see [How do I get the AI Pack?](#how-do-i-get-the-ai-pack).
 
 - **DUSA-AI-Summary** writes a short summary of each case from its structured facts. It runs on **your own** Azure OpenAI and sends **nothing** to DugganUSA.
 - **DUSA-AI-Analyst** lets your own Azure OpenAI model look the case's public indicators up in our read-only Jeevesus service, at most 5 calls, each one listed in the comment, and read what our edge did with them. Behaviour labels such as `config_probe` are described as labels, not as malware. It ends with one of four fixed next steps.
