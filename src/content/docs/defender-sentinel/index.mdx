@@ -6,11 +6,35 @@ sidebar:
   label: Start here
 ---
 
-import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { CardGrid, LinkCard, Steps } from '@astrojs/starlight/components';
 
-**DUSA for Microsoft Defender** is the DugganUSA threat-intelligence feed plus a set of rules, queries and playbooks that run inside your own Microsoft Sentinel and Microsoft Defender. It works with Microsoft's products. It is not made, sold or endorsed by Microsoft.
+**DUSA for Microsoft Defender** puts DugganUSA threat intelligence, rules and playbooks into the Microsoft Defender you already pay for, and into Microsoft Sentinel if you run it, inside your own tenant. It works with Microsoft's products. It is not made, sold or endorsed by Microsoft.
+
+<CardGrid>
+  <LinkCard title="Small IT team, no Azure: start here" description="Business Premium or E3, no Sentinel. Free plan, no Azure cost. Step by step." href="/defender-sentinel/personas/#1-the-small-it-team-microsoft-365-already-paid-for-windows-and-mac-a-website-or-online-shop" />
+  <LinkCard title="Running Sentinel" description="Feed, rules and an enrich playbook that answers the first two questions on every case." href="/defender-sentinel/personas/#3-the-soc-with-microsoft-sentinel" />
+  <LinkCard title="What it costs" description="Pick your Microsoft licence: what you already own, what we add, the cost at 25, 300 and 2,500 seats." href="/defender-sentinel/by-licence/" />
+  <LinkCard title="What leaves your tenant" description="Every byte that reaches DugganUSA, what we keep and for how long." href="/defender-sentinel/data-sovereignty/" />
+</CardGrid>
 
 All of it is free to read and install from our public repository, [github.com/pduggusa/dugganusa-sentinel](https://github.com/pduggusa/dugganusa-sentinel) (release 1.9.0, 2026-12-06). What you pay us for is the API key's daily allowance, and on Pro and Enterprise the separate DUSA AI Pack: see [Free, Pro and Enterprise](/defender-sentinel/plans/).
+
+## Start here: the path with no Azure cost
+
+For the small IT team on Business Premium or E3, with no Sentinel and nobody working cases:
+
+<Steps>
+
+1. **Get a free key**: [register](https://analytics.dugganusa.com/stix/register).
+2. **Exchange block list sync** (BUILT): our worst domains, web addresses and file fingerprints go into the Exchange Online block list you already have.
+3. **Defender indicator sync** (LIVE): our highest-confidence addresses become Defender custom indicators on your Windows PCs and Macs. It alerts first, and blocks only when you choose.
+4. **"Am I affected?"** (LIVE): a free check of what your website or shop homepage loads. [analytics.dugganusa.com/am-i-affected](https://analytics.dugganusa.com/am-i-affected)
+
+</Steps>
+
+That costs $0 from us and $0 in Azure. Move to **Pro** ($99 a month) when 10 lookups a day is not enough. Step by step: [Who uses what, persona 1](/defender-sentinel/personas/#1-the-small-it-team-microsoft-365-already-paid-for-windows-and-mac-a-website-or-online-shop). Guide to the scripts: [Defender XDR](/siem/defender-xdr/).
+
+**The upgrade path**, when you hire security staff or an MSSP: Microsoft Sentinel with our feed, rules, Defender custom detections and the enrich playbook with related cases (LIVE), then the DUSA AI Pack on Pro or Enterprise (COMING: built and running in our own tenant, not yet offered to customers).
 
 ## Who we serve
 
@@ -27,20 +51,21 @@ All of it is free to read and install from our public repository, [github.com/pd
 - **Azure Government, GCC High or sovereign clouds.** We have built and tested in commercial Azure only.
 - **Defender customers without Sentinel who want the playbooks.** Without Sentinel you get the Defender and Exchange syncs. The Graph version of the playbooks is a design, not built.
 
-## Start here: the path with no Azure cost
+## Every page in this section
 
-For the small IT team on Business Premium or E3, with no Sentinel and nobody working cases:
+<CardGrid>
+  <LinkCard title="How it fits" description="What each piece does, in plain words." href="/defender-sentinel/how-it-fits/" />
+  <LinkCard title="Architecture" description="Every resource our templates create, every role they grant, every data flow." href="/defender-sentinel/architecture/" />
+  <LinkCard title="Requirements" description="Microsoft licences, Azure roles and DugganUSA plan, per piece." href="/defender-sentinel/requirements/" />
+  <LinkCard title="By Microsoft licence" description="What Business Premium, E3, E5 and E7 already include, which pieces work on each, and the cost at 25, 300 and 2,500 seats." href="/defender-sentinel/by-licence/" />
+  <LinkCard title="Who uses what" description="Small IT team, MSP, SOC, compliance reader: the job, what to deploy, what it costs." href="/defender-sentinel/personas/" />
+  <LinkCard title="Free, Pro and Enterprise" description="What each plan includes and why, marked live, built or planned." href="/defender-sentinel/plans/" />
+  <LinkCard title="What it costs you to run" description="What you pay Microsoft: ingestion, Logic Apps runs, optional Azure OpenAI. Worked examples." href="/defender-sentinel/customer-cost/" />
+  <LinkCard title="FAQ" description="Public endpoints, removal, admin rights, what happens if we disappear, what happens when we get one wrong, the AI Pack, support." href="/defender-sentinel/faq/" />
+  <LinkCard title="What we give, what we take" description="Data sovereignty: every byte that reaches us, what we keep and for how long." href="/defender-sentinel/data-sovereignty/" />
+</CardGrid>
 
-1. **Get a free key**: [register](https://analytics.dugganusa.com/stix/register).
-2. **Exchange block list sync** (BUILT): our worst domains, web addresses and file fingerprints go into the Exchange Online block list you already have.
-3. **Defender indicator sync** (LIVE): our highest-confidence addresses become Defender custom indicators on your Windows PCs and Macs. It alerts first, and blocks only when you choose.
-4. **"Am I affected?"** (LIVE): a free check of what your website or shop homepage loads. [analytics.dugganusa.com/am-i-affected](https://analytics.dugganusa.com/am-i-affected)
-
-That costs $0 from us and $0 in Azure. Move to **Pro** ($99 a month) when 10 lookups a day is not enough. Step by step: [Who uses what, persona 1](/defender-sentinel/personas/#1-the-small-it-team-microsoft-365-already-paid-for-windows-and-mac-a-website-or-online-shop). Guide to the scripts: [Defender XDR](/siem/defender-xdr/).
-
-**The upgrade path**, when you hire security staff or an MSSP: Microsoft Sentinel with our feed, rules, Defender custom detections and the enrich playbook with related cases (LIVE), then the DUSA AI Pack on Pro or Enterprise (COMING: built and running in our own tenant, not yet offered to customers).
-
-## Shared operational maturity
+## Background: shared operational maturity
 
 A small team cannot build years of edge observation, campaign research and case-handling habits by itself. We share ours:
 
@@ -61,20 +86,6 @@ All of it runs **inside your tenant, under your control**. What comes back to us
 | | The usual connection details: the calling address (Microsoft's, for Sentinel and Logic Apps), time, and a user agent naming the playbook and its version, such as `DUSA-Enrich-Incident/1.9.0` |
 
 Incident and alert titles, comments, closing notes, user, device and mailbox names, your logs and the AI Pack's summaries never leave your tenant through our templates. Our application does not store the indicator values the enrich playbook looks up against your key; it keeps daily counts per key.
-
-## Pages in this section
-
-<CardGrid>
-  <LinkCard title="How it fits" description="What each piece does, in plain words." href="/defender-sentinel/how-it-fits/" />
-  <LinkCard title="Architecture" description="Every resource our templates create, every role they grant, every data flow." href="/defender-sentinel/architecture/" />
-  <LinkCard title="Requirements" description="Microsoft licences, Azure roles and DugganUSA plan, per piece." href="/defender-sentinel/requirements/" />
-  <LinkCard title="By Microsoft licence" description="What Business Premium, E3, E5 and E7 already include, which pieces work on each, and the cost at 25, 300 and 2,500 seats." href="/defender-sentinel/by-licence/" />
-  <LinkCard title="Who uses what" description="Small IT team, MSP, SOC, compliance reader: the job, what to deploy, what it costs." href="/defender-sentinel/personas/" />
-  <LinkCard title="Free, Pro and Enterprise" description="What each plan includes and why, marked live, built or planned." href="/defender-sentinel/plans/" />
-  <LinkCard title="What it costs you to run" description="What you pay Microsoft: ingestion, Logic Apps runs, optional Azure OpenAI. Worked examples." href="/defender-sentinel/customer-cost/" />
-  <LinkCard title="FAQ" description="Public endpoints, removal, admin rights, what happens if we disappear, what happens when we get one wrong, the AI Pack, support." href="/defender-sentinel/faq/" />
-  <LinkCard title="What we give, what we take" description="Data sovereignty: every byte that reaches us, what we keep and for how long." href="/defender-sentinel/data-sovereignty/" />
-</CardGrid>
 
 ## Status words used in this section
 

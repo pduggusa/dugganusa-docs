@@ -35,7 +35,9 @@
   --sl-color-black: #07080d;
   --sl-color-hairline: #1f2433;
 }
-/* Tables never break words mid-word on phones: scroll the table instead. */
-.sl-markdown-content table { display: block; overflow-x: auto; word-break: normal; }
-.sl-markdown-content table th, .sl-markdown-content table td { white-space: nowrap; }
-.sl-markdown-content table td:last-child { white-space: normal; min-width: 16rem; }
+/* Tables: wrap text inside cells (never mid-word) so a table fits the column; scroll only as a fallback.
+   Earlier rule kept every cell but the last on one line, which pushed paragraph cells thousands of px wide. */
+.sl-markdown-content table { display: block; overflow-x: auto; word-break: normal; overflow-wrap: normal; }
+.sl-markdown-content table th, .sl-markdown-content table td { white-space: normal; vertical-align: top; min-width: 5rem; }
+.sl-markdown-content table td:last-child { min-width: 8rem; }
+.sl-markdown-content table code { overflow-wrap: anywhere; }

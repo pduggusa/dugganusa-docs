@@ -165,17 +165,29 @@ Both are advisory only: one comment per case, never a close, a severity change, 
 
 Each playbook has its own **system-assigned managed identity**: an identity that belongs to that one Logic App and is deleted with it. No passwords or client secrets are created.
 
-| Who gets it | Role | Scope | Why | Granted by the template when |
-|---|---|---|---|---|
-| DUSA-Enrich-Incident | Microsoft Sentinel Responder | the resource group | add comments, tags, and (only in `tag-and-raise`) severity | `GrantResponderRole=true` |
-| DUSA-Enrich-Incident | Log Analytics Reader | the workspace | search your own `SecurityIncident` and `SecurityAlert` for related cases | `GrantResponderRole=true` and `RelatedLookbackDays` > 0 |
-| DUSA-Enrich-Incident | Key Vault Secrets User | **one secret** (`<vault>/secrets/<SecretName>`), not the vault | read your DugganUSA key | `GrantResponderRole=true` (1.8.0 and earlier: always) |
-| Azure Security Insights (Sentinel's own service principal) | Microsoft Sentinel Automation Contributor | the resource group | let the automation rule start the playbook | `GrantResponderRole=true` and `SentinelServicePrincipalObjectId` set |
-| DUSA-First-Look | Log Analytics Reader | the workspace | read your logs once | `GrantRoles=true` |
-| DUSA-First-Look | Microsoft Sentinel Responder | the workspace | open and comment its one case | `GrantRoles=true` |
-| DUSA-Report-Feed-Hit | Key Vault Secrets User | one secret | read your DugganUSA key | `GrantResponderRole=true` (1.8.0 and earlier: always) |
-| DUSA-Report-Feed-Hit | Log Analytics Reader | the workspace | check incident values against your own `ThreatIntelIndicators` | `GrantResponderRole=true` |
-| DUSA-AI-Summary, DUSA-AI-Analyst (AI Pack) | see [section 7](#7-dusa-ai-pack-pro-and-enterprise-coming) | | | `GrantRoles=true` |
+#### DUSA-Enrich-Incident
+
+- **Microsoft Sentinel Responder** on the resource group: add comments, tags, and (only in `tag-and-raise`) severity. Granted when `GrantResponderRole=true`.
+- **Log Analytics Reader** on the workspace: search your own `SecurityIncident` and `SecurityAlert` for related cases. Granted when `GrantResponderRole=true` and `RelatedLookbackDays` > 0.
+- **Key Vault Secrets User** on **one secret** (`<vault>/secrets/<SecretName>`), not the vault: read your DugganUSA key. Granted when `GrantResponderRole=true` (1.8.0 and earlier: always).
+
+#### Azure Security Insights (Sentinel's own service principal)
+
+- **Microsoft Sentinel Automation Contributor** on the resource group: let the automation rule start the playbook. Granted when `GrantResponderRole=true` and `SentinelServicePrincipalObjectId` set.
+
+#### DUSA-First-Look
+
+- **Log Analytics Reader** on the workspace: read your logs once. Granted when `GrantRoles=true`.
+- **Microsoft Sentinel Responder** on the workspace: open and comment its one case. Granted when `GrantRoles=true`.
+
+#### DUSA-Report-Feed-Hit
+
+- **Key Vault Secrets User** on one secret: read your DugganUSA key. Granted when `GrantResponderRole=true` (1.8.0 and earlier: always).
+- **Log Analytics Reader** on the workspace: check incident values against your own `ThreatIntelIndicators`. Granted when `GrantResponderRole=true`.
+
+#### DUSA-AI-Summary, DUSA-AI-Analyst (AI Pack)
+
+- See [section 7](#7-dusa-ai-pack-pro-and-enterprise-coming). Granted when `GrantRoles=true`.
 
 **What the person deploying needs:**
 
@@ -186,18 +198,65 @@ Each playbook has its own **system-assigned managed identity**: an identity that
 
 ## Data flows
 
-| # | From → to | Direction | What crosses | Leaves your tenant? |
-|---|---|---|---|---|
-| ① | Sentinel TAXII connector → `analytics.dugganusa.com/api/v1/taxii/` | you pull from us | Request: your key (HTTP Basic, as the password; user name `dugganusa`). Response: STIX indicators and objects into `ThreatIntelIndicators`. | Only the request and your key |
-| ② | DUSA-Enrich-Incident → `analytics.dugganusa.com/api/v1/search/correlate?q=<value>&behavior=1` | out | One GET per indicator, at most `MaxIndicators`: the indicator value (IP, domain, the **host** of a URL, file hash) in the query string; key as `Authorization: Bearer`; `User-Agent: DUSA-Enrich-Incident/1.9.0`. Never the URL path or query, private or reserved addresses, internal names, or `SkipDomains`. | Yes: the indicator values |
-| ③ | DUSA-Enrich-Incident / Report-hit → your Key Vault | in tenant | the playbook's managed-identity token; the secret value comes back. HTTP action inputs and outputs that carry the key are marked secure, so the key is not kept in run history. | No |
-| ④ | DUSA-Enrich-Incident / First Look → `api.loganalytics.io` (your workspace) | in tenant | a KQL query over your `SecurityIncident` / `SecurityAlert` (enrich) or your log tables (First Look) | No (Microsoft's own API) |
-| ⑤ | DUSA-AI-Summary (AI Pack) → **your** Azure OpenAI endpoint | in your tenant's resource | one JSON object of structured fields: verdicts, counts, dates, case numbers, statuses, classifications, reasons and link kinds. No case titles, descriptions, comments, closing notes, user or device names. Temperature 0. | To your own Azure OpenAI resource only, never to DugganUSA |
-| ⑥ | DUSA-Report-Feed-Hit → `analytics.dugganusa.com/api/v1/feed/hit` | out | `{"consumer_kind":"sentinel","hits":[{indicator, action:"alerted", direction:"inbound", count:1}]}` for each value on the incident that **exactly matches a DugganUSA indicator** in your workspace, spelled as the feed spells it; key in `Authorization: Bearer`; `User-Agent: DUSA-Report-Hit/1.9.0`. (1.8.0 and earlier: every IP and URL entity.) | Yes, matches only |
-| ⑦ | mde-indicator-sync / exchange-tabl-sync → `analytics.dugganusa.com/api/v1/stix-feed/*.csv` | you pull from us | key in `Authorization: Bearer`; CSV files back | Only the request and your key |
-| ⑧ | hit-reporter / exchange-tabl-sync hit report → `/api/v1/feed/hit` | out, opt-in | value, action, direction, count, time and a one-way event id, only for indicators that sync created | Yes, those values only |
-| ⑩ | DUSA-AI-Analyst (AI Pack) → your Azure OpenAI → `analytics.dugganusa.com/api/v1/mcp` | out, from Microsoft's Azure OpenAI service | Up to 5 tool calls per case. Arguments are public indicator values (IP addresses, domain names, file hashes), or a family, actor or vendor name one of our own results returned. Your key (read from your Key Vault by the playbook, sent only in a header) and `User-Agent: DUSA-AI-Analyst/0.1.0`. Private, reserved and resolver addresses, reserved and internal names and your `SkipDomains` are withheld before the model sees the case. | Yes: those values |
-| ⑨ | Azure Resource Manager | Microsoft | the empty `pid-` deployment name, which Microsoft associates with the resources deployed with it | To Microsoft, not to DugganUSA |
+#### ① Sentinel TAXII connector → `analytics.dugganusa.com/api/v1/taxii/`
+
+- **Direction:** you pull from us
+- **What crosses:** Request: your key (HTTP Basic, as the password; user name `dugganusa`). Response: STIX indicators and objects into `ThreatIntelIndicators`.
+- **Leaves your tenant?** Only the request and your key
+
+#### ② DUSA-Enrich-Incident → `analytics.dugganusa.com/api/v1/search/correlate?q=<value>&behavior=1`
+
+- **Direction:** out
+- **What crosses:** One GET per indicator, at most `MaxIndicators`: the indicator value (IP, domain, the **host** of a URL, file hash) in the query string; key as `Authorization: Bearer`; `User-Agent: DUSA-Enrich-Incident/1.9.0`. Never the URL path or query, private or reserved addresses, internal names, or `SkipDomains`.
+- **Leaves your tenant?** Yes: the indicator values
+
+#### ③ DUSA-Enrich-Incident / Report-hit → your Key Vault
+
+- **Direction:** in tenant
+- **What crosses:** the playbook's managed-identity token; the secret value comes back. HTTP action inputs and outputs that carry the key are marked secure, so the key is not kept in run history.
+- **Leaves your tenant?** No
+
+#### ④ DUSA-Enrich-Incident / First Look → `api.loganalytics.io` (your workspace)
+
+- **Direction:** in tenant
+- **What crosses:** a KQL query over your `SecurityIncident` / `SecurityAlert` (enrich) or your log tables (First Look)
+- **Leaves your tenant?** No (Microsoft's own API)
+
+#### ⑤ DUSA-AI-Summary (AI Pack) → **your** Azure OpenAI endpoint
+
+- **Direction:** in your tenant's resource
+- **What crosses:** one JSON object of structured fields: verdicts, counts, dates, case numbers, statuses, classifications, reasons and link kinds. No case titles, descriptions, comments, closing notes, user or device names. Temperature 0.
+- **Leaves your tenant?** To your own Azure OpenAI resource only, never to DugganUSA
+
+#### ⑥ DUSA-Report-Feed-Hit → `analytics.dugganusa.com/api/v1/feed/hit`
+
+- **Direction:** out
+- **What crosses:** `{"consumer_kind":"sentinel","hits":[{indicator, action:"alerted", direction:"inbound", count:1}]}` for each value on the incident that **exactly matches a DugganUSA indicator** in your workspace, spelled as the feed spells it; key in `Authorization: Bearer`; `User-Agent: DUSA-Report-Hit/1.9.0`. (1.8.0 and earlier: every IP and URL entity.)
+- **Leaves your tenant?** Yes, matches only
+
+#### ⑦ mde-indicator-sync / exchange-tabl-sync → `analytics.dugganusa.com/api/v1/stix-feed/*.csv`
+
+- **Direction:** you pull from us
+- **What crosses:** key in `Authorization: Bearer`; CSV files back
+- **Leaves your tenant?** Only the request and your key
+
+#### ⑧ hit-reporter / exchange-tabl-sync hit report → `/api/v1/feed/hit`
+
+- **Direction:** out, opt-in
+- **What crosses:** value, action, direction, count, time and a one-way event id, only for indicators that sync created
+- **Leaves your tenant?** Yes, those values only
+
+#### ⑩ DUSA-AI-Analyst (AI Pack) → your Azure OpenAI → `analytics.dugganusa.com/api/v1/mcp`
+
+- **Direction:** out, from Microsoft's Azure OpenAI service
+- **What crosses:** Up to 5 tool calls per case. Arguments are public indicator values (IP addresses, domain names, file hashes), or a family, actor or vendor name one of our own results returned. Your key (read from your Key Vault by the playbook, sent only in a header) and `User-Agent: DUSA-AI-Analyst/0.1.0`. Private, reserved and resolver addresses, reserved and internal names and your `SkipDomains` are withheld before the model sees the case.
+- **Leaves your tenant?** Yes: those values
+
+#### ⑨ Azure Resource Manager
+
+- **Direction:** Microsoft
+- **What crosses:** the empty `pid-` deployment name, which Microsoft associates with the resources deployed with it
+- **Leaves your tenant?** To Microsoft, not to DugganUSA
 
 The Logic App calls leave from Microsoft's Logic Apps outbound addresses for your region, so the address we see on ② and ⑥ is Microsoft's, not your office's. On ⑩ it is the Azure OpenAI service's.
 
