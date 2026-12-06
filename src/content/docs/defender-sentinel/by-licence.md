@@ -14,6 +14,26 @@ Start from the licence you already pay for. This page says what that licence alr
 - **UNKNOWN** means we could not read it on a Microsoft page today. We do not fill gaps from memory.
 - **Our costs** (DugganUSA plan plus what you pay Microsoft to run our pieces) come from [Free, Pro and Enterprise](/defender-sentinel/plans/) and [What it costs you to run](/defender-sentinel/customer-cost/). Those Microsoft running costs depend on how many **incidents** you handle, not how many **seats** you license. Our feed costs the same at 25 seats as at 2,500.
 
+## If you have Business Premium or E3 (most readers)
+
+This is the most common case: a small IT team, no Sentinel, nobody working security cases full time.
+
+| | Microsoft 365 Business Premium | Microsoft 365 E3 |
+|---|---|---|
+| List price | $22 per user per month, up to 300 users | $39 per user per month, no user cap |
+| Device protection you already own | Defender for Business: endpoint detection and response, automated investigation; Windows, Mac, Android, iOS | Defender for Endpoint **Plan 1**: next-generation protection and attack surface reduction. No endpoint detection and response |
+| Mail protection you already own | Defender for Office 365 Plan 1 | Defender for Office 365 Plan 1 |
+| Identity | Entra ID P1 | Entra ID P1 |
+| **What we add, at no Azure cost** | Defender indicator sync (LIVE): our addresses, domains, links and file fingerprints as Defender custom indicators, alert first and block when you choose. Exchange block-list sync (BUILT): up to 1,000 web-address blocks at Plan 1. "Am I affected?" homepage check (LIVE) for your site or shop | Same three |
+| What you do not get | Device hunting on our indicators (needs Plan 2) | Same |
+| DugganUSA plan | **Free**; Pro ($99) when 10 queries a day is not enough | Same |
+| Microsoft cost of adding us | $0 | $0 |
+| Macs | Covered by Defender for Business. We saw our indicator raise an alert on a Mac on 2026-12-04; we have **not** tested blocking on a Mac | Defender for Endpoint Plan 1 on Macs: **not checked** on a Microsoft page today |
+| Before you switch to block | Turn network protection to block mode (IP, URL and domain indicators outside Edge need it), and list your own domains in the sync's protected list | Same |
+| Next step up, and why | Defender Suite (+$10, every user) for device hunting and Plan 2 mail protection. Or Sentinel, when someone will work the cases | Defender Suite (+$12) or E5 (+$21) for device hunting. Or Sentinel, when someone will work the cases |
+
+The step-by-step for this team is [persona 1](/defender-sentinel/personas/#1-the-small-it-team-microsoft-365-already-paid-for-windows-and-mac-a-website-or-online-shop). Every other licence follows.
+
 ## What you already own, by licence
 
 | Licence | List price, per user per month | Endpoint | Email | Identity | Extras that matter here |

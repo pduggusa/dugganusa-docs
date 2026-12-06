@@ -38,14 +38,25 @@ Status: **Live** = enforced in our code and served now (checked against the code
 | **Behavioural intelligence API** | no | no | yes | Listed on the pricing page; we did not find where the code enforces it, so treat it as **unverified** | |
 | **MSP coverage**: one subscription covers the MSP's own stack and every client it manages | no | no (own internal stack only) | yes | Live (a licence term on the pricing page, not a code limit) | An MSP multiplies one key across many tenants; Enterprise's 50,000 a day is sized for that. |
 | **Butterbot assistant** for code examples and integration help | no | 30 turns a day | 100 turns a day | Live | Help with integration work. |
-| **Support** | best-effort email | best-effort email | best-effort email, NET-30 invoicing | Live | We do not offer a response-time guarantee on any plan. |
+| **Support** | none stated (email us anyway) | best-effort email | best-effort email, NET-30 invoicing | Live (live prices list support for Pro and Enterprise only) | We do not offer a response-time guarantee on any plan. |
 | **Buy through Azure Marketplace** (Pro and Enterprise plans, on your Microsoft bill) | n/a | | | **Built**: in Microsoft certification, not live | |
 | **Install from Sentinel Content hub** | | | | **Built**: submitted to Microsoft (pull request 15880), not merged | |
 | **Related cases on Defender XDR without Sentinel** (Microsoft Graph) | | | | **Planned**: design only | |
 
 ## Which plan fits
 
-- **Free**: the feed into Sentinel or Defender for Endpoint, our rules and hunting queries, and the enrich playbook on a handful of cases a day. Enough for a small team on Business Premium.
+### The small IT team: Free first, Pro when you outgrow it
+
+Most of our readers are a small IT team on Microsoft 365 Business Premium or E3, with no Sentinel. For them:
+
+- **Free covers the whole front door.** The Defender indicator sync (LIVE) and the Exchange block-list sync (BUILT) each fit inside Free's 24 pulls a day per file. Run both on one key every 2 hours at most, or use two free keys. The "Am I affected?" homepage check (LIVE) needs no key. Azure cost: none.
+- **Free's limit you will feel first is 10 search queries a day**, used when someone looks an address up by hand or from a script. Ten is enough for "is this address bad?" now and then.
+- **Pro ($99 a month)** when you look things up every day (2,000 queries a day, 500 results a call), want the full answer (confidence, family or actor, neighbours, what it did at our edge) instead of a verdict, or add Sentinel and the enrich playbook on more than two or three incidents a day.
+- **Enterprise** only if you are, or hire, a provider covering other organisations.
+
+### Everyone else
+
+- **Free**: also the feed into Sentinel, our rules and hunting queries, and the enrich playbook on a handful of cases a day.
 - **Pro**: a SOC that wants every case answered in full: up to about 200 incidents a day at 10 indicators each.
 - **Enterprise**: an MSP or MSSP covering clients, or a SOC above that volume, or anyone who needs invoicing and the enterprise analytics endpoints.
 
