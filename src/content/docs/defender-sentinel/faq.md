@@ -136,6 +136,21 @@ A separate pack for **Pro and Enterprise** customers, delivered privately (it is
 
 What each one sends, and what we record: [What we give, what we take](/defender-sentinel/data-sovereignty/#dusa-ai-pack-pro-and-enterprise-coming).
 
+### How do I get the AI Pack?
+
+**Coming:** the download is built but not switched on yet. When it is, it works like this, and this answer will say **Live**.
+
+- **Your key is the ticket.** Ask for download links with your Pro or Enterprise key, sent as a header (never in the address, where it would end up in logs):
+
+  ```bash
+  curl -H "Authorization: Bearer $DUGGANUSA_API_KEY" https://analytics.dugganusa.com/api/v1/ai-pack/links
+  ```
+
+- **You get two links per template, good for one hour.** For `dusa-ai-summary` and `dusa-ai-analyst` the answer lists a download `url`, its `sha256`, and a `deploy_to_azure_url`. Open the Deploy to Azure link and the Azure portal loads the template straight into **Custom deployment**. Or download the file, check its SHA-256 against the answer, and deploy it with `az deployment group create --template-file`.
+- **Links expire after an hour and are tied to your key.** Ask again whenever you need fresh ones; asking does not use any of your daily queries. You can ask about 30 times an hour.
+- **A Free key gets a polite no** (HTTP 403) with a link to [pricing](https://analytics.dugganusa.com/pricing) and to [Free, Pro and Enterprise](/defender-sentinel/plans/).
+- **Deploy the core pack's `DUSA-Enrich-Incident` first**, into the same resource group. The AI Pack reads its comment.
+
 ### What if DugganUSA disappears tomorrow?
 
 | Piece | What happens |
