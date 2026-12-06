@@ -1,0 +1,56 @@
+---
+title: DUSA for Microsoft Defender
+description: What DUSA for Microsoft Defender puts into your Microsoft Sentinel and Defender tenant, who it is for, what it needs, what each plan includes, what it costs you to run, and exactly what reaches DugganUSA.
+sidebar:
+  order: 0
+  label: Start here
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+**DUSA for Microsoft Defender** is the DugganUSA threat-intelligence feed plus a set of rules, queries and playbooks that run inside your own Microsoft Sentinel and Microsoft Defender. It works with Microsoft's products. It is not made, sold or endorsed by Microsoft.
+
+All of it is free to read and install from our public repository, [github.com/pduggusa/dugganusa-sentinel](https://github.com/pduggusa/dugganusa-sentinel) (release 1.8.0, 2026-12-06). What you pay us for is the API key's daily allowance: see [Free, Pro and Enterprise](/defender-sentinel/plans/).
+
+## Shared operational maturity
+
+A small team cannot build years of edge observation, campaign research and case-handling habits by itself. We share ours:
+
+- **What an address actually did** at our edge (which paths it probed, which trap it hit, when).
+- **Research with credit**: indicators from published reports and public lists, each named at its source.
+- **The habit of asking "have we seen this before, and what did we do last time?"**, built into a playbook that reads your own closed cases.
+- **Level 1 and level 2 work done by automation**: tagging, enrichment, related cases, a daily pattern rule. The person (level 3) decides.
+- **Our corrections**, published when we get something wrong.
+
+All of it runs **inside your tenant, under your control**. What comes back to us is small and listed line by line on [What we give, what we take](/defender-sentinel/data-sovereignty/). In short:
+
+| We give (runs in your tenant) | We take (reaches DugganUSA) |
+|---|---|
+| Indicators over TAXII into `ThreatIntelIndicators` | Your API key (in the `Authorization` header) on every call |
+| An enrichment answer per indicator looked up | The indicator values the playbook looks up (an IP, a domain, the host of a URL, a file hash) |
+| Related-case logic, rules, hunting queries, playbooks | Only if you deploy the optional report-hit playbook: the IP and URL entities of the incidents it runs on |
+| | The usual connection details: the calling address (Microsoft's, for Sentinel and Logic Apps), user agent and time |
+
+Incident and alert titles, comments, closing notes, user, device and mailbox names, your logs and the optional AI summary never leave your tenant through our templates. Our application does not store the indicator values the enrich playbook looks up against your key; it keeps daily counts per key.
+
+## Pages in this section
+
+<CardGrid>
+  <LinkCard title="How it fits" description="What each piece does, in plain words." href="/defender-sentinel/how-it-fits/" />
+  <LinkCard title="Architecture" description="Every resource our templates create, every role they grant, every data flow." href="/defender-sentinel/architecture/" />
+  <LinkCard title="Requirements" description="Microsoft licences, Azure roles and DugganUSA plan, per piece." href="/defender-sentinel/requirements/" />
+  <LinkCard title="Who uses what" description="Small IT team, MSP, SOC, compliance reader: the job, what to deploy, what it costs." href="/defender-sentinel/personas/" />
+  <LinkCard title="Free, Pro and Enterprise" description="What each plan includes and why, marked live, built or planned." href="/defender-sentinel/plans/" />
+  <LinkCard title="What it costs you to run" description="What you pay Microsoft: ingestion, Logic Apps runs, optional Azure OpenAI. Worked examples." href="/defender-sentinel/customer-cost/" />
+  <LinkCard title="What we give, what we take" description="Data sovereignty: every byte that reaches us, what we keep and for how long." href="/defender-sentinel/data-sovereignty/" />
+</CardGrid>
+
+## Status words used in this section
+
+- **Live**: released, running, and enforced in our code or served today.
+- **Built**: the code exists, but it is not released, not enforced, or not proven on a live tenant.
+- **Planned**: not built.
+
+**Azure Marketplace:** we are listing DugganUSA in Azure Marketplace. It is not live there yet. Until it is, buy on our [pricing page](https://analytics.dugganusa.com/pricing).
+
+**Attestation:** DugganUSA is listed in the [CSA STAR Registry at Level 1](https://cloudsecurityalliance.org/star/registry/dugganusa-llc). Level 1 is a self-assessment, not an audit. We hold no SOC 2 report.

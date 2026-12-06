@@ -7,7 +7,7 @@ sidebar:
 
 | Endpoint | Key | Use it for |
 |---|---|---|
-| `GET /api/v1/threat-intel/enrichment` | Required | One verdict on an IP or domain, from the DugganUSA corpus plus third-party reputation sources |
+| `GET /api/v1/threat-intel/enrichment` | Required | One verdict on an IP or domain, from the DugganUSA corpus plus third-party lookups (AbuseIPDB appears only as a link to its own page) |
 | `GET /api/v1/adversaries` and `/api/v1/adversaries/:name` | Not required | Threat-actor profiles |
 | `GET /api/v1/threat-intel/kev/search` and `/kev/stats` | Not required | The CISA KEV catalog |
 
@@ -57,7 +57,7 @@ Read `data.summary` for automation. `data.sources` holds the per-source detail.
     "domain": null,
     "timestamp": "2026-10-23T15:20:00.000Z",
     "sources": {
-      "abuseipdb": { "abuseConfidenceScore": 100, "totalReports": 412 },
+      "abuseipdb": { "source": "AbuseIPDB", "url": "https://www.abuseipdb.com/check/185.39.19.176" },
       "virustotal": { "last_analysis_stats": { "malicious": 9 } },
       "threatfox": { "query_status": "ok", "data": [ { "malware": "…" } ] },
       "shodan": { "…": "…" },
@@ -67,8 +67,8 @@ Read `data.summary` for automation. `data.sources` holds the per-source detail.
     "threatScore": { "score": 78, "severity": "CRITICAL", "factors": ["…"] },
     "blockRecommendation": {
       "shouldBlock": true,
-      "reason": "AbuseIPDB: 100% abuse confidence, 412 reports",
-      "reasons": ["AbuseIPDB: 100% abuse confidence, 412 reports", "VirusTotal: 9 engines flagged as malicious"]
+      "reason": "VirusTotal: 9 engines flagged as malicious",
+      "reasons": ["VirusTotal: 9 engines flagged as malicious", "ThreatFox: 1 IOC hits (…)"]
     },
     "summary": {
       "verdict": "malicious",
@@ -86,7 +86,7 @@ Read `data.summary` for automation. `data.sources` holds the per-source detail.
       "dugganusa_ioc_count": 2,
       "dugganusa_block_events": 14,
       "virustotal_detections": "9/94",
-      "abuseipdb_score": 100,
+      "abuseipdb": "https://www.abuseipdb.com/check/185.39.19.176",
       "threatfox_hit": true
     }
   }
@@ -104,6 +104,8 @@ Read `data.summary` for automation. `data.sources` holds the per-source detail.
 | `summary.first_seen` | When the indicator entered the DugganUSA index. It is not when the threat began |
 
 A source that fails or is not configured appears in `sources` with an `error` field instead of data. The verdict is computed from the sources that answered.
+
+AbuseIPDB is a citation only: `sources.abuseipdb` and `summary.abuseipdb` are a link to its public page for the address. We do not republish its score or report count.
 
 Errors: `400` when `ip` is missing or cannot be parsed as an IP or domain; `401` without a valid key.
 

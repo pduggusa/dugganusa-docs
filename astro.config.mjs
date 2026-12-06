@@ -28,6 +28,7 @@ export default defineConfig({
         { label: 'Threat-intel feed', items: [{ autogenerate: { directory: 'feed' } }] },
         { label: 'Firewalls & IDS', items: [{ autogenerate: { directory: 'firewall' } }] },
         { label: 'SIEM & detection', items: [{ autogenerate: { directory: 'siem' } }] },
+        { label: 'DUSA for Microsoft Defender', items: [{ autogenerate: { directory: 'defender-sentinel' } }] },
         { label: 'Search & enrichment', items: [{ autogenerate: { directory: 'search' } }] },
         { label: 'Agent security (MCP)', items: [{ autogenerate: { directory: 'agents' } }] },
         { label: 'Account & keys', items: [{ autogenerate: { directory: 'account' } }] },

@@ -1,0 +1,204 @@
+---
+title: Architecture
+description: Exactly what the DUSA for Microsoft Defender templates deploy into your tenant, read from the templates themselves (release 1.8.0) - every resource, parameter, managed identity, role grant and data flow, and how to remove it all.
+sidebar:
+  order: 2
+---
+
+This page is read from the ARM templates in [github.com/pduggusa/dugganusa-sentinel](https://github.com/pduggusa/dugganusa-sentinel) at release **1.8.0** (`Solution/**`, 2026-12-06), not from the README. If the README and a template disagree, the template is what deploys.
+
+## The picture
+
+```text
+ DugganUSA (outside your tenant)          ║  YOUR MICROSOFT TENANT (your subscription, your region)
+                                          ║
+ analytics.dugganusa.com                  ║   Microsoft Sentinel workspace
+  /api/v1/taxii/  (STIX 2.1 over TAXII)  ─╫─①─► Threat Intelligence - TAXII connector ─► ThreatIntelIndicators
+                                          ║         (Sentinel polls us; key sent as HTTP Basic password)     │
+                                          ║                                                                ▼
+                                          ║   DUSA analytic rules + hunting queries ── read the workspace ──► Incidents
+                                          ║                                                                │
+                                          ║   Automation rule "DUSA - enrich new incidents" ◄──────────────┘
+                                          ║         │ runs
+                                          ║         ▼
+  /api/v1/search/correlate  ◄────────────②╫─  DUSA-Enrich-Incident (Logic App, its own managed identity)
+   (one GET per indicator: the value,     ║     ├─③─► Key Vault: reads ONE secret (your DugganUSA key)
+    Bearer key in the header)             ║     ├─④─► Log Analytics query API: SecurityIncident, SecurityAlert
+                                          ║     │       (your own past cases; stays in your tenant)
+                                          ║     ├─⑤─► YOUR Azure OpenAI (optional; structured fields only)
+                                          ║     └─────► comments + tags on the same incident
+                                          ║
+                                          ║   DUSA-First-Look (run once) ── Log Analytics query API ──► one Informational incident
+                                          ║   DUSA - repeating case pattern (daily rule) ──────────────► Informational incidents
+                                          ║
+  /api/v1/feed/hit  ◄────────────────────⑥╫─  DUSA-Report-Feed-Hit (optional Logic App)
+   (IP and URL entities of the incident)  ║
+                                          ║   Scripts you schedule (not templates):
+  /api/v1/stix-feed/*.csv  ◄─────────────⑦╫─   mde-indicator-sync  ──► Defender for Endpoint custom indicators
+  /api/v1/feed/hit  ◄────────────────────⑧╫─   hit-reporter (opt-in) / exchange-tabl-sync ──► Exchange Tenant Allow/Block List
+                                          ║
+                          TRUST BOUNDARY ═╝   Microsoft Resource Manager: pid-<GUID> deployments (usage attribution, ⑨)
+```
+
+Arrows ① to ⑧ are the only network paths our code opens. Everything else stays inside your tenant. Details per arrow are in [Data flows](#data-flows) below.
+
+The image we drew on 2026-12-04 shows the three feed paths (Sentinel, Defender for Endpoint, Exchange Online). It is still accurate for those paths, but it predates 1.8.0: it does not show the enrich playbook, related cases, the AI summary, First Look, the repeating-pattern rule or the Sentinel report-hit playbook, and its headline "nothing of yours leaves" is too broad: the enrich playbook sends indicator values to us, and report-hit sends incident IP and URL entities (see arrows ② and ⑥).
+
+![Reference architecture dated 2026-12-04: the DugganUSA feed reaches Microsoft Sentinel through the TAXII connector, Defender for Endpoint through mde-indicator-sync, and Exchange Online through the Tenant Allow/Block List sync, all running inside the customer tenant](/img/defender-sentinel/reference-architecture-2026-12-04.png)
+
+## What each template creates
+
+Five Deploy to Azure templates. Each is independent: deploy only the ones you want.
+
+### 1. TAXII connector (`Solution/Data Connectors/dugganusa-taxii-connector.json`)
+
+| Resource | Name |
+|---|---|
+| `Microsoft.SecurityInsights/dataConnectors`, kind `ThreatIntelligenceTaxii` | a GUID; display name = `friendlyName` (default `DUSA-DugganUSA`). Server `https://analytics.dugganusa.com/api/v1/taxii/`, collection `dugganusa-threat-intel`, user name `dugganusa`, password = your key |
+| 3 saved searches (hunting queries) | `DUSA - What arrived (feed health)`, `DUSA - IOC match (firewall and proxy logs)`, `DUSA - New C2 in the last 6 hours` |
+| `Microsoft.Resources/deployments` (empty) | `pid-af386035-690a-49e2-a5d4-82c4527ccd16` (only when `EnableUsageAttribution=true`) |
+
+Parameters that change behaviour: `pollingFrequency` (`OnceADay` default, or `OnceAnHour`), `importFrom` (default: 7 days back), `friendlyName`, `EnableUsageAttribution`.
+
+Your key is stored by Microsoft Sentinel in the connector's configuration (the TAXII connector has no Key Vault option). It is not stored in Key Vault for this piece.
+
+### 2. Analytic rules (`Solution/Analytic Rules/azuredeploy.json`)
+
+| Resource | Name |
+|---|---|
+| Scheduled analytic rule, High, hourly | `DUSA - working credential used from a DugganUSA IP indicator` |
+| Scheduled analytic rule, Informational, daily | `DUSA - daily digest of failed sign-ins from DugganUSA IP indicators` |
+| Scheduled analytic rule, High, hourly | `DUSA - key-shaped secret written to your logs` |
+| 2 saved searches | `DUSA - retro-hunt, which indicators already reached you (last 30 days)`, `DUSA - key-shaped secrets already in your logs (30-day sweep)` |
+| empty deployment | `pid-fe74c0da-cee3-4600-93fe-5a5423e61145` |
+
+No identities, no role grants, no outbound calls. The rules are KQL that runs in your workspace.
+
+### 3. Repeating case pattern (`Solution/Analytic Rules/dusa-repeating-case-pattern.json`)
+
+| Resource | Name |
+|---|---|
+| Scheduled analytic rule, Informational, daily | `DUSA - repeating case pattern` (14 days of cases; 3 or more cases sharing a key) |
+| Saved search | `DUSA - repeating case pattern (last 30 days)` |
+| empty deployment | `pid-85e1db46-d8f1-4a44-ac1c-da9a13e4e6dc` |
+
+No identities, no role grants, no outbound calls.
+
+### 4. Enrich playbook (`Solution/Playbooks/dugganusa-enrich-incident/azuredeploy.json`)
+
+| Resource | Name | Created when |
+|---|---|---|
+| `Microsoft.Logic/workflows` (Consumption), system-assigned managed identity | `PlaybookName` (default `DUSA-Enrich-Incident`) | always |
+| `Microsoft.Web/connections` (Microsoft Sentinel connector, managed identity auth) | `azuresentinel-DUSA-Enrich-Incident` | always |
+| `Microsoft.SecurityInsights/automationRules` | `DUSA - enrich new incidents` (when an incident is created, no conditions, run the playbook) | `CreateAutomationRule=true` (default) |
+| Key Vault secret | `SecretName` (default `dugganusa-api-key`) in your existing vault `KeyVaultName` | only if you paste a key into `DugganUSAKey` |
+| Role assignments | see [Identities and permissions](#identities-and-permissions) | see there |
+| empty deployment | `pid-d1e6d6eb-ee9a-44ea-89c7-e438b9afb7f7` | `EnableUsageAttribution=true` |
+| empty deployment (AI summary on) | `pid-72cff54c-5ad9-497f-bf71-c3edd2235888` | `EnableUsageAttribution=true` and both AI parameters set |
+
+Parameters that change behaviour:
+
+| Parameter | Default | Effect |
+|---|---|---|
+| `Mode` | `tag-only` | `comment-only`: comment only. `tag-only`: comment and `DUSA:` tags and group labels. `tag-and-raise`: also raises severity to High on DugganUSA observed or curated evidence at or above `SeverityConfidenceFloor`, and one step when a related case was closed as a true positive. Never lowers severity, never closes. |
+| `SeverityConfidenceFloor` | 80 | Used only by `tag-and-raise`. |
+| `MaxIndicators` | 10 | Most indicators looked up per incident. Each lookup is one call to us. |
+| `SkipDomains` | `[]` | Your own domains, never sent. Private and reserved addresses and internal names are never sent either. |
+| `RelatedLookbackDays` | 90 | Days of your own cases to search for related cases. 0 turns related cases off. |
+| `AzureOpenAIEndpoint`, `AzureOpenAIDeployment` | empty | Both set: adds the AI summary comment. Empty: no AI call at all. |
+| `AzureOpenAIAccountName` | empty | If the Azure OpenAI resource is in this resource group, the template grants the playbook access to it. |
+| `GrantResponderRole` | true | Lets the template create the role grants below. false: an admin grants them by hand. |
+| `CreateAutomationRule` | true | Creates the automation rule. |
+| `SentinelServicePrincipalObjectId` | empty | If set (with `GrantResponderRole`), grants Sentinel's own account permission to run playbooks in the resource group. |
+| `EnableUsageAttribution` | true | See [usage attribution](/defender-sentinel/data-sovereignty/#microsoft-partner-usage-attribution). |
+
+### 5. First Look (`Solution/Playbooks/dugganusa-first-look/azuredeploy.json`)
+
+| Resource | Name | Created when |
+|---|---|---|
+| `Microsoft.Logic/workflows`, system-assigned managed identity, recurrence trigger every 12 months (runs once on deploy) | `DUSA-First-Look` | always |
+| Role assignments | Log Analytics Reader and Microsoft Sentinel Responder on the workspace | `GrantRoles=true` (default) |
+| empty deployment | `pid-644f456e-c57f-4471-ab1d-d6f590ef813c` | `EnableUsageAttribution=true` |
+
+Parameters: `LookbackDays` (90), `ConfidenceFloor` (80), `FeedSourceName` (`DugganUSA`), `SkipTables` (leave Basic and Auxiliary tables out: those bill per GB scanned), `GrantRoles`. It makes **no** call to DugganUSA: it reads indicators already in your workspace and your own logs, and opens one case through Azure Resource Manager. Delete it after reading the case.
+
+### 6. Report-hit playbook, optional (`Solution/Playbooks/dugganusa-report-hit/azuredeploy.json`)
+
+| Resource | Name | Created when |
+|---|---|---|
+| `Microsoft.Logic/workflows`, system-assigned managed identity, Sentinel incident trigger | `DUSA-Report-Feed-Hit` | always |
+| `Microsoft.Web/connections` (Microsoft Sentinel connector) | `azuresentinel-DUSA-Report-Feed-Hit` | always |
+| Key Vault secret | as for the enrich playbook | only if you paste a key |
+| Role assignment | Key Vault Secrets User on the one secret | always |
+| empty deployment | `pid-cd5571d9-8c49-4560-9f4c-96f828b13966` | `EnableUsageAttribution=true` |
+
+It creates **no** automation rule. Nothing runs until you attach it to a rule or run it on an incident yourself. Read [what it sends](/defender-sentinel/data-sovereignty/#report-hit-playbook-optional) first.
+
+### Not templates: scripts you schedule
+
+`Defender/mde-indicator-sync` (Node.js) and `Defender/exchange-tabl-sync` (PowerShell 7) run wherever you schedule them, with an Entra app registration you create (`Ti.ReadWrite.All` for Defender for Endpoint; Exchange Online PowerShell for the block list). `Defender/hit-reporter` is an opt-in script. None of them is deployed by a template.
+
+## Identities and permissions
+
+Each playbook has its own **system-assigned managed identity**: an identity that belongs to that one Logic App and is deleted with it. No passwords or client secrets are created.
+
+| Who gets it | Role | Scope | Why | Granted by the template when |
+|---|---|---|---|---|
+| DUSA-Enrich-Incident | Microsoft Sentinel Responder | the resource group | add comments, tags, and (only in `tag-and-raise`) severity | `GrantResponderRole=true` |
+| DUSA-Enrich-Incident | Log Analytics Reader | the workspace | search your own `SecurityIncident` and `SecurityAlert` for related cases | `GrantResponderRole=true` and `RelatedLookbackDays` > 0 |
+| DUSA-Enrich-Incident | Key Vault Secrets User | **one secret** (`<vault>/secrets/<SecretName>`), not the vault | read your DugganUSA key | **always** |
+| DUSA-Enrich-Incident | Cognitive Services OpenAI User | your Azure OpenAI resource | call your deployment for the AI summary | `GrantResponderRole=true` and all three AI parameters set |
+| Azure Security Insights (Sentinel's own service principal) | Microsoft Sentinel Automation Contributor | the resource group | let the automation rule start the playbook | `GrantResponderRole=true` and `SentinelServicePrincipalObjectId` set |
+| DUSA-First-Look | Log Analytics Reader | the workspace | read your logs once | `GrantRoles=true` |
+| DUSA-First-Look | Microsoft Sentinel Responder | the workspace | open and comment its one case | `GrantRoles=true` |
+| DUSA-Report-Feed-Hit | Key Vault Secrets User | one secret | read your DugganUSA key | **always** |
+
+**What the person deploying needs:**
+
+- **TAXII connector, analytic rules, repeating pattern:** Microsoft Sentinel Contributor on the workspace's resource group (Contributor or Owner also work). The 30-day hunting queries are saved searches in the workspace.
+- **Enrich, First Look, report-hit:** permission to create Logic Apps and connections (Logic App Contributor, or Contributor), **plus** permission to create role assignments (Owner, User Access Administrator, or Role Based Access Control Administrator).
+  - Note: the **Key Vault Secrets User** grant in the enrich and report-hit templates is not switched off by `GrantResponderRole=false`. Whoever deploys those two templates needs permission to assign roles on that secret, whatever `GrantResponderRole` says.
+- Our read-only checker, `Tools/Test-DugganUSAReadiness.ps1`, reports which of these you hold before you deploy.
+
+## Data flows
+
+| # | From → to | Direction | What crosses | Leaves your tenant? |
+|---|---|---|---|---|
+| ① | Sentinel TAXII connector → `analytics.dugganusa.com/api/v1/taxii/` | you pull from us | Request: your key (HTTP Basic, as the password; user name `dugganusa`). Response: STIX indicators and objects into `ThreatIntelIndicators`. | Only the request and your key |
+| ② | DUSA-Enrich-Incident → `analytics.dugganusa.com/api/v1/search/correlate?q=<value>&behavior=1` | out | One GET per indicator, at most `MaxIndicators`: the indicator value (IP, domain, the **host** of a URL, file hash) in the query string; key as `Authorization: Bearer`. Never the URL path or query, private or reserved addresses, internal names, or `SkipDomains`. | Yes: the indicator values |
+| ③ | DUSA-Enrich-Incident / Report-hit → your Key Vault | in tenant | the playbook's managed-identity token; the secret value comes back. HTTP action inputs and outputs that carry the key are marked secure, so the key is not kept in run history. | No |
+| ④ | DUSA-Enrich-Incident / First Look → `api.loganalytics.io` (your workspace) | in tenant | a KQL query over your `SecurityIncident` / `SecurityAlert` (enrich) or your log tables (First Look) | No (Microsoft's own API) |
+| ⑤ | DUSA-Enrich-Incident → **your** Azure OpenAI endpoint | in your tenant's resource | one JSON object of structured fields: verdicts, counts, dates, case numbers, statuses, classifications, reasons and link kinds. No case titles, descriptions, comments, closing notes, user or device names. Temperature 0. | To your own Azure OpenAI resource only, never to DugganUSA |
+| ⑥ | DUSA-Report-Feed-Hit → `analytics.dugganusa.com/api/v1/feed/hit` | out | `{"consumer_kind":"sentinel","hits":[{indicator, action:"alerted", direction:"inbound", count:1}]}` for **every IP and URL entity on the incident** (full URL), key in `Authorization: Bearer` | Yes |
+| ⑦ | mde-indicator-sync / exchange-tabl-sync → `analytics.dugganusa.com/api/v1/stix-feed/*.csv` | you pull from us | key in `Authorization: Bearer`; CSV files back | Only the request and your key |
+| ⑧ | hit-reporter / exchange-tabl-sync hit report → `/api/v1/feed/hit` | out, opt-in | value, action, direction, count, time and a one-way event id, only for indicators that sync created | Yes, those values only |
+| ⑨ | Azure Resource Manager | Microsoft | the empty `pid-` deployment name, which Microsoft associates with the resources deployed with it | To Microsoft, not to DugganUSA |
+
+The Logic App calls leave from Microsoft's Logic Apps outbound addresses for your region, so the address we see on ② and ⑥ is Microsoft's, not your office's.
+
+## Good practice
+
+- **Least privilege.** Leave `GrantResponderRole=true` only if you are happy for the template to grant the roles above; otherwise set it to false and grant them yourself, at the same narrow scopes. Keep `Mode=tag-only` until you have watched a week of cases.
+- **Keys in Key Vault, not in parameter files.** Put the key in a vault that uses Azure RBAC, leave `DugganUSAKey` empty, and do not save the key in a parameters file or a pipeline variable in plain text. The TAXII connector is the exception: Sentinel stores its key in the connector.
+- **Azure OpenAI with keys turned off.** If you turn on the AI summary, the playbook signs in with its managed identity, so you can set `disableLocalAuth` to true on the Azure OpenAI resource and allow no API keys at all.
+- **Separate keys per job if you like.** One key works everywhere, but a separate key for the playbooks lets you revoke one job without stopping the feed.
+- **Retention.** Set the workspace to 90 days (free with Sentinel on the Analytics tier); related cases and First Look can only see as far back as you keep data.
+
+## Remove everything
+
+Everything we create starts with **DUSA** (or `pid-` for the empty attribution deployments).
+
+1. **Automation rules:** Sentinel > Automation, search `DUSA`, delete *DUSA - enrich new incidents*.
+2. **Analytic rules and hunting queries:** Sentinel > Analytics and > Hunting, search `DUSA`, delete.
+3. **Logic Apps and their connections:** in the resource group, delete `DUSA-Enrich-Incident`, `DUSA-First-Look`, `DUSA-Report-Feed-Hit` and the `azuresentinel-DUSA-*` connections. Their managed identities go with them. Role assignments left behind show as "Identity not found" under Access control (IAM): remove them.
+4. **TAXII connector:** Sentinel > Data connectors > Threat Intelligence - TAXII, delete the `DUSA-DugganUSA` connection. Indicators already imported expire on their own valid-until dates, or delete them in Intel explorer.
+5. **Key Vault secret:** delete `dugganusa-api-key` if nothing else uses it, and revoke the key with us.
+6. **Attribution deployments:** resource group > Deployments, delete the `pid-` entries (they hold no resources).
+7. **Scripts:** unschedule mde-indicator-sync and exchange-tabl-sync. They have no "remove all" switch. Their entries are easy to find: Defender for Endpoint indicators they created have a title starting `DugganUSA:` (Settings > Endpoints > Indicators), and Tenant Allow/Block List entries carry the note `DugganUSA: feed-sync`. Delete those, or let them reach their expiry dates. Your own entries are never touched by either script. Then delete the Entra app registrations you created for them.
+
+A quick list from the Azure CLI (read-only):
+
+```sh
+az resource list -g <resource-group> --query "[?starts_with(name,'DUSA') || starts_with(name,'azuresentinel-DUSA')].{name:name,type:type}" -o table
+az deployment group list -g <resource-group> --query "[?starts_with(name,'pid-')].name" -o tsv
+```

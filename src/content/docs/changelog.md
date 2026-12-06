@@ -5,6 +5,12 @@ description: Changes to the API, feeds and MCP servers that affect integrations.
 
 Corrections, including our own mistakes, are also published at [analytics.dugganusa.com/updates](https://analytics.dugganusa.com/updates).
 
+## 2026-12-06
+
+- **New section: [DUSA for Microsoft Defender](/defender-sentinel/).** One place for Sentinel and Defender customers: what each piece does, the [architecture](/defender-sentinel/architecture/) read from the 1.8.0 templates (every resource, role grant and data flow, and how to remove it all), [requirements](/defender-sentinel/requirements/) per piece, [who uses what](/defender-sentinel/personas/), [Free, Pro and Enterprise](/defender-sentinel/plans/) with each line marked live, built or planned, [what it costs you to run](/defender-sentinel/customer-cost/) on your Microsoft bill, and [what we give, what we take](/defender-sentinel/data-sovereignty/).
+- **Correction: the optional Sentinel report-hit playbook sends more than we said.** Our README and setup page said it sends "only the matched indicator value". In release 1.8.0 it sends every IP and URL entity on the incident it runs on, and our server keeps values that do not match our feed. Attach it only to incidents raised by DugganUSA rules until a filtered version ships. Details: [What we give, what we take](/defender-sentinel/data-sovereignty/#report-hit-playbook-optional).
+- **Enrichment example updated.** [Enrichment](/search/enrichment/) now shows AbuseIPDB the way the API returns it since today: a link to AbuseIPDB's own page, never its score or report count.
+
 ## 2026-12-05
 
 - **Defender docs brought up to date with Ignite.** [Moving Sentinel to the Defender portal](/siem/sentinel-to-defender-portal/) now covers Microsoft's Integrated Security Operations Center (ISOC): who is eligible (Defender Suite, Microsoft 365 E5 or E7), that opting in is tenant-wide and can't be undone, the billing changes, and where the DugganUSA feed sits (on the ISOC workspace; not yet tested by us in an ISOC tenant). The [Defender XDR](/siem/defender-xdr/) summary no longer calls Defender for Endpoint custom indicators "coming": they shipped December 4.
