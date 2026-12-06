@@ -39,7 +39,8 @@ Our indicators land in the `ThreatIntelIndicators` table (and a little in `Threa
 - **Retention:** the first **90 days are free** on a Sentinel workspace (Analytics tier); longer is charged. [Learn: Sentinel billing, updated 2026-12-05](https://learn.microsoft.com/en-us/azure/sentinel/billing)
 - **Free trial:** the first 10 GB a day is free for 31 days when you turn Sentinel on (20 workspaces per tenant). Same page.
 - **Commitment tiers** (100 GB a day and up) lower the per-GB price; at that size our feed is a rounding error.
-- Microsoft also offers data grants (for example the Defender XDR benefit and the Defender for Servers allowance). Whether any of them covers threat-intelligence tables in your agreement: **UNKNOWN**, check your bill.
+- **The Microsoft 365 E5 and E7 data grant does not cover our feed.** The grant (up to 5 MB per user per day, under EA, EAS or CSP) lists Entra sign-in and audit logs, Defender for Cloud Apps shadow-IT data, Information Protection logs and the Defender advanced hunting tables; `ThreatIntelIndicators` is not on the list ([Azure offer page](https://azure.microsoft.com/en-us/pricing/offers/sentinel-microsoft-365-offer), read 2026-12-06). It can cover the sign-in logs our sign-in rules need. Whether the Defender for Servers allowance covers threat-intelligence tables: **UNKNOWN**, check your bill.
+- **ISOC.** Microsoft's Ignite 2026 Sentinel blog says the Integrated Security Operations Center offers "lower-cost ingestion at $2.4 per GB". We found no such meter in the Retail Prices API (East US pay-as-you-go is still $4.30 on 2026-12-06) and have not run our feed in an ISOC tenant, so the tables below do not use it. If it applied, our feed would be about $1.80 a month.
 
 ### 2. Logic Apps runs (the playbooks)
 
@@ -157,6 +158,7 @@ DugganUSA plan: **Enterprise** (one subscription covers every client you manage)
 
 - **Your other Sentinel data** (sign-in logs, firewall logs): our sign-in rules need Entra sign-in logs in the workspace. If you do not already send them, that ingestion is a new cost and usually much larger than our feed. **UNKNOWN** for you; check **Usage and estimated costs** in the workspace.
 - **Microsoft Sentinel data lake** charges, if you move tables there.
-- **Security Copilot**: our prompts are not a plugin and are untested; capacity is billed by Microsoft.
+- **Security Copilot**: our prompts are not a plugin and are untested. Microsoft 365 E5 and E7 include 400 Security Compute Units a month per 1,000 licences (up to 10,000); without E5 or E7, Microsoft shows no list price for provisioned units (its example uses $4 per unit), so **UNKNOWN**.
+- **Your Microsoft 365 licence.** Always the bigger bill. Side by side with our costs at 25, 300 and 2,500 seats: [By Microsoft licence](/defender-sentinel/by-licence/).
 
 Sources (all read 2026-12-06): [Azure Retail Prices API](https://prices.azure.com/api/retail/prices) (meters: Sentinel "Pay-as-you-go Analysis"; Logic Apps "Consumption Built-in Actions", "Consumption Standard Connector Actions", "Consumption Data Retention"; Key Vault "Operations"; Foundry Models "5.4 mini Inp Gl", "5.4 mini cd Inp Gl", "5.4 mini Opt Gl"), [Microsoft Sentinel pricing](https://www.microsoft.com/en-us/security/pricing/microsoft-sentinel/), [Logic Apps pricing](https://azure.microsoft.com/en-us/pricing/details/logic-apps/), [Azure OpenAI pricing](https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/), and the Learn pages linked above.

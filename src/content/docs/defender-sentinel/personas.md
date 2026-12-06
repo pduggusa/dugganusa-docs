@@ -21,6 +21,8 @@ Costs below are list prices. "Microsoft" means what you pay Microsoft, not us; h
 
 **What they do not get (yet):** the playbooks, related cases and the AI summary all need Sentinel. The Defender-only version through Microsoft Graph is a design, not built.
 
+**Licence facts (Microsoft, read 2026-12-06):** Business Premium is $22 per user per month list and stops at 300 users. It includes Defender for Business, Defender for Office 365 Plan 1 (block-list cap 1,000 web addresses) and Entra ID P1. Device hunting needs Defender for Endpoint Plan 2: the Defender Suite add-on (+$10) gives it only once **every** user is licensed and Microsoft Support switches the tenant. Full ladder: [By Microsoft licence](/defender-sentinel/by-licence/).
+
 **What it costs them:**
 
 - DugganUSA: **Free** is enough (both scripts fit in the 24 feed pulls a day per file; run both on one key every 2 hours at most, or use two free keys).
@@ -38,6 +40,7 @@ Costs below are list prices. "Microsoft" means what you pay Microsoft, not us; h
 
 - DugganUSA: **Enterprise**. One Enterprise subscription covers the MSP's own stack and every client it manages (pricing page). Pro covers your own internal stack only. Enrichment draws from the 50,000-a-day query allowance. Feed pulls are 24 a day per collection or file **per key**: 20 client workspaces each polling once a day fit; hourly polling on one key goes past 24 and each extra poll uses a query.
 - Microsoft: each client workspace pays its own Microsoft costs (ingestion, Logic Apps runs). See the worked example for a mid-sized client on the cost page.
+- Licences differ client by client. Which of our pieces work on each client's Microsoft 365 licence (Business Premium, E3, E5, the Defender Suite add-ons) is on [By Microsoft licence](/defender-sentinel/by-licence/).
 
 ## 3. The SOC with Microsoft Sentinel
 
@@ -53,6 +56,7 @@ Costs below are list prices. "Microsoft" means what you pay Microsoft, not us; h
 
 - DugganUSA: **Pro**. 50 incidents with up to 10 indicators each is up to 500 lookups a day, well inside Pro's 2,000. Free's 25 a day would cover two or three incidents.
 - Microsoft: roughly **$4 to $26 a month** (East US list prices) on top of what they already pay, depending on region and on whether the AI summary is on. Breakdown: [worked example B](/defender-sentinel/customer-cost/#b-soc-on-sentinel-50-incidents-a-day).
+- Their Microsoft licence is the bigger number by far: at 2,500 seats, E5 lists at $150,000 a month. On E5 or E7 they also get Security Copilot units and a Sentinel data grant that can cover sign-in logs, but **not** our feed. See [By Microsoft licence](/defender-sentinel/by-licence/).
 
 ## 4. The compliance reader or CISO
 
