@@ -34,7 +34,7 @@ For the small IT team on Business Premium or E3, with no Sentinel and nobody wor
 
 That costs $0 from us and $0 in Azure. Move to **Pro** ($99 a month) when 10 lookups a day is not enough. Step by step: [Who uses what, persona 1](/defender-sentinel/personas/#1-the-small-it-team-microsoft-365-already-paid-for-windows-and-mac-a-website-or-online-shop). Guide to the scripts: [Defender XDR](/siem/defender-xdr/).
 
-**The upgrade path**, when you hire security staff or an MSSP: Microsoft Sentinel with our feed, rules, Defender custom detections and the enrich playbook with related cases (LIVE), then the DUSA AI Pack on Pro or Enterprise (COMING: built and running in our own tenant, not yet offered to customers).
+**The upgrade path**, when you hire security staff or an MSSP: Microsoft Sentinel with our feed, rules, Defender custom detections and the enrich playbook with related cases (LIVE), then the DUSA AI Pack on Pro or Enterprise (LIVE: Pro and Enterprise keys download it).
 
 ## Who we serve
 
@@ -82,7 +82,7 @@ All of it runs **inside your tenant, under your control**. What comes back to us
 | Indicators over TAXII into `ThreatIntelIndicators` | Your API key (in the `Authorization` header) on every call |
 | An enrichment answer per indicator looked up | The indicator values the playbook looks up (an IP, a domain, the host of a URL, a file hash) |
 | Related-case logic, rules, hunting queries, playbooks | Only if you deploy the optional report-hit playbook: values on your incidents that exactly match a DugganUSA indicator (from 1.9.0; 1.8.0 and earlier sent every IP and URL entity, so redeploy it) |
-| The DUSA AI Pack (Pro and Enterprise, COMING), on **your own** Azure OpenAI | The AI summary sends us nothing. The AI analyst sends up to 5 public indicator values per case, from Microsoft's Azure OpenAI service |
+| The DUSA AI Pack (Pro and Enterprise, LIVE), on **your own** Azure OpenAI | The AI summary sends us nothing. The AI analyst sends up to 5 public indicator values per case, from Microsoft's Azure OpenAI service |
 | | The usual connection details: the calling address (Microsoft's, for Sentinel and Logic Apps), time, and a user agent naming the playbook and its version, such as `DUSA-Enrich-Incident/1.9.0` |
 
 Incident and alert titles, comments, closing notes, user, device and mailbox names, your logs and the AI Pack's summaries never leave your tenant through our templates. Our application does not store the indicator values the enrich playbook looks up against your key; it keeps daily counts per key.

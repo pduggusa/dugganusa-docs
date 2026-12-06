@@ -73,7 +73,7 @@ So one incident costs between **$0.0008** (31 executions, all at the built-in pr
 
 Each playbook run reads one secret: **$0.03 per 10,000 operations** (Standard vault, East US). 1,500 runs a month is under half a cent.
 
-### 5. Azure OpenAI, only with the DUSA AI Pack (Pro and Enterprise, coming)
+### 5. Azure OpenAI, only with the DUSA AI Pack (Pro and Enterprise)
 
 The AI Pack's comments are written by **your own** Azure OpenAI deployment. We measured with **gpt-5.4-mini** on a **Global Standard** deployment.
 

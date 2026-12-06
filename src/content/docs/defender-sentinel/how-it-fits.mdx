@@ -68,14 +68,14 @@ One-click install from inside Sentinel.
 
 ### The DUSA AI Pack (Pro and Enterprise)
 
-#### DUSA AI Pack: DUSA-AI-Summary (Pro and Enterprise) <Badge text="Coming" variant="note" />
+#### DUSA AI Pack: DUSA-AI-Summary (Pro and Enterprise) <Badge text="Live" variant="success" />
 
 A 3 to 4 sentence summary of the case, written by **your own** Azure OpenAI deployment from the case's structured facts only, ending with one of a fixed set of next steps. Sends nothing to DugganUSA.
 
 - **Lands in:** An incident comment
 - **Status:** **Coming** (running in our own tenant since 2026-12-06). Release 1.8.0 had an earlier version inside the enrich playbook; 1.9.0 removed it from the core pack
 
-#### DUSA AI Pack: DUSA-AI-Analyst (Pro and Enterprise) <Badge text="Coming" variant="note" />
+#### DUSA AI Pack: DUSA-AI-Analyst (Pro and Enterprise) <Badge text="Live" variant="success" />
 
 Your own Azure OpenAI model looks this case's public indicators up in our read-only Jeevesus service (at most 5 calls, each one listed in the comment), reads what our edge did with them, and writes a summary with one of four fixed next steps.
 
@@ -127,7 +127,7 @@ The "we've seen this before" logic for tenants that have Defender XDR but no Sen
    - a comment, *DUSA enrichment*: one row per indicator, with the verdict, confidence, family, network neighbours, what it did at our edge, and when we first and last saw it;
    - tags such as `DUSA:observed` and group labels such as `DUSA-net:203.0.113.0/24`;
    - a second comment, *DUSA - related cases (open and closed)*: the most useful earlier case in your workspace (who closed it, how, the closing note), and a table of other related cases with one sentence each on why they are related;
-   - with the AI Pack (Pro and Enterprise, coming), a summary comment from your own Azure OpenAI, and on demand an analyst comment.
+   - with the AI Pack (Pro and Enterprise), a summary comment from your own Azure OpenAI, and on demand an analyst comment.
 4. A person reads one case that already says what is known. They decide.
 
 What the playbook never does: close a case, lower a severity, or change anything outside the incident it runs on. In the default mode (`tag-only`) it does not change severity at all.

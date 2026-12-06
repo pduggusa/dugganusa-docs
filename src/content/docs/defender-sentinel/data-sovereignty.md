@@ -25,8 +25,8 @@ All of it runs **in your tenant, under your control**. What comes back to us is 
 | One enrichment answer per indicator the playbook looks up | The indicator values the enrich playbook looks up: an IP, a domain, the host part of a URL, a file hash |
 | Related-case logic over your own cases | nothing (it never calls us) |
 | Analytic rules, hunting queries, the repeating-pattern rule, First Look | nothing (they never call us) |
-| AI Pack: `DUSA-AI-Summary` (on **your** Azure OpenAI; Pro and Enterprise, coming) | nothing (it never calls us) |
-| AI Pack: `DUSA-AI-Analyst` (on **your** Azure OpenAI; Pro and Enterprise, coming) | up to 5 lookups per case through our read-only Jeevesus service: public indicator values, from Microsoft's Azure OpenAI service |
+| AI Pack: `DUSA-AI-Summary` (on **your** Azure OpenAI; Pro and Enterprise) | nothing (it never calls us) |
+| AI Pack: `DUSA-AI-Analyst` (on **your** Azure OpenAI; Pro and Enterprise) | up to 5 lookups per case through our read-only Jeevesus service: public indicator values, from Microsoft's Azure OpenAI service |
 | Device and mail block-list syncs | the CSV download requests |
 | | **Only if you deploy and attach the optional report-hit playbook:** values on your incidents that exactly match a DugganUSA indicator (release 1.9.0; earlier releases sent more, see below) |
 
@@ -87,7 +87,7 @@ We read every HTTP action in the six public templates and the two AI Pack playbo
 
 These make **no** call to DugganUSA. Related cases and First Look query your workspace through Microsoft's Log Analytics API with the playbook's own identity. The Defender custom detections run inside Defender over indicators you already imported.
 
-### DUSA AI Pack (Pro and Enterprise, coming)
+### DUSA AI Pack (Pro and Enterprise)
 
 A separate pack, delivered privately to Pro and Enterprise customers, built and running in our own workspace since 2026-12-06. Both playbooks call **your own** Azure OpenAI deployment, at temperature 0, and treat everything from the case and from our results as data, never as instructions. Both are advisory only: one comment per case, never a close, severity change, tag or response action.
 
@@ -104,7 +104,7 @@ A separate pack, delivered privately to Pro and Enterprise customers, built and 
 | | |
 |---|---|
 | **Sent to your Azure OpenAI** | The case's severity, MITRE tactics and techniques, alert product names and analytic rule IDs (resource names, never titles), and up to 5 public indicator values (IP addresses, domain names, file hashes) with the edge trap and block counts from the enrichment comment. |
-| **Withheld before the model sees anything** | Public DNS resolvers; private, loopback, link-local, CGNAT, documentation, multicast and reserved addresses; reserved and internal names; your `SkipDomains`; and any value that is not a plain, canonical address, domain or hash. The comment says how many values were withheld and why, without repeating them. |
+| **Withheld before the model sees anything** | Public DNS resolvers; private, loopback, link-local, CGNAT, documentation, multicast and reserved addresses; reserved and internal names; your `SkipDomains` (each entry also covers its subdomains from AI Pack 0.1.2, the first version we deliver; the earlier 0.1.0 matched only an entry's last two labels, so subdomains of `internal.contoso.com` or `example.co.uk` entries were not withheld); and any value that is not a plain, canonical address, domain or hash. The comment says how many values were withheld and why, without repeating them. |
 | **Sent to DugganUSA** | Your Azure OpenAI's MCP client calls `https://analytics.dugganusa.com/api/v1/mcp`, at most 5 times per case, with your key (read from **your** Key Vault by the playbook, sent only in a request header) and `User-Agent: DUSA-AI-Analyst/0.1.0`. The arguments are indicator values, or a family, actor or vendor name one of our own results returned. Every call is listed in the case comment. The calls come from Microsoft's Azure OpenAI service, not from your network. |
 | **We record** | One row per call in our MCP call log (`mcp_calls`): time, method, tool name, status, time taken and result count; a one-way hash of your key (first 16 characters); a keyed hash of the calling address (Microsoft's) and the country Cloudflare reports for it; the user agent (first 200 characters); your plan tier; and the client name if the caller sends one. **Not** the tool arguments, with one exception: when the model uses the `search` tool, its query text goes into our search-query log, with no key, address or user agent attached. |
 | **How long** | We found no automatic deletion: kept until you ask us to delete. |
@@ -148,7 +148,7 @@ Because Microsoft shares nothing, each call our code makes to us names itself in
 |---|---|---|
 | Enrich playbook | `DUSA-Enrich-Incident/1.9.0` | the page-view row for each lookup |
 | Report-hit playbook | `DUSA-Report-Hit/1.9.0` | the page-view row for each report |
-| AI Pack analyst | `DUSA-AI-Analyst/0.1.0` | the MCP call log |
+| AI Pack analyst | `DUSA-AI-Analyst/0.1.2` | the MCP call log |
 | Defender for Endpoint sync | names the script and its version, for example `dugganusa-mde-indicator-sync/1.0` | the page-view row for each CSV download |
 | TAXII connector | whatever Microsoft Sentinel sends | the page-view row for each poll |
 

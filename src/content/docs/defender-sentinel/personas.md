@@ -67,7 +67,7 @@ The rest of this page takes each kind of reader in turn.
 
 **Free first, Pro when they outgrow it.** Free gives 10 search queries a day, which is plenty for an occasional "is this address bad?". When someone starts looking addresses up every day, or wants the full answer (confidence, family, neighbours, what it did at our edge) instead of a verdict, Pro is $99 a month.
 
-**The upgrade path, later:** Sentinel and the enrich playbook with related cases (LIVE), and the DUSA AI Pack (Pro and Enterprise, coming), are for when they hire a security person or hand monitoring to an MSP or MSSP. Then persona 2 or 3 applies.
+**The upgrade path, later:** Sentinel and the enrich playbook with related cases (LIVE), and the DUSA AI Pack (Pro and Enterprise), are for when they hire a security person or hand monitoring to an MSP or MSSP. Then persona 2 or 3 applies.
 
 **Licence facts (Microsoft, read 2026-12-06):** Business Premium lists at $22 per user per month, stops at 300 users, and includes Defender for Business, Defender for Office 365 Plan 1 (block list holds up to 1,000 web addresses) and Entra ID P1. E3 lists at $39 and includes Defender for Endpoint Plan 1, Defender for Office 365 Plan 1 and Entra ID P1. Full ladder: [By Microsoft licence](/defender-sentinel/by-licence/).
 
@@ -95,7 +95,7 @@ The next three readers are the upgrade path: the same tools, plus Sentinel, plus
 
 **The job:** "Every case should arrive already answered at levels 1 and 2, so my analysts spend their time deciding, not searching."
 
-**What they deploy:** everything in the Sentinel column: TAXII connector, analytic rules, DUSA-Enrich-Incident with related cases (start `tag-only`, consider `tag-and-raise` after a week), repeating case pattern, First Look once, the two Defender custom detections if they have Defender for Endpoint P2 or Defender for Office 365, optionally the DUSA AI Pack on their own Azure OpenAI (Pro or Enterprise, coming), optionally report-hit (release 1.9.0 or later). Defender for Endpoint sync for enforcement on devices.
+**What they deploy:** everything in the Sentinel column: TAXII connector, analytic rules, DUSA-Enrich-Incident with related cases (start `tag-only`, consider `tag-and-raise` after a week), repeating case pattern, First Look once, the two Defender custom detections if they have Defender for Endpoint P2 or Defender for Office 365, optionally the DUSA AI Pack on their own Azure OpenAI (Pro or Enterprise), optionally report-hit (release 1.9.0 or later). Defender for Endpoint sync for enforcement on devices.
 
 **What it costs them (50 incidents a day):**
 

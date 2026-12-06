@@ -30,7 +30,7 @@ Status: **Live** = enforced in our code and served now (checked against the code
 | **Enrich playbook: full answer** (confidence, family or actor, lanes, network neighbours, first and last seen). Status: Live | no (blank columns) | yes | yes |
 | **What it did / Tooling** (what an address did at our edge; whether its requests match a public tool or exploit). Status: Live | no | yes | yes |
 | **Related cases, open and closed**. Status: Live (release 1.8.0) | runs (in your workspace) | runs | runs |
-| **DUSA AI Pack**: `DUSA-AI-Summary` (a short case summary) and `DUSA-AI-Analyst` (your model looks the case's public indicators up in our read-only Jeevesus service, at most 5 calls, and writes a summary with a fixed next step). Status: **Coming** (running in our own tenant since 2026-12-06) | no | yes | yes |
+| **DUSA AI Pack**: `DUSA-AI-Summary` (a short case summary) and `DUSA-AI-Analyst` (your model looks the case's public indicators up in our read-only Jeevesus service, at most 5 calls, and writes a summary with a fixed next step). Status: **Live** (download for Pro and Enterprise keys since 2026-12-06; running in our own tenant) | no | yes | yes |
 | **Report-hit** (optional). Status: Live (release 1.9.0 sends only exact DugganUSA matches) | yes | yes | yes |
 | **Search API queries**. Status: Live | 10 a day, 6 indexes, 20 results per call | 2,000 a day, all customer indexes, 500 results | 50,000 a day, all customer indexes, 1,000 results |
 | **MCP tool calls** (for AI agents). Status: Live | 100 a day (25 without a key) | 10,000 a day | 100,000 a day |
@@ -56,7 +56,7 @@ Status: **Live** = enforced in our code and served now (checked against the code
 - **Enrich playbook: full answer**: This is the research and correlation behind the verdict: the part that saves an analyst the search.
 - **What it did / Tooling**: Our edge observations are first-party work. Pro's 2,000 lookups are their own allowance (they do not spill into the 2,000 queries; past 2,000 the playbook gets HTTP 429 and writes `unknown`). That is about 200 incidents a day at 10 indicators each. Enterprise draws lookups from its 50,000 queries.
 - **Related cases, open and closed**: It reads your own cases, not our service. Links by network block, domain, family and toolkit use the fields only Pro returns, so with a Free key it mostly finds same-address matches (read from the template; not tested with a Free key).
-- **DUSA AI Pack**: Runs on **your own** Azure OpenAI, so the model cost is yours. It builds on the full enrichment answer (what it did, tooling, family), which only Pro and Enterprise return. Advisory only: it never closes or changes a case. The analyst's lookups count against your key's MCP tool calls. Release 1.8.0 had an earlier AI summary inside the enrich playbook; 1.9.0 removed it from the free core.
+- **DUSA AI Pack**: Runs on **your own** Azure OpenAI, so the model cost is yours. It builds on the full enrichment answer (what it did, tooling, family), which only Pro and Enterprise return. Advisory only: it never closes or changes a case. The analyst's lookups count against your key's MCP tool calls. Release 1.8.0 had an earlier AI summary inside the enrich playbook; 1.9.0 removed it from the free core. Your Pro or Enterprise key gets 15-minute download links: see [How do I get the AI Pack?](/defender-sentinel/faq/#how-do-i-get-the-ai-pack).
 - **Report-hit**: Sending us hits helps us retire dead indicators for everyone; it should never cost a plan.
 - **Search API queries**: Search is research by a person or a script. Free is for evaluation.
 - **MCP tool calls**: A separate allowance, so agents never eat the feed or enrichment budget.
@@ -79,7 +79,7 @@ Most of our readers are a small IT team on Microsoft 365 Business Premium or E3,
 ### Everyone else
 
 - **Free**: also the feed into Sentinel, our rules and hunting queries, and the enrich playbook on a handful of cases a day.
-- **Pro**: a SOC that wants every case answered in full: up to about 200 incidents a day at 10 indicators each. Pro also brings the DUSA AI Pack once it is offered (coming).
+- **Pro**: a SOC that wants every case answered in full: up to about 200 incidents a day at 10 indicators each. Pro also brings the DUSA AI Pack.
 - **Enterprise**: an MSP or MSSP covering clients, or a SOC above that volume, or anyone who needs invoicing and the enterprise analytics endpoints.
 
 What each persona deploys and pays: [Who uses what](/defender-sentinel/personas/). What Microsoft charges you on top: [What it costs you to run](/defender-sentinel/customer-cost/).

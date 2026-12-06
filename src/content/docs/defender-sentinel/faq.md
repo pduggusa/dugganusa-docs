@@ -6,7 +6,7 @@ sidebar:
   label: FAQ
 ---
 
-Answers come from the templates and scripts themselves: release **1.9.0** of [dugganusa-sentinel](https://github.com/pduggusa/dugganusa-sentinel), and the separate DUSA AI Pack (Pro and Enterprise, coming). Where we have not tested something, we say so.
+Answers come from the templates and scripts themselves: release **1.9.0** of [dugganusa-sentinel](https://github.com/pduggusa/dugganusa-sentinel), and the separate DUSA AI Pack (Pro and Enterprise). Where we have not tested something, we say so.
 
 ## For the small IT team (most readers)
 
@@ -81,7 +81,7 @@ Licence by licence: [By Microsoft licence](/defender-sentinel/by-licence/).
 |---|---|---|
 | **TAXII data connector** | Microsoft Sentinel polls our server once a day (default) or once an hour. The call goes out from Microsoft, so nothing comes in to you. | Nothing listening in your tenant |
 | **Analytic rules, saved searches, hunting queries** | Run inside your workspace | No |
-| **DUSA-Enrich-Incident, DUSA-Report-Feed-Hit**, and the AI Pack's **DUSA-AI-Summary** and **DUSA-AI-Analyst** (AI Pack: Pro and Enterprise, coming) (Logic Apps, Consumption) | The **Microsoft Sentinel incident trigger**, started by a Sentinel automation rule. None of our templates uses the HTTP **Request** trigger, which is the trigger that gives you a URL anyone holding it can call. | No callable URL that we create. See the note below |
+| **DUSA-Enrich-Incident, DUSA-Report-Feed-Hit**, and the AI Pack's **DUSA-AI-Summary** and **DUSA-AI-Analyst** (AI Pack: Pro and Enterprise) (Logic Apps, Consumption) | The **Microsoft Sentinel incident trigger**, started by a Sentinel automation rule. None of our templates uses the HTTP **Request** trigger, which is the trigger that gives you a URL anyone holding it can call. | No callable URL that we create. See the note below |
 | **DUSA-First-Look** (Logic App) | A **one-time schedule** right after deployment | No inbound trigger at all |
 | **API connection** (`azuresentinel-…`) | An Azure resource that lets the playbook talk to Sentinel. It signs in with the playbook's **managed identity**, with no password or key stored in it. | Not an endpoint |
 | **Key Vault** | **We do not create the vault.** You bring it, and its network settings are yours. The templates add or read one secret. | Whatever your vault already allows |
@@ -134,7 +134,22 @@ A separate pack for **Pro and Enterprise** customers, delivered privately (it is
 - **A real case, 2026-12-06:** a reconnaissance probe whose addresses our edge had already blocked or sent to a decoy. The suggested next step was *Close as mitigated at the edge*.
 - **Expect one HTTP 403 at first.** Right after deploying, the first case or two may get an honest "not written (HTTP 403)" comment while Azure role assignments apply. That takes minutes.
 
-What each one sends, and what we record: [What we give, what we take](/defender-sentinel/data-sovereignty/#dusa-ai-pack-pro-and-enterprise-coming).
+What each one sends, and what we record: [What we give, what we take](/defender-sentinel/data-sovereignty/#dusa-ai-pack-pro-and-enterprise).
+
+### How do I get the AI Pack?
+
+**Live** since 2026-12-06 (AI Pack 0.1.2).
+
+- **Your key is the ticket.** Ask for download links with your Pro or Enterprise key, sent as a header (never in the address, where it would end up in logs):
+
+  ```bash
+  curl -H "Authorization: Bearer $DUGGANUSA_API_KEY" https://analytics.dugganusa.com/api/v1/ai-pack/links
+  ```
+
+- **You get two links per template, good for 15 minutes.** For `dusa-ai-summary` and `dusa-ai-analyst` the answer lists a download `url`, its `sha256`, and a `deploy_to_azure_url`. Open the Deploy to Azure link and the Azure portal loads the template straight into **Custom deployment**. Or download the file, check its SHA-256 against the answer, and deploy it with `az deployment group create --template-file`.
+- **Links expire after 15 minutes (and a few downloads each) and are tied to your key.** Ask again whenever you need fresh ones; asking does not use any of your daily queries. You can ask about 30 times an hour.
+- **A Free key gets a polite no** (HTTP 403) with a link to [pricing](https://analytics.dugganusa.com/pricing) and to [Free, Pro and Enterprise](/defender-sentinel/plans/).
+- **Deploy the core pack's `DUSA-Enrich-Incident` first**, into the same resource group. The AI Pack reads its comment.
 
 ### What if DugganUSA disappears tomorrow?
 
