@@ -1,6 +1,6 @@
 ---
 title: What it costs you to run
-description: What you pay Microsoft (not DugganUSA) to run DUSA for Microsoft Defender - Sentinel ingestion of our indicators, Logic Apps runs per incident, queries, the optional Azure OpenAI summary and Defender for Endpoint custom indicators - with sources, dates and worked examples.
+description: What you pay Microsoft (not DugganUSA) to run DUSA for Microsoft Defender - Sentinel ingestion of our indicators, Logic Apps runs per incident, queries, Azure OpenAI for the optional AI Pack and Defender for Endpoint custom indicators - with sources, dates and worked examples.
 sidebar:
   order: 6
 ---
@@ -54,7 +54,7 @@ The playbooks run on **Logic Apps Consumption**: billed per operation executed, 
 
 **Measured:** our own `DUSA-Enrich-Incident` (the 1.7 version, before related cases and the AI summary) averaged **31 billable executions per incident** (248 executions over 8 runs on 2026-12-06; 204 over 6 runs on 2026-12-03), from the Logic App's `TotalBillableExecutions` metric.
 
-**Estimate for 1.8.0** with related cases and the AI summary on: **about 45 to 60 executions per incident**. Not measured yet.
+**Estimate for 1.8.0 and 1.9.0** with related cases on: **about 45 to 60 executions per incident**. Not measured yet. The AI Pack's playbooks are separate Logic Apps with their own runs, not counted here.
 
 So one incident costs between **$0.0008** (31 executions, all at the built-in price) and **$0.0075** (60 executions, all at the connector price). The true figure sits in between, because most of the actions are built-in.
 
@@ -73,9 +73,9 @@ So one incident costs between **$0.0008** (31 executions, all at the built-in pr
 
 Each playbook run reads one secret: **$0.03 per 10,000 operations** (Standard vault, East US). 1,500 runs a month is under half a cent.
 
-### 5. Azure OpenAI, only if you turn on the AI summary
+### 5. Azure OpenAI, only with the DUSA AI Pack (Pro and Enterprise, coming)
 
-The summary is written by **your own** Azure OpenAI deployment. We measured with **gpt-5.4-mini** on a **Global Standard** deployment.
+The AI Pack's comments are written by **your own** Azure OpenAI deployment. We measured with **gpt-5.4-mini** on a **Global Standard** deployment.
 
 | gpt-5.4-mini, Global, East US list price (read 2026-12-06) | per 1 million tokens |
 |---|---|
@@ -83,7 +83,7 @@ The summary is written by **your own** Azure OpenAI deployment. We measured with
 | Cached input | $0.075 |
 | Output | $4.50 |
 
-The playbook sends one compact JSON object (structured fields only) and caps the answer at **800 output tokens** (`max_completion_tokens`, which also covers the model's hidden reasoning tokens; the visible summary is 3 to 4 sentences). Per case, assuming the cap is fully used:
+**DUSA-AI-Summary** sends one compact JSON object (structured fields only) and caps the answer at **800 output tokens** (`max_completion_tokens`, which also covers the model's hidden reasoning tokens; the visible summary is 3 to 4 sentences). Per case, assuming the cap is fully used:
 
 | Input tokens | Input cost | Output cost (800 tokens) | **Per case** |
 |---|---|---|---|
@@ -92,13 +92,15 @@ The playbook sends one compact JSON object (structured fields only) and caps the
 
 Well under a cent per case. Data-zone deployments cost about 10% more; other models and regions differ. The input size per case is our estimate from the shape of the prompt, not a measured average: **check the token counts in your own Azure OpenAI metrics**.
 
+**DUSA-AI-Analyst** uses more, because the model also reads our tool list and the tool results. One measured run (3 indicators, 3 lookups) used **5,220 tokens**; expect about 4,000 to 5,000 per run. If 800 of them were output, that is about **$0.007 per run** at the prices above (our estimate). Give its deployment 30 or more capacity, or run it on demand: at capacity 10 we hit HTTP 429 above about two runs a minute. Its lookups also count against your DugganUSA key's MCP tool calls (Pro 10,000 a day), not against your Microsoft bill.
+
 ### 6. Defender for Endpoint custom indicators and the Exchange block list
 
 **No extra Microsoft charge.** Custom indicators are part of Defender for Endpoint P1/P2 and Defender for Business; the Tenant Allow/Block List is part of Exchange Online. You need the licence (see [Requirements](/defender-sentinel/requirements/)). The scripts run wherever you schedule them; that host's cost is yours and **not measured** by us.
 
 ## Worked examples
 
-All East US list prices, 30-day month. "Low" uses the measured 31 executions per incident at the built-in price; "high" uses 60 executions at the connector price.
+All East US list prices, 30-day month. "Low" uses the measured 31 executions per incident at the built-in price; "high" uses 60 executions at the connector price. The "AI summary" lines assume the AI Pack's `DUSA-AI-Summary` on every case, which needs Pro or Enterprise.
 
 ### A. Small IT team, Microsoft 365 Business Premium, no Sentinel
 
@@ -136,7 +138,7 @@ In West Europe the feed line becomes $4.20 instead of $3.23; Logic Apps and Azur
 |---|---|---|
 | Feed ingestion | $3.23 | $3.23 |
 | Enrich playbook runs | $0.12 | $1.13 |
-| AI summary (optional) | $0.88 | $1.10 |
+| AI summary (optional; needs Pro) | $0.88 | $1.10 |
 | **Total** | **about $3.35** (no AI) | **about $5.45** (with AI) |
 
 DugganUSA plan: **Free** covers 25 lookups a day, which is 5 incidents only if you set `MaxIndicators` to 5 or fewer; at the default of 10, use Pro.

@@ -62,21 +62,21 @@ The step-by-step for this team is [persona 1](/defender-sentinel/personas/#1-the
 
 - **Included with Microsoft 365 E5 and E7:** 400 Security Compute Units (SCUs) a month for every 1,000 paid user licences, up to 10,000 a month, at no extra cost. It scales below 1,000 users (400 users get 160 SCUs). Unused units do not roll over. Rollout began 2025-11-18 and is phased. Microsoft says usage beyond the allowance "will be throttled at a future date", with pay-as-you-go at $6 per SCU offered then. Sentinel customers without E5 or E7 are not eligible. ([Learn: Security Copilot for Microsoft 365 E5 and E7](https://learn.microsoft.com/en-us/copilot/security/security-copilot-inclusion), updated 2026-06-19)
 - **Without E5 or E7:** provisioned capacity, minimum 1 SCU, billed per hour. Microsoft's pricing page shows **no list price**, only a worked example "at $4 per provisioned SCU". We call the list price **UNKNOWN**. It is not in the Azure Retail Prices API either.
-- **What DugganUSA offers for Security Copilot today:** a page of **plain-English prompts**, untested in Security Copilot. **We do not ship a Security Copilot plugin or agent.** One is a design, not built ([our notes on Microsoft's plugin routes](https://github.com/pduggusa/dugganusa-sentinel/blob/main/docs/ai-pack/microsoft-routes.md)). Our optional AI summary runs on **your own Azure OpenAI**, not on Security Copilot units.
+- **What DugganUSA offers for Security Copilot today:** a page of **plain-English prompts**, untested in Security Copilot. **We do not ship a Security Copilot plugin or agent.** One is a design, not built. Our DUSA AI Pack (Pro and Enterprise, coming) runs on **your own Azure OpenAI**, not on Security Copilot units.
 
 ## Which DUSA pieces work on which licence
 
-Status words as on [How it fits](/defender-sentinel/how-it-fits/): **LIVE** (running in production), **BUILT** (shipped, not yet in production use by us), **PLANNED** (design only).
+Status words as on [How it fits](/defender-sentinel/how-it-fits/): **LIVE** (running in production), **COMING** (built and running in our own tenant, not yet offered to customers), **BUILT** (shipped, not yet in production use by us), **PLANNED** (design only).
 
 | DUSA piece | Basic | Standard | Business Premium | BP + Defender Suite | Defender for Business alone | E3 | E3 + Defender Suite | E5 / E7 |
 |---|---|---|---|---|---|---|---|---|
 | **Defender custom indicators** (`mde-indicator-sync`, LIVE) | UNKNOWN; add Defender for Business ($3) | no endpoint licence; add Defender for Business ($3) | yes | yes | yes | yes (Plan 1) | yes | yes |
 | **Exchange block list** (`exchange-tabl-sync`, BUILT). Block-entry cap for web addresses | UNKNOWN | yes, cap 500 (no Defender for Office 365) | yes, cap 1,000 (Plan 1) | yes, cap 10,000 (Plan 2) | only if you also have Exchange Online | yes, cap 1,000 | yes, cap 10,000 | yes, cap 10,000 |
-| **Defender advanced hunting queries and custom detections on device data** (BUILT) | no | no | no (Defender for Business) | only after the all-users switch | no | no (Plan 1) | yes | yes |
+| **Defender advanced hunting queries and custom detections on device data** (LIVE) | no | no | no (Defender for Business) | only after the all-users switch | no | no (Plan 1) | yes | yes |
 | **Sentinel: TAXII feed, analytic rules, hunting, repeating case pattern** (LIVE) | with Sentinel | with Sentinel | with Sentinel | with Sentinel | with Sentinel | with Sentinel | with Sentinel | with Sentinel; ISOC opt-in possible (feed untested there) |
 | **Sentinel sign-in rules** (LIVE) | need Entra sign-in logs exported (Entra ID P1 or P2) | as Basic | yes (P1) | yes | as Basic | yes (P1) | yes | yes; sign-in logs can fall under the 5 MB grant |
 | **Enrich playbook: comments, tags, related cases** (LIVE) | with Sentinel | with Sentinel | with Sentinel | with Sentinel | with Sentinel | with Sentinel | with Sentinel | with Sentinel |
-| **AI summary** (LIVE, your Azure OpenAI) | with Sentinel + Azure OpenAI | same | same | same | same | same | same | same |
+| **DUSA AI Pack** (COMING, Pro or Enterprise, your Azure OpenAI) | with Sentinel + Azure OpenAI | same | same | same | same | same | same | same |
 | **Security Copilot plugin** (PLANNED) | not built | not built | not built | not built | not built | not built | not built | not built; included SCUs could run it once it exists |
 | **Defender XDR without Sentinel, related cases through Graph** (PLANNED) | design only | design only | design only | design only | design only | design only | design only | design only |
 
@@ -84,7 +84,7 @@ Sources for the licence side: [Learn: Microsoft Defender service description](ht
 
 ## What it costs with DugganUSA, at 25, 300 and 2,500 seats
 
-**Assumptions (ours, not measured at a customer):** incidents a day grow with the size of the security team, not the seat count. We use **5 a day** at 25 seats, **20 a day** at 300 seats and **50 a day** at 2,500 seats. Microsoft running costs are East US list prices from [What it costs you to run](/defender-sentinel/customer-cost/): "low" is the built-in Logic Apps price with no AI summary, "high" is the connector price with the AI summary on. Business Premium and Defender for Business stop at 300 users, so they have no 2,500-seat row.
+**Assumptions (ours, not measured at a customer):** incidents a day grow with the size of the security team, not the seat count. We use **5 a day** at 25 seats, **20 a day** at 300 seats and **50 a day** at 2,500 seats. Microsoft running costs are East US list prices from [What it costs you to run](/defender-sentinel/customer-cost/): "low" is the built-in Logic Apps price with no AI summary, "high" is the connector price with the AI Pack summary on. Business Premium and Defender for Business stop at 300 users, so they have no 2,500-seat row.
 
 ### 25 seats
 

@@ -1,12 +1,12 @@
 ---
 title: Questions buyers, Azure admins and security reviewers ask
-description: Do I need Sentinel (no), what it costs, Macs, does anything we deploy have a public endpoint, what leaves your tenant, running without AI, what happens if DugganUSA disappears, removal, admin rights, Business Premium, Microsoft's own intelligence, feed freshness, false positives, corrections and support.
+description: Do I need Sentinel (no), what it costs, Macs, does anything we deploy have a public endpoint, what leaves your tenant, running without AI, the AI Pack, what happens if DugganUSA disappears, removal, admin rights, Business Premium, Microsoft's own intelligence, feed freshness, false positives, what happens when we get one wrong, corrections and support.
 sidebar:
   order: 8
   label: FAQ
 ---
 
-Answers come from the templates and scripts themselves: release **1.8.0** of [dugganusa-sentinel](https://github.com/pduggusa/dugganusa-sentinel), the 1.8.1 changes waiting to be released, and the separate AI Pack. Where we have not tested something, we say so.
+Answers come from the templates and scripts themselves: release **1.9.0** of [dugganusa-sentinel](https://github.com/pduggusa/dugganusa-sentinel), and the separate DUSA AI Pack (Pro and Enterprise, coming). Where we have not tested something, we say so.
 
 ## For the small IT team (most readers)
 
@@ -81,7 +81,7 @@ Licence by licence: [By Microsoft licence](/defender-sentinel/by-licence/).
 |---|---|---|
 | **TAXII data connector** | Microsoft Sentinel polls our server once a day (default) or once an hour. The call goes out from Microsoft, so nothing comes in to you. | Nothing listening in your tenant |
 | **Analytic rules, saved searches, hunting queries** | Run inside your workspace | No |
-| **DUSA-Enrich-Incident, DUSA-Report-Feed-Hit**, and the AI Pack's **DUSA-AI-Summary** and **DUSA-AI-Analyst** (AI Pack: BUILT, not yet released) (Logic Apps, Consumption) | The **Microsoft Sentinel incident trigger**, started by a Sentinel automation rule. None of our templates uses the HTTP **Request** trigger, which is the trigger that gives you a URL anyone holding it can call. | No callable URL that we create. See the note below |
+| **DUSA-Enrich-Incident, DUSA-Report-Feed-Hit**, and the AI Pack's **DUSA-AI-Summary** and **DUSA-AI-Analyst** (AI Pack: Pro and Enterprise, coming) (Logic Apps, Consumption) | The **Microsoft Sentinel incident trigger**, started by a Sentinel automation rule. None of our templates uses the HTTP **Request** trigger, which is the trigger that gives you a URL anyone holding it can call. | No callable URL that we create. See the note below |
 | **DUSA-First-Look** (Logic App) | A **one-time schedule** right after deployment | No inbound trigger at all |
 | **API connection** (`azuresentinel-…`) | An Azure resource that lets the playbook talk to Sentinel. It signs in with the playbook's **managed identity**, with no password or key stored in it. | Not an endpoint |
 | **Key Vault** | **We do not create the vault.** You bring it, and its network settings are yours. The templates add or read one secret. | Whatever your vault already allows |
@@ -100,7 +100,7 @@ Licence by licence: [By Microsoft licence](/defender-sentinel/by-licence/).
 | **Firewall on your Key Vault** | Key Vault > Networking: allow selected networks only, then **add the Logic Apps outbound IP addresses for your region** | Free. **Azure Logic Apps is not on Key Vault's list of trusted services**, so "allow trusted Microsoft services" alone **breaks** the playbooks: the key read fails, every lookup returns `unknown`, and the incident says so. Microsoft publishes the outbound addresses per region; they are shared with other Logic Apps customers in that region. ([Learn: Key Vault trusted services](https://learn.microsoft.com/en-us/azure/key-vault/general/overview-vnet-service-endpoints), updated 2026-12-05) |
 | **Key Vault reachable only through a private endpoint** | Public access off | **Breaks our playbooks as shipped.** They are Consumption Logic Apps, which call the vault's public address. Running them inside your network would mean moving them to Logic Apps Standard with network integration. That costs more and is not something we ship or have tested. |
 | **Firewall on the Azure OpenAI resource** | Networking: selected networks plus the Logic Apps outbound addresses | Same pattern as Key Vault. Not tested by us |
-| **No Azure OpenAI at all** | Leave the AI summary off (the default) | Nothing breaks. See below |
+| **No Azure OpenAI at all** | Do not deploy the AI Pack (the core pack has no AI) | Nothing breaks. See below |
 
 ### Does it need Global Administrator?
 
@@ -116,11 +116,25 @@ Everything we create carries a recognisable name: Logic Apps `DUSA-…`, rules a
 
 ### What leaves my tenant?
 
-Indicator values that the playbooks look up, your key, and the usual connection details. Only if you deploy the optional report-hit playbook: the IP and URL entities of the incidents it runs on. In 1.8.0 it sends every IP and URL entity on those incidents. The 1.8.1 change, not yet released, limits it to DugganUSA indicators. Titles, comments, closing notes, user, device and mailbox names, and your logs do not leave. Line by line: [What we give, what we take](/defender-sentinel/data-sovereignty/).
+Indicator values that the playbooks look up, your key, and the usual connection details, including a user agent that names the playbook and version (`DUSA-Enrich-Incident/1.9.0`). Only if you deploy the optional report-hit playbook: values on your incidents that exactly match a DugganUSA indicator, checked first against your own `ThreatIntelIndicators`, never private, reserved or public-resolver addresses. Only with the AI Pack's analyst: up to 5 public indicator values per case. Titles, comments, closing notes, user, device and mailbox names, and your logs do not leave.
+
+**Running report-hit from 1.8.0 or earlier?** Those versions sent every IP and URL entity on the incident. Redeploy it at 1.9.0 or disable it, and rotate any token a sent URL could have carried. Details: [report-hit](/defender-sentinel/data-sovereignty/#report-hit-playbook-optional). Line by line: [What we give, what we take](/defender-sentinel/data-sovereignty/).
 
 ### Can I run it without AI?
 
-**Yes, and that is the default.** The feed, rules, hunting queries, the enrich playbook and related cases involve no AI. The AI summary is optional, runs on **your own** Azure OpenAI resource, and never sends anything to DugganUSA.
+**Yes, and that is the default.** From release 1.9.0 the public core pack contains no AI at all: the feed, rules, hunting queries, custom detections, the enrich playbook and related cases are fixed logic. AI lives only in the separate DUSA AI Pack. (Release 1.8.0 had an optional AI summary inside the enrich playbook; 1.9.0 removed it, along with its `AzureOpenAI*` parameters. If you set them on 1.8.0, the summary stops after you redeploy, and the Cognitive Services OpenAI User role it was granted stays until you remove it.)
+
+### What is the DUSA AI Pack, and can it close my cases?
+
+A separate pack for **Pro and Enterprise** customers, delivered privately (it is not in the public repository and not open source). It is **coming**: built and running in our own workspace since 2026-12-06, not yet offered.
+
+- **DUSA-AI-Summary** writes a short summary of each case from its structured facts. It runs on **your own** Azure OpenAI and sends **nothing** to DugganUSA.
+- **DUSA-AI-Analyst** lets your own Azure OpenAI model look the case's public indicators up in our read-only Jeevesus service, at most 5 calls, each one listed in the comment, and read what our edge did with them. Behaviour labels such as `config_probe` are described as labels, not as malware. It ends with one of four fixed next steps.
+- **It cannot close or change a case.** It writes one comment. It never closes a case, changes severity, adds tags or runs a response action. Levels 1 and 2 are automation; level 3, the decision, is your person.
+- **A real case, 2026-12-06:** a reconnaissance probe whose addresses our edge had already blocked or sent to a decoy. The suggested next step was *Close as mitigated at the edge*.
+- **Expect one HTTP 403 at first.** Right after deploying, the first case or two may get an honest "not written (HTTP 403)" comment while Azure role assignments apply. That takes minutes.
+
+What each one sends, and what we record: [What we give, what we take](/defender-sentinel/data-sovereignty/#dusa-ai-pack-pro-and-enterprise-coming).
 
 ### What if DugganUSA disappears tomorrow?
 
@@ -154,9 +168,20 @@ Your workspace sees new indicators at its next poll: **once a day by default, on
 2. **Tell us**: email butterbot@dugganusa.com with the indicator and why you think it is wrong. Never include your key.
 3. **Built-in guards**: confidence is capped at 95; big platforms and mail link rewriters (Microsoft, Google, Apple, Amazon, GitHub, Cloudflare and others) are never pushed to Defender or Exchange; the scripts alert rather than block until you choose block.
 
+### What happens when you get one wrong?
+
+We say so, we fix it at the source, and we tell your Sentinel to drop it. A real one, from 2026-12-06:
+
+1. **We found it ourselves.** We installed our two Defender custom detections in our own tenant and ran the mail rule over 30 days of our own mail. It matched about 50 ordinary Microsoft emails.
+2. **The cause was ours.** Our feed had carried Microsoft hostnames such as `www.microsoft.com` and `privacy.microsoft.com`, taken from the names in TLS certificates, with no expiry date. We had stopped serving them in October, but nothing told a Sentinel that already held them to let go.
+3. **We revoked them through TAXII.** On 2026-12-06 we published 429 revocations: the 6 Microsoft names, 418 entries written as `address:port` that are not addresses, and 5 certificate fingerprints that had been served as IPv4 addresses. A revocation is the same indicator sent again marked `revoked`; Sentinel's TAXII connector marks it inactive at its next poll, so your copies stop matching without you doing anything. The Defender indicator sync and the Exchange block-list sync never pushed them: Microsoft is on their never-indicator list.
+4. **We closed the hole.** Certificate names under big platforms and our own domains are now refused before publishing, and a fingerprint is never written as an address again.
+
+To check your own workspace after your next poll, run `ThreatIntelIndicators | where ObservableValue == "www.microsoft.com"` in advanced hunting and look at `IsActive`. If you see a false positive we have not caught, email butterbot@dugganusa.com (see the previous answer).
+
 ### Where are corrections published?
 
-[analytics.dugganusa.com/updates](https://analytics.dugganusa.com/updates) for the feed and service, and the [docs changelog](/changelog/) for these pages. Corrections of our own mistakes go there too, for example the 2026-12-06 correction about what the report-hit playbook sends.
+[analytics.dugganusa.com/updates](https://analytics.dugganusa.com/updates) for the feed and service, and the [docs changelog](/changelog/) for these pages. Corrections of our own mistakes go there too, for example the 2026-12-06 corrections about what the report-hit playbook sent and about the Microsoft hostnames above.
 
 ### What support do I get?
 
