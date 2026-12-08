@@ -30,7 +30,10 @@ licence can run: [By Microsoft licence](/defender-sentinel/by-licence/).
 
 The **DUSA - DugganUSA report** workbook answers "what did DUSA do for us this month?" from your own data.
 [Deploy it](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fpduggusa%2Fdugganusa-sentinel%2Fmain%2FSolution%2FWorkbooks%2Fazuredeploy.json)
-(one input: your workspace name). It reads only your workspace and sends us nothing. Pick a time range;
+(one input: your workspace name). It reads only your workspace and sends us nothing.
+
+**To open it:** Microsoft Sentinel (in the Defender portal or the Azure portal) > pick your workspace >
+Threat management > **Workbooks** > **My workbooks** > **DUSA - DugganUSA report**. Pick a time range;
 **Export** or **Print** gives you a PDF.
 
 **1. What the feed delivered.** Active indicators by type and confidence, and how many your rules would act on.
@@ -70,5 +73,18 @@ people will see more on sign-ins, email and endpoints, which is where the "revie
 - It does not read logs you do not send to Sentinel. The lookback's source list shows exactly what it read.
 - A verdict on an older case is the one given when the case was enriched. An address we list later can read
   "not held" on a case from before, and that is correct for that day.
+
+## Trying it out, and removing it
+
+DUSA never creates, connects or deletes a workspace. It adds pieces to the workspace you pick, each named
+**DUSA** or **dugganusa**, so removing it means deleting those pieces: the `DUSA-` Logic Apps and their
+`azuresentinel-DUSA-` connections, the **DUSA -** rules, saved searches and workbook, and the DugganUSA data
+connector. Never delete your workspace to remove DUSA. The full list is in the
+[README](https://github.com/pduggusa/dugganusa-sentinel#trying-dusa-out-and-removing-it).
+
+**If you made a workspace only to try DUSA**, remove it in this order: disconnect it in the Defender portal
+(System > Settings > Microsoft Sentinel > Workspaces), remove Microsoft Sentinel from it, then delete it with
+**permanent delete**. Skip that and the Defender portal keeps listing it for 14 days, and Workbooks fails with
+"Fail to fetch permissions". We know because we did it to ourselves while testing.
 
 Related: [Controls DUSA helps you meet](/defender-sentinel/controls/), [What it costs you to run](/defender-sentinel/customer-cost/), [Plans](/defender-sentinel/plans/).
