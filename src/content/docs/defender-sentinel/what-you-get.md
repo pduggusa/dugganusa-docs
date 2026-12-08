@@ -20,6 +20,7 @@ Everything runs in **your** Microsoft tenant. Your logs stay with you; see [What
 | **Detection rules** | Sentinel analytics | A case when a listed indicator touches your sign-ins, endpoints, email, DNS or firewall. A case when the same network, domain or malware family keeps coming back. A case when an address blocked at your website edge also shows up on a sign-in or in Microsoft 365 (High if the sign-in succeeded). |
 | **Every case explained** | The case itself, in Sentinel or Defender | The enrich playbook adds a verdict label, what we know about each indicator and why, links to earlier cases that share it, and a snapshot of the matching log rows (kept as evidence even after your logs age out). It changes nothing by default: it labels and comments only. |
 | **A first look** | One case on day one | Your last 90 days of logs, re-read against today's list: what had already reached you before you installed. |
+| **An email when it matters** | Your inbox | One email per new open case at Medium or High. Probes stopped at your website edge never email, so the email means a person should look. [Deploy it](https://github.com/pduggusa/dugganusa-sentinel#email-when-a-case-is-worth-a-look-1130) (workspace name and an email address). |
 | **A customer report** | Sentinel workbook **DUSA - DugganUSA report** | See below. |
 | **Your website edge** (if you run Edge Shield) | Sentinel table `DugganUSAEdgeDecisions_CL` | Every block and trap hit at your website, already answered: what it is, whether it is on the feed, who is behind it. |
 
@@ -78,8 +79,8 @@ people will see more on sign-ins, email and endpoints, which is where the "revie
 
 DUSA never creates, connects or deletes a workspace. It adds pieces to the workspace you pick, each named
 **DUSA** or **dugganusa**, so removing it means deleting those pieces: the `DUSA-` Logic Apps and their
-`azuresentinel-DUSA-` connections, the **DUSA -** rules, saved searches and workbook, and the DugganUSA data
-connector. Never delete your workspace to remove DUSA. The full list is in the
+`azuresentinel-DUSA-` connections, the **DUSA -** rules, saved searches and workbook, the **DUSA - case worth a look** alert and its
+**DUSA-notify** action group, and the DugganUSA data connector. Never delete your workspace to remove DUSA. The full list is in the
 [README](https://github.com/pduggusa/dugganusa-sentinel#trying-dusa-out-and-removing-it).
 
 **If you made a workspace only to try DUSA**, remove it in this order: disconnect it in the Defender portal
