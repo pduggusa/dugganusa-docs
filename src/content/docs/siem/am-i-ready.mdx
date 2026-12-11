@@ -76,7 +76,7 @@ A new workspace usually shows check 5 as "No DugganUSA TAXII connection", check 
 | 4. Roles | You do not have a role that can create the connection | Ask an admin for **Microsoft Sentinel Contributor** on the resource group. If you use Privileged Identity Management, activate your role first |
 | 6. Indicators | A DugganUSA connection exists, but nothing arrived in 7 days | Almost always the key: wrong (401) or out of queries for the day (429). Run check 8, then see [Sentinel troubleshooting](/siem/sentinel/#troubleshooting) |
 | 7. Key Vault | The vault is not in this resource group, or it uses access policies | The playbook needs the vault in the same resource group, set to **Azure role-based access control** (**Settings > Access configuration**). See [step 1 of the playbook page](/siem/enrich-incidents/#step-1-put-your-key-in-key-vault) |
-| 8. Feed and key | HTTP 401: the key is wrong or expired. Cannot connect: your network blocks it | Copy the key again, or get a free one at [analytics.dugganusa.com/stix/register](https://analytics.dugganusa.com/stix/register). If outbound HTTPS is filtered, allow `analytics.dugganusa.com` |
+| 8. Feed and key | HTTP 401: the key is wrong or expired. Cannot connect: your network blocks it | Copy the key again, or get a free one at [analytics.dugganusa.com/stix/register](https://analytics.dugganusa.com/stix/register?utm_source=docs&utm_medium=siem-am-i-ready&utm_campaign=defender). If outbound HTTPS is filtered, allow `analytics.dugganusa.com` |
 
 A **WARN** on check 8 with HTTP 429 is not a broken key: a free key allows 10 queries a day and today's are used up. It resets daily.
 

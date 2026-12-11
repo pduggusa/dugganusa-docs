@@ -126,7 +126,7 @@ Two detection rules: a device connected to a DugganUSA IP; mail carried a Duggan
 
 ## Before you start
 
-1. **A DugganUSA key.** [Register free](https://analytics.dugganusa.com/stix/register). One key works for every piece.
+1. **A DugganUSA key.** [Register free](https://analytics.dugganusa.com/stix/register?utm_source=docs&utm_medium=defender-sentinel-requirements&utm_campaign=defender). One key works for every piece.
 2. **Workspace retention 90 days.** Free with Microsoft Sentinel on the Analytics tier; related cases and First Look can only look back as far as you keep data. Settings > Workspace settings > Usage and estimated costs > Data retention.
 3. **For the playbooks: a Key Vault on Azure RBAC** in the resource group you deploy to, with your key stored as a secret (default name `dugganusa-api-key`).
 4. **Run the read-only checker** [`Tools/Test-DugganUSAReadiness.ps1`](https://github.com/pduggusa/dugganusa-sentinel/blob/main/Tools/Test-DugganUSAReadiness.ps1). It checks sign-in, workspace, that Sentinel is on, your roles (including group and inherited roles), an existing TAXII connection, recent DugganUSA rows, the Key Vault secret (metadata only) and your key. It changes nothing. Guide: [Am I ready?](/siem/am-i-ready/)

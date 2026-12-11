@@ -34,7 +34,7 @@ Only public IP addresses, file hashes and domain names. For a URL, only its host
 
 - **Logic Apps bills you for every run.** The playbook is an Azure Logic App on the Consumption plan, which charges for the steps each run executes. It runs once per new incident, so the bill follows how many incidents you get. See [Azure Logic Apps pricing](https://azure.microsoft.com/pricing/details/logic-apps/).
 - **Each indicator is one DugganUSA query** against your key's daily allowance. The default limit of 10 per incident keeps a noisy incident from using it up.
-- **It needs a Pro key.** The lookup it uses is not open to Free keys: with a Free key every row reads `unknown`. See [plans](https://analytics.dugganusa.com/pricing).
+- **It needs a Pro key.** The lookup it uses is not open to Free keys: with a Free key every row reads `unknown`. See [plans](https://analytics.dugganusa.com/pricing?utm_source=docs&utm_medium=siem-enrich-incidents&utm_campaign=defender).
 
 ## Before you start
 

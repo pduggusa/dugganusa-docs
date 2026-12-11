@@ -148,7 +148,7 @@ What each one sends, and what we record: [What we give, what we take](/defender-
 
 - **You get two links per template, good for 15 minutes.** For `dusa-ai-summary` and `dusa-ai-analyst` the answer lists a download `url`, its `sha256`, and a `deploy_to_azure_url`. Open the Deploy to Azure link and the Azure portal loads the template straight into **Custom deployment**. Or download the file, check its SHA-256 against the answer, and deploy it with `az deployment group create --template-file`.
 - **Links expire after 15 minutes (and a few downloads each) and are tied to your key.** Ask again whenever you need fresh ones; asking does not use any of your daily queries. You can ask about 30 times an hour.
-- **A Free key gets a polite no** (HTTP 403) with a link to [pricing](https://analytics.dugganusa.com/pricing) and to [Free, Pro and Enterprise](/defender-sentinel/plans/).
+- **A Free key gets a polite no** (HTTP 403) with a link to [pricing](https://analytics.dugganusa.com/pricing?utm_source=docs&utm_medium=defender-sentinel-faq&utm_campaign=defender) and to [Free, Pro and Enterprise](/defender-sentinel/plans/).
 - **Deploy the core pack's `DUSA-Enrich-Incident` first**, into the same resource group. The AI Pack reads its comment.
 
 ### What if DugganUSA disappears tomorrow?
@@ -208,7 +208,7 @@ We are a small company, and we would rather say so than promise round-the-clock 
 
 ### Is it available in Azure Marketplace?
 
-**Not live yet.** Until it is, install from our [public repository](https://github.com/pduggusa/dugganusa-sentinel) and buy plans at [analytics.dugganusa.com/pricing](https://analytics.dugganusa.com/pricing).
+**Not live yet.** Until it is, install from our [public repository](https://github.com/pduggusa/dugganusa-sentinel) and buy plans at [analytics.dugganusa.com/pricing](https://analytics.dugganusa.com/pricing?utm_source=docs&utm_medium=defender-sentinel-faq&utm_campaign=defender).
 
 ### Microsoft MVPs
 

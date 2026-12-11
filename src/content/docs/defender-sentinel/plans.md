@@ -5,7 +5,7 @@ sidebar:
   order: 5
 ---
 
-**Live prices and limits** come from [/api/v1/billing/prices](https://analytics.dugganusa.com/api/v1/billing/prices) and the [pricing page](https://analytics.dugganusa.com/pricing), read on **2026-12-06**. If this page and those disagree, those are right.
+**Live prices and limits** come from [/api/v1/billing/prices](https://analytics.dugganusa.com/api/v1/billing/prices) and the [pricing page](https://analytics.dugganusa.com/pricing?utm_source=docs&utm_medium=defender-sentinel-plans&utm_campaign=defender), read on **2026-12-06**. If this page and those disagree, those are right.
 
 | | Free | Pro | Enterprise |
 |---|---|---|---|

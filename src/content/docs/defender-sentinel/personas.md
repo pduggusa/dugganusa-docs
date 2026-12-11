@@ -5,7 +5,7 @@ sidebar:
   order: 4
 ---
 
-Costs below are list prices. "Microsoft" means what you pay Microsoft, not us; how those figures are built is on [What it costs you to run](/defender-sentinel/customer-cost/). DugganUSA prices are from the live [pricing page](https://analytics.dugganusa.com/pricing) (read 2026-12-06): Free $0, Pro $99 a month ($948 a year), Enterprise $995 a month ($9,950 a year). Checkout adjusts the USD price for regional purchasing power.
+Costs below are list prices. "Microsoft" means what you pay Microsoft, not us; how those figures are built is on [What it costs you to run](/defender-sentinel/customer-cost/). DugganUSA prices are from the live [pricing page](https://analytics.dugganusa.com/pricing?utm_source=docs&utm_medium=defender-sentinel-personas&utm_campaign=defender) (read 2026-12-06): Free $0, Pro $99 a month ($948 a year), Enterprise $995 a month ($9,950 a year). Checkout adjusts the USD price for regional purchasing power.
 
 ## Who we serve, said plainly
 
@@ -47,7 +47,7 @@ The rest of this page takes each kind of reader in turn.
    - IP, URL and domain indicators block outside Edge only when **network protection** is in block mode ([our Defender guide](https://github.com/pduggusa/dugganusa-sentinel/tree/main/Defender)), so check that on both kinds of machine before you switch from alert to block.
    - Your Mac management tool is not involved. The sync talks to Defender, not to the Mac.
    - Set `DUGGANUSA_PROTECTED_DOMAINS` to your own domains and your storefronts' domains before you choose block.
-3. **"Am I affected?" for each storefront and the company site** (LIVE): [analytics.dugganusa.com/am-i-affected](https://analytics.dugganusa.com/am-i-affected). No key needed; the result arrives by email after you confirm your address. Read its limits:
+3. **"Am I affected?" for each storefront and the company site** (LIVE): [analytics.dugganusa.com/am-i-affected](https://analytics.dugganusa.com/am-i-affected?utm_source=docs&utm_medium=defender-sentinel-personas&utm_campaign=defender). No key needed; the result arrives by email after you confirm your address. Read its limits:
    - It loads **the homepage only**, once. It does not see checkout, login or other pages.
    - It reads the page's HTML and does not run it. So it **catches a bad address written into your page** (for example a skimmer script added to a theme). It **cannot see code hidden inside a vendor's own script file**.
    - A clean result means "nothing on our list", not "safe".
