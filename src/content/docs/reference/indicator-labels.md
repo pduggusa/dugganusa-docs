@@ -74,6 +74,8 @@ The ideas are not new; using them together on every row of a threat feed is the 
 ## How to cite
 
 > *DugganUSA Indicator Labels, version 1.0.* DugganUSA LLC, 2026. https://docs.dugganusa.com/reference/indicator-labels/
+>
+> Archived with DOI [10.5281/zenodo.25168510](https://doi.org/10.5281/zenodo.25168510) (this version) in [DugganUSA Threat Intelligence Research](https://github.com/pduggusa/dugganusa-research); the concept DOI [10.5281/zenodo.17810099](https://doi.org/10.5281/zenodo.17810099) always resolves to the latest release.
 
 Versions are append-only: labels can be added and marked deprecated, never silently removed or redefined. Changes are listed in the [changelog](/changelog/).
 

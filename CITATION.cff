@@ -18,3 +18,11 @@ keywords:
   - provenance
   - STIX
   - indicators of compromise
+doi: "10.5281/zenodo.25168510"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25168510"
+    description: "Version DOI (dugganusa-research v2.12.0)"
+  - type: doi
+    value: "10.5281/zenodo.17810099"
+    description: "Concept DOI, latest release"
