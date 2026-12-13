@@ -78,6 +78,10 @@ The same lane decision runs behind every surface, so they cannot disagree: our l
 
 Each indicator also gets one plain label, `dusa-provenance:<lane>`, which Sentinel keeps as a tag.
 
+The collection also serves a second definition, **DugganUSA record metadata** (`extension-definition--80e50ed2-2d87-428b-8785-7e793cbdf4ce`, a `toplevel-property-extension`). It declares the older `x_dugganusa_*` properties our objects have carried since before STIX 2.1 extensions existed. Nothing was removed, so nothing that reads them breaks.
+
+**Checked by the standard's own tool.** A collection page shaped by the production code, with one indicator in each lane, passes the OASIS STIX 2.1 validator (`stix2-validator` 3.2.0) in `--strict` mode. The schema reference in the extension-definition carries the SHA-256 of the schema file. Version 1.1 of the schema never changes; a change ships as `indicator-labels-1.2.json`.
+
 **Why an extension, and a tag as well.** We measured our own workspace on 2026-12-13: Sentinel's import keeps a STIX object's `extensions` but drops custom `x_` properties. Not one of ours survived. The extension is the structured form. The tag is a fallback that needs no JSON parsing, and it still works if a consumer drops extensions.
 
 **No re-import burst.** Adding the labels does not re-send unchanged indicators. That would make every customer pay ingestion for a new field. New and changed indicators carry the labels at once; older ones gain them as they change. Until then, our hunting queries read them as `unlabelled`: unknown, never clean.
