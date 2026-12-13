@@ -33,7 +33,7 @@ export default defineConfig({
         { label: 'Agent security (MCP)', items: [{ autogenerate: { directory: 'agents' } }] },
         { label: 'Account & keys', items: [{ autogenerate: { directory: 'account' } }] },
         { label: 'Research', items: [{ autogenerate: { directory: 'research' } }] },
-        { label: 'Reference', items: ['reference/endpoints', 'changelog'] },
+        { label: 'Reference', items: ['reference/endpoints', 'reference/indicator-labels', 'changelog'] },
       ],
     }),
   ],

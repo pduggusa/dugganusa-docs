@@ -5,6 +5,10 @@ description: Changes to the API, feeds and MCP servers that affect integrations.
 
 Corrections, including our own mistakes, are also published at [analytics.dugganusa.com/updates](https://analytics.dugganusa.com/updates).
 
+## 2026-12-13
+
+- **New page: [Indicator labels](/reference/indicator-labels/), version 1.0, CC BY 4.0.** The labels we already put on every indicator, in one place: where it came from (`observed`, `curated`, `feed`, `reference-only`, `block-coverage`, `adjacent-only`, `not-held`, `unknown`), exact versus range, whether blocking it hurts anyone else (the `origin` column), and why the date a record entered our index is never a detection date. Published openly so anyone, including other vendors, can use the same words. Nothing in the API or feeds changed.
+
 ## 2026-12-06
 
 - **DUSA AI Pack 0.1.2 is live for Pro and Enterprise.** Your key gets 15-minute download and Deploy to Azure links from `GET /api/v1/ai-pack/links` (a header, never the address; it uses none of your daily queries; Free gets 403). See [How do I get the AI Pack?](/defender-sentinel/faq/#how-do-i-get-the-ai-pack). 0.1.2 fixes a fault we found running 0.1.1 on a real case in our own tenant: its fail-closed step ended every healthy run before the model was called. Nothing was sent, and 0.1.1 was never delivered.

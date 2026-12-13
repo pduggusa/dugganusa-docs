@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use the DugganUSA Indicator Labels, please cite them as below."
+title: "DugganUSA Indicator Labels"
+version: "1.0"
+date-released: 2026-12-13
+authors:
+  - name: "DugganUSA LLC"
+license: CC-BY-4.0
+url: "https://docs.dugganusa.com/reference/indicator-labels/"
+repository-code: "https://github.com/pduggusa/dugganusa-docs"
+abstract: >-
+  An open label set for threat-intelligence indicators: provenance (observed, curated, feed,
+  reference-only, block-coverage, adjacent-only, not-held, unknown), exact versus range matches,
+  origin (actor-infra, shared-egress, unclassified, unknown), and the rule that an ingest date is
+  never a detection date.
+keywords:
+  - threat intelligence
+  - provenance
+  - STIX
+  - indicators of compromise
