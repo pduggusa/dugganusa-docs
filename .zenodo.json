@@ -1,0 +1,12 @@
+{
+  "title": "DugganUSA Indicator Labels",
+  "upload_type": "publication",
+  "publication_type": "technicalnote",
+  "description": "An open label set for threat-intelligence indicators: provenance (observed, curated, feed, reference-only, block-coverage, adjacent-only, not-held, unknown), exact versus range matches, origin (actor-infra, shared-egress, unclassified, unknown), and the rule that the date a record entered an index is never a detection date. Canonical home: https://docs.dugganusa.com/reference/indicator-labels/ . This archive is a snapshot of the DugganUSA documentation repository; the label set is defined on that page.",
+  "creators": [{ "name": "DugganUSA LLC" }],
+  "license": "cc-by-4.0",
+  "keywords": ["threat intelligence", "provenance", "STIX", "indicators of compromise", "cybersecurity"],
+  "related_identifiers": [
+    { "identifier": "https://docs.dugganusa.com/reference/indicator-labels/", "relation": "isDocumentedBy", "scheme": "url" }
+  ]
+}
