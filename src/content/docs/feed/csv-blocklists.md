@@ -28,6 +28,8 @@ curl -sS -H "Authorization: Bearer $DUGGANUSA_API_KEY" \
 | `days` | `ips.csv`, `domains.csv`, `certs.csv` | `7` | Only indicators seen in the last N days. `urls.csv` and `hashes.csv` use their own fixed windows |
 | `limit` | all | the full lane | Return at most N rows |
 | `min_confidence` | `ips.csv` | `50` | Drop rows scored below this |
+| `origin` | `ips.csv` | off | `origin=1` adds an `origin` column: `actor-infra`, `shared-egress`, `unclassified` or `unknown` ([indicator labels](/reference/indicator-labels/)) |
+| `labels` | `ips.csv`, `domains.csv`, `hashes.csv` | off | `labels=1` adds a `provenance` column as the last column: `observed`, `curated`, `feed`, `reference-only` or `unknown` ([indicator labels](/reference/indicator-labels/)) |
 
 The domain, URL and hash lanes do not filter on confidence. Every row carries its score, so filter on that column if you need a floor there.
 
@@ -43,6 +45,7 @@ hash,type,malware_family,confidence,first_seen,source
 - **`confidence`** runs from 0 to 95. We cap at 95 on purpose: nothing is 100%.
 - **`source`** names where the indicator came from. Third-party feeds we redistribute, such as ThreatFox or Spamhaus, keep their own name. `dugganusa-honeypot` and `edge-honeypot` are our own sensors.
 - **`first_seen`** is when the indicator entered our index, not when the threat began.
+- **`provenance`** (with `labels=1`) says how we know: `observed` is our own sensors, `curated` our own research, `feed` a public list we redistribute (named in `source`), `reference-only` a citation in public proof-of-concept code. `unknown` is never clean. Default output is unchanged, so existing parsers keep working.
 
 ## Onion lane
 

@@ -7,6 +7,7 @@ Corrections, including our own mistakes, are also published at [analytics.duggan
 
 ## 2026-12-13
 
+- **Indicator labels 1.1: machine-readable.** Every TAXII indicator now carries the labels as a STIX 2.1 property extension (`extension-definition--fcd19ca0-463f-48cd-850e-446e7431aa23`, [JSON Schema](/schemas/indicator-labels-1.1.json)) plus a `dusa-provenance:<lane>` tag. The CSV lanes take `?labels=1` for a `provenance` column. Our Sentinel and Defender hunting queries and custom detections return `Provenance` and `Origin` columns, with two settings, `lanes` and `skip_shared_egress`. Nothing is filtered by default. Unchanged indicators are not re-sent, so there's no ingestion burst; until an older indicator gains its labels, queries read it as `unlabelled`.
 - **New page: [Indicator labels](/reference/indicator-labels/), version 1.0, CC BY 4.0.** The labels we already put on every indicator, in one place: where it came from (`observed`, `curated`, `feed`, `reference-only`, `block-coverage`, `adjacent-only`, `not-held`, `unknown`), exact versus range, whether blocking it hurts anyone else (the `origin` column), and why the date a record entered our index is never a detection date. Published openly so anyone, including other vendors, can use the same words. Nothing in the API or feeds changed.
 
 ## 2026-12-06

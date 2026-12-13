@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.dugganusa.com/schemas/indicator-labels-1.1.json",
+  "title": "DugganUSA Indicator Labels 1.1",
+  "description": "STIX 2.1 property extension carried on an indicator under extensions['extension-definition--fcd19ca0-463f-48cd-850e-446e7431aa23']. Says where the indicator came from, how exact the match is, whether blocking an address costs other people anything, and which date means what. Specification: https://docs.dugganusa.com/reference/indicator-labels/ (CC BY 4.0).",
+  "type": "object",
+  "required": ["extension_type", "labels_version", "provenance", "match"],
+  "properties": {
+    "extension_type": { "const": "property-extension" },
+    "labels_version": { "type": "string", "pattern": "^1\\.[0-9]+$", "description": "Label set version. Append-only: values are added or deprecated, never redefined." },
+    "provenance": {
+      "enum": ["observed", "curated", "feed", "reference-only", "unknown"],
+      "description": "observed: seen by the publisher's own sensors. curated: the publisher's research from a named primary source. feed: a public list the publisher redistributes, named in `source`. reference-only: named in public proof-of-concept code or research; a reference, not a detection. unknown: the lane could not be determined; never read as clean."
+    },
+    "match": { "enum": ["exact", "range"], "description": "exact: the value itself is held. range: a CIDR block is held (block coverage, not detection of any address inside it)." },
+    "origin": {
+      "enum": ["actor-infra", "shared-egress", "unclassified", "unknown"],
+      "description": "Addresses only. actor-infra: a host the operator rented or controls (block). shared-egress: a doorway many unrelated people share (VPN exit, carrier NAT, Tor exit); blocking it costs everyone behind it. unclassified: a real network the publisher declines to guess about. unknown: could not be resolved. Absent on domains, URLs and hashes."
+    },
+    "source": { "type": "string", "maxLength": 200, "description": "The source the record came from, as the publisher names it (credit stays attached)." },
+    "source_date": { "type": "string", "description": "Clock one: when the finder published the indicator or the publisher's sensor observed it. Present only when the record carries it." },
+    "ingest_date": { "type": "string", "format": "date-time", "description": "Clock two: when the record entered the publisher's index. Never a detection date." }
+  },
+  "additionalProperties": false
+}

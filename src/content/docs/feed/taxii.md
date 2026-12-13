@@ -24,6 +24,8 @@ The collection supports `added_after`, `limit`, `next`, `match[type]` and `match
 
 The server is read-only: writes return `403`.
 
+Every indicator says how we know it. It carries the [indicator labels](/reference/indicator-labels/) as a STIX 2.1 property extension (`provenance`, `match`, `origin`, `source`, `ingest_date`) and a `dusa-provenance:<lane>` label. The collection serves the matching `extension-definition` object too.
+
 :::caution[No key, no indicators]
 A request without a key returns `200` with an empty `objects` list rather than an error. If your client imports nothing, check the credentials first.
 :::

@@ -1,14 +1,16 @@
 ---
 title: Indicator labels
-description: The open label set DugganUSA puts on every indicator - where it came from, how exact it is, whether blocking it hurts anyone else, and which date means what. Version 1.0, CC BY 4.0.
+description: The open label set DugganUSA puts on every indicator - where it came from, how exact it is, whether blocking it hurts anyone else, and which date means what. Version 1.1, CC BY 4.0.
 ---
 
 | Field | Value |
 |---|---|
-| **Version** | 1.0 (2026-12-13) |
+| **Version** | 1.1 (2026-12-13): machine-readable. The labels now travel on every TAXII indicator as a STIX 2.1 extension, with a JSON Schema. 1.0 (2026-12-13): the label set. |
 | **Steward** | DugganUSA LLC |
 | **License** | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for this page and the label set. The feed data itself is not covered by this license. |
 | **Canonical home** | https://docs.dugganusa.com/reference/indicator-labels/ |
+| **Schema** | [indicator-labels-1.1.json](/schemas/indicator-labels-1.1.json) (JSON Schema 2020-12) |
+| **STIX extension id** | `extension-definition--fcd19ca0-463f-48cd-850e-446e7431aa23` |
 
 ## Why this exists
 
@@ -59,6 +61,38 @@ An indicator carries two different times, and they must never be confused:
 
 The ingest date is **never** a detection date. A record we imported from someone else's report the day after they published it was not "in our feed first". We only claim to have seen something early when the sighting is our own (`observed`) and its timestamp comes before the comparison, or when sources unrelated to the comparison corroborate it with earlier dates. Field names differ by surface: see [enrichment](/search/enrichment/) for that response's fields.
 
+## How the labels travel (version 1.1)
+
+The same lane decision runs behind every surface, so they cannot disagree: our lookups, the TAXII collection, the CSV blocklists and the cases our playbooks write.
+
+**TAXII (Microsoft Sentinel, Defender, OpenCTI, MISP).** Every indicator carries a STIX 2.1 property extension under the id above. The collection also serves the `extension-definition` object itself, which points at the schema.
+
+| Field | Values |
+|---|---|
+| `provenance` | `observed`, `curated`, `feed`, `reference-only`, `unknown` |
+| `match` | `exact`, `range` |
+| `origin` | addresses only: `actor-infra`, `shared-egress`, `unclassified`, `unknown` |
+| `source` | the source we name for the record |
+| `source_date` | clock one, only when the record carries it |
+| `ingest_date` | clock two; never a detection date |
+
+Each indicator also gets one plain label, `dusa-provenance:<lane>`, which Sentinel keeps as a tag.
+
+**Why an extension, and a tag as well.** We measured our own workspace on 2026-12-13: Sentinel's import keeps a STIX object's `extensions` but drops custom `x_` properties. Not one of ours survived. The extension is the structured form. The tag is a fallback that needs no JSON parsing, and it still works if a consumer drops extensions.
+
+**No re-import burst.** Adding the labels does not re-send unchanged indicators. That would make every customer pay ingestion for a new field. New and changed indicators carry the labels at once; older ones gain them as they change. Until then, our hunting queries read them as `unlabelled`: unknown, never clean.
+
+**CSV blocklists.** Add `?labels=1` to `ips.csv`, `domains.csv` or `hashes.csv` to get a `provenance` column. It combines with `?origin=1` on `ips.csv`. See [CSV blocklists](/feed/csv-blocklists/).
+
+**Hunting in Sentinel and Defender.** Our hunting queries and Defender custom detections return `Provenance` and `Origin` columns and have two settings at the top: `lanes`, the lanes to keep, and `skip_shared_egress`. By default nothing is filtered. The lookup they use:
+
+| Step | KQL |
+|---|---|
+| The extension | `Data.extensions["extension-definition--fcd19ca0-463f-48cd-850e-446e7431aa23"]` |
+| The lane | `coalesce(tostring(<extension>.provenance), extract(@"dusa-provenance:([a-z-]+)", 1, tostring(Tags)), "unlabelled")` |
+
+Validate a record against the schema with any JSON Schema 2020-12 validator.
+
 ## Rules that go with the labels
 
 1. **Credit stays attached.** Every `feed` and `reference-only` record names its source. We never relabel someone else's work as our observation.
@@ -73,7 +107,7 @@ The ideas are not new; using them together on every row of a threat feed is the 
 
 ## How to cite
 
-> *DugganUSA Indicator Labels, version 1.0.* DugganUSA LLC, 2026. https://docs.dugganusa.com/reference/indicator-labels/
+> *DugganUSA Indicator Labels, version 1.1.* DugganUSA LLC, 2026. https://docs.dugganusa.com/reference/indicator-labels/
 >
 > Archived with DOI [10.5281/zenodo.25168510](https://doi.org/10.5281/zenodo.25168510) (this version) in [DugganUSA Threat Intelligence Research](https://github.com/pduggusa/dugganusa-research); the concept DOI [10.5281/zenodo.17810099](https://doi.org/10.5281/zenodo.17810099) always resolves to the latest release.
 
