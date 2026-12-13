@@ -69,7 +69,7 @@ The ingest date is **never** a detection date. A record we imported from someone
 
 ## Lineage
 
-The ideas are not new; using them together on every row of a threat feed is the contribution. Provenance follows the W3C PROV distinction between who generated a record and who it is attributed to. The indicator format is STIX 2.1, including its revocation semantics. "Exact versus range" and "origin" come from mistakes we made and corrected in public.
+The ideas are not new; using them together on every row of a threat feed is the contribution. Provenance follows the W3C PROV distinction between who generated a record and who it is attributed to. The indicator format is STIX 2.1, including its revocation semantics. "Exact versus range" and "origin" come from mistakes we made and corrected in public. The way this page is published (versioned, append-only, openly licensed, citable) follows [the Weft Schema](https://weftgraph.org) by Cleansheet, our partner Paul Galjan's company, which did it first for healthcare.
 
 ## How to cite
 
