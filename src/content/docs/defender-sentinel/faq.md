@@ -6,7 +6,7 @@ sidebar:
   label: FAQ
 ---
 
-Answers come from the templates and scripts themselves: release **1.9.1** of [dugganusa-sentinel](https://github.com/pduggusa/dugganusa-sentinel), and the separate DUSA AI Pack (Pro and Enterprise). Where we have not tested something, we say so.
+Answers come from the templates and scripts themselves: release **1.9.1** (current release 1.16.2; [changes since](https://github.com/pduggusa/dugganusa-sentinel/blob/main/CHANGELOG.md)) of [dugganusa-sentinel](https://github.com/pduggusa/dugganusa-sentinel), and the separate DUSA AI Pack (Pro and Enterprise). Where we have not tested something, we say so.
 
 ## For the small IT team (most readers)
 
@@ -116,7 +116,7 @@ Everything we create carries a recognisable name: Logic Apps `DUSA-…`, rules a
 
 ### What leaves my tenant?
 
-Indicator values that the playbooks look up, your key, and the usual connection details, including a user agent that names the playbook and version (`DUSA-Enrich-Incident/1.9.0`). Only if you deploy the optional report-hit playbook: values on your incidents that exactly match a DugganUSA indicator, checked first against your own `ThreatIntelIndicators`, never private, reserved or public-resolver addresses. Only with the AI Pack's analyst: up to 5 public indicator values per case. Titles, comments, closing notes, user, device and mailbox names, and your logs do not leave.
+Indicator values that the playbooks look up, your key, and the usual connection details, including a user agent that names the playbook and version (`DUSA-Enrich-Incident/1.10.0`). Only if you deploy the optional report-hit playbook: values on your incidents that exactly match a DugganUSA indicator, checked first against your own `ThreatIntelIndicators`, never private, reserved or public-resolver addresses. Only with the AI Pack's analyst: up to 5 public indicator values per case. Titles, comments, closing notes, user, device and mailbox names, and your logs do not leave.
 
 **Running report-hit from 1.8.0 or earlier?** Those versions sent every IP and URL entity on the incident. Redeploy it at 1.9.0 or disable it, and rotate any token a sent URL could have carried. Details: [report-hit](/defender-sentinel/data-sovereignty/#report-hit-playbook-optional). Line by line: [What we give, what we take](/defender-sentinel/data-sovereignty/).
 
@@ -221,3 +221,5 @@ Microsoft MVPs: email butterbot@dugganusa.com from your MVP profile address (or 
 - **Least privilege:** each role grant and its scope is listed on [Architecture](/defender-sentinel/architecture/). Report-hit gets no Sentinel role.
 - **Never automatic:** the playbooks never close a case or lower a severity. The scripts never block by default and never touch entries they did not create.
 - **Nothing is certain:** our confidence tops out at 95.
+
+Corrected 2026-12-14: version references updated (current release 1.16.2; user agents as the templates send them today, DUSA-Enrich-Incident/1.10.0 and DUSA-Report-Hit/1.9.1).

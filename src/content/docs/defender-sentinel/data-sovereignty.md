@@ -15,13 +15,13 @@ Modern security is shared experience. Open-source intelligence is other defender
 - **Level 1 and level 2 automation**: enrichment, tags, related cases, a daily pattern rule. Your analyst does level 3.
 - **Our corrections**, published when we are wrong.
 
-All of it runs **in your tenant, under your control**. What comes back to us is small, mostly optional, and listed below line by line. This page was checked against the templates in release 1.9.0, the DUSA AI Pack, and the code running on our servers on 2026-12-06. If anything here turns out wrong, we will correct the page and say so.
+All of it runs **in your tenant, under your control**. What comes back to us is small, mostly optional, and listed below line by line. This page was checked against the templates in release 1.9.0 (current release 1.16.2; [changes since](https://github.com/pduggusa/dugganusa-sentinel/blob/main/CHANGELOG.md)), the DUSA AI Pack, and the code running on our servers on 2026-12-06. If anything here turns out wrong, we will correct the page and say so.
 
 ## The two columns
 
 | We give (runs in your tenant) | We take (reaches DugganUSA) |
 |---|---|
-| Indicators over TAXII into your `ThreatIntelIndicators`, with confidence, source and dates | On every call: your API key, the time, the address the call came from and its user agent (our playbooks name themselves and their version, for example `DUSA-Enrich-Incident/1.9.0`) |
+| Indicators over TAXII into your `ThreatIntelIndicators`, with confidence, source and dates | On every call: your API key, the time, the address the call came from and its user agent (our playbooks name themselves and their version, for example `DUSA-Enrich-Incident/1.10.0`) |
 | One enrichment answer per indicator the playbook looks up | The indicator values the enrich playbook looks up: an IP, a domain, the host part of a URL, a file hash |
 | Related-case logic over your own cases | nothing (it never calls us) |
 | Analytic rules, hunting queries, the repeating-pattern rule, First Look | nothing (they never call us) |
@@ -59,8 +59,8 @@ We read every HTTP action in the six public templates and the two AI Pack playbo
 
 | | |
 |---|---|
-| **Sent** | One `GET /api/v1/search/correlate?q=<indicator>&behavior=1` per indicator (at most `MaxIndicators`, default 10, per incident), key in `Authorization: Bearer`, header `User-Agent: DUSA-Enrich-Incident/1.9.0`. The address we see is a Microsoft Logic Apps address for your region. |
-| **We record** | The `enrich` counter per key hash per day (counts only), and the page-view row above, whose path is `/api/v1/search/correlate` **without** the `?q=` part, and whose user agent is `DUSA-Enrich-Incident/1.9.0`. **Our application does not store the looked-up indicator value against your key**: lookups through this route are not written to our search-query log (that log covers the search and natural-language search routes, not this one). |
+| **Sent** | One `GET /api/v1/search/correlate?q=<indicator>&behavior=1` per indicator (at most `MaxIndicators`, default 10, per incident), key in `Authorization: Bearer`, header `User-Agent: DUSA-Enrich-Incident/1.10.0`. The address we see is a Microsoft Logic Apps address for your region. |
+| **We record** | The `enrich` counter per key hash per day (counts only), and the page-view row above, whose path is `/api/v1/search/correlate` **without** the `?q=` part, and whose user agent is `DUSA-Enrich-Incident/1.10.0`. **Our application does not store the looked-up indicator value against your key**: lookups through this route are not written to our search-query log (that log covers the search and natural-language search routes, not this one). |
 | **Honest caveat** | The indicator value is in the URL, and every request to `analytics.dugganusa.com` passes through **Cloudflare**, which processes the full URL under its own terms. We do not export Cloudflare's request logs (no Logpush). We have not audited Cloudflare's own retention. |
 
 ### Report-hit playbook (optional)
@@ -68,8 +68,8 @@ We read every HTTP action in the six public templates and the two AI Pack playbo
 | | |
 |---|---|
 | **Checked first, in your tenant** | From release 1.9.0 the playbook runs one query in **your** workspace against `ThreatIntelIndicators`, limited to DugganUSA indicators (Source containing `FeedSourceName`, default `DugganUSA`, or our STIX identity; last `IndicatorLookbackDays`, default 30). It keeps only exact matches: an IP equal to one of our IP indicators, a URL equal to one of our URL indicators character for character. Private, loopback, link-local, CGNAT, documentation, multicast and reserved addresses, IPv6 ULA and link-local, and public DNS resolvers are dropped unconditionally, also when they are the host of a URL. No match, or a failed query: **nothing is sent**. |
-| **Sent** | `POST /api/v1/feed/hit`, key in `Authorization: Bearer`, header `User-Agent: DUSA-Report-Hit/1.9.0`, body `{"consumer_kind":"sentinel","hits":[{"indicator", "action":"alerted", "direction":"inbound", "count":1}]}`, one hit per matched indicator, spelled as our feed spells it. |
-| **We record** | In our `feed_hits` index: the indicator value as sent, a hash of it, whether it matches something we publish, the hash-based id of your key, `sentinel`, action, direction, count and time. Fields that would describe a victim (source IP, user, host, email and similar) are dropped by the server if present. The page-view row records the `DUSA-Report-Hit/1.9.0` user agent. |
+| **Sent** | `POST /api/v1/feed/hit`, key in `Authorization: Bearer`, header `User-Agent: DUSA-Report-Hit/1.9.1`, body `{"consumer_kind":"sentinel","hits":[{"indicator", "action":"alerted", "direction":"inbound", "count":1}]}`, one hit per matched indicator, spelled as our feed spells it. |
+| **We record** | In our `feed_hits` index: the indicator value as sent, a hash of it, whether it matches something we publish, the hash-based id of your key, `sentinel`, action, direction, count and time. Fields that would describe a victim (source IP, user, host, email and similar) are dropped by the server if present. The page-view row records the `DUSA-Report-Hit/1.9.1` user agent. |
 | **How long** | No automatic deletion found: kept until you ask us to delete. |
 
 **If you deployed report-hit at 1.8.0 or earlier: redeploy it at 1.9.0, or disable it.** Those versions did **not** filter to our indicators. They sent every IP and URL entity on the incident, and a full URL can include a path or query string, so they could send your own addresses or a victim's, and our server stored values that did not match our feed as "unrecognized". Our README said "the matched indicator value only"; that was wrong, and we corrected it on 2026-12-06. Redeploying needs the new `WorkspaceName` parameter (pass `PlaybookName=DugganUSA-Report-Feed-Hit` if that is your playbook's name). If a URL it sent could have carried a token, rotate the token, and ask us to delete what we hold for your key (address below). The Defender `hit-reporter` script always sent only indicators its own sync created.
@@ -146,8 +146,8 @@ Because Microsoft shares nothing, each call our code makes to us names itself in
 
 | Piece | User agent | Where we see it |
 |---|---|---|
-| Enrich playbook | `DUSA-Enrich-Incident/1.9.0` | the page-view row for each lookup |
-| Report-hit playbook | `DUSA-Report-Hit/1.9.0` | the page-view row for each report |
+| Enrich playbook | `DUSA-Enrich-Incident/1.10.0` | the page-view row for each lookup |
+| Report-hit playbook | `DUSA-Report-Hit/1.9.1` | the page-view row for each report |
 | AI Pack analyst | `DUSA-AI-Analyst/0.1.2` | the MCP call log |
 | Defender for Endpoint sync | names the script and its version, for example `dugganusa-mde-indicator-sync/1.0` | the page-view row for each CSV download |
 | TAXII connector | whatever Microsoft Sentinel sends | the page-view row for each poll |
@@ -162,3 +162,5 @@ First Look, the rules, the hunting queries, the custom detections, related cases
 - **Send less**: lower `MaxIndicators`, list your domains in `SkipDomains`, set `RelatedLookbackDays=0`, use `DUSA-AI-Summary` rather than `DUSA-AI-Analyst` (or no AI Pack at all), never deploy report-hit.
 - **Use separate keys** for the feed and the playbooks if you want to stop one without the other.
 - **Ask us to delete** what we hold about your key (counters, page-view rows, feed hits): email patrick@dugganusa.com with the subject "Data Request". Governing documents: our [privacy policy](https://www.dugganusa.com/post/dugganusa-privacy-policy) and [terms](https://analytics.dugganusa.com/terms).
+
+Corrected 2026-12-14: version references updated (current release 1.16.2; user agents as the templates send them today, DUSA-Enrich-Incident/1.10.0 and DUSA-Report-Hit/1.9.1).

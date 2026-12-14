@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-This page is read from the ARM templates in [github.com/pduggusa/dugganusa-sentinel](https://github.com/pduggusa/dugganusa-sentinel) at release **1.9.0** (`Solution/**`, 2026-12-06), not from the README. If the README and a template disagree, the template is what deploys.
+This page is read from the ARM templates in [github.com/pduggusa/dugganusa-sentinel](https://github.com/pduggusa/dugganusa-sentinel) at release **1.9.0** (`Solution/**`, 2026-12-06; current release 1.16.2, [changes since](https://github.com/pduggusa/dugganusa-sentinel/blob/main/CHANGELOG.md)), not from the README. If the README and a template disagree, the template is what deploys.
 
 **What changed in 1.9.0:** the report-hit playbook sends only exact DugganUSA matches; every call to us carries a `User-Agent` naming the playbook and version; the Key Vault grant follows `GrantResponderRole` like every other grant; and the optional AI summary left the enrich playbook for the separate [DUSA AI Pack](#7-dusa-ai-pack-pro-and-enterprise-live) (the `AzureOpenAI*` parameters are gone: if you set them on 1.8.0, they no longer apply).
 
@@ -115,7 +115,7 @@ Parameters that change behaviour:
 | `SentinelServicePrincipalObjectId` | empty | If set (with `GrantResponderRole`), grants Sentinel's own account permission to run playbooks in the resource group. |
 | `EnableUsageAttribution` | true | See [usage attribution](/defender-sentinel/data-sovereignty/#microsoft-partner-usage-attribution). |
 
-No AI in this template from 1.9.0. Every lookup it sends carries `User-Agent: DUSA-Enrich-Incident/1.9.0`.
+No AI in this template from 1.9.0. Every lookup it sends carries `User-Agent: DUSA-Enrich-Incident/1.10.0`.
 
 ### 5. First Look (`Solution/Playbooks/dugganusa-first-look/azuredeploy.json`)
 
@@ -137,7 +137,7 @@ Parameters: `LookbackDays` (90), `ConfidenceFloor` (80), `FeedSourceName` (`Dugg
 | Role assignments | Key Vault Secrets User on the one secret; Log Analytics Reader on the workspace | `GrantResponderRole=true` (default) |
 | empty deployment | `pid-cd5571d9-8c49-4560-9f4c-96f828b13966` | `EnableUsageAttribution=true` |
 
-Parameters that change behaviour: `WorkspaceName` (required), `FeedSourceName` (default `DugganUSA`: which indicators count as ours), `IndicatorLookbackDays` (default 30), `GrantResponderRole`. Before sending anything it runs one query in your workspace against `ThreatIntelIndicators`, limited to DugganUSA indicators, and keeps only exact matches: an IP equal to one of our IP indicators, a URL equal to one of our URL indicators character for character. Private, loopback, link-local, CGNAT, documentation, multicast and reserved addresses and public DNS resolvers are dropped whatever the feed says. No match, or a failed query: nothing is sent. Each report carries `User-Agent: DUSA-Report-Hit/1.9.0`.
+Parameters that change behaviour: `WorkspaceName` (required), `FeedSourceName` (default `DugganUSA`: which indicators count as ours), `IndicatorLookbackDays` (default 30), `GrantResponderRole`. Before sending anything it runs one query in your workspace against `ThreatIntelIndicators`, limited to DugganUSA indicators, and keeps only exact matches: an IP equal to one of our IP indicators, a URL equal to one of our URL indicators character for character. Private, loopback, link-local, CGNAT, documentation, multicast and reserved addresses and public DNS resolvers are dropped whatever the feed says. No match, or a failed query: nothing is sent. Each report carries `User-Agent: DUSA-Report-Hit/1.9.1`.
 
 **On 1.8.0 or earlier?** That version sent every IP and URL entity on the incident. Redeploy report-hit at 1.9.0 (pass `PlaybookName=DugganUSA-Report-Feed-Hit` if that is your playbook's name) or disable it. If a URL it sent could have carried a token, rotate the token.
 
@@ -207,7 +207,7 @@ Each playbook has its own **system-assigned managed identity**: an identity that
 #### ② DUSA-Enrich-Incident → `analytics.dugganusa.com/api/v1/search/correlate?q=<value>&behavior=1`
 
 - **Direction:** out
-- **What crosses:** One GET per indicator, at most `MaxIndicators`: the indicator value (IP, domain, the **host** of a URL, file hash) in the query string; key as `Authorization: Bearer`; `User-Agent: DUSA-Enrich-Incident/1.9.0`. Never the URL path or query, private or reserved addresses, internal names, or `SkipDomains`.
+- **What crosses:** One GET per indicator, at most `MaxIndicators`: the indicator value (IP, domain, the **host** of a URL, file hash) in the query string; key as `Authorization: Bearer`; `User-Agent: DUSA-Enrich-Incident/1.10.0`. Never the URL path or query, private or reserved addresses, internal names, or `SkipDomains`.
 - **Leaves your tenant?** Yes: the indicator values
 
 #### ③ DUSA-Enrich-Incident / Report-hit → your Key Vault
@@ -231,7 +231,7 @@ Each playbook has its own **system-assigned managed identity**: an identity that
 #### ⑥ DUSA-Report-Feed-Hit → `analytics.dugganusa.com/api/v1/feed/hit`
 
 - **Direction:** out
-- **What crosses:** `{"consumer_kind":"sentinel","hits":[{indicator, action:"alerted", direction:"inbound", count:1}]}` for each value on the incident that **exactly matches a DugganUSA indicator** in your workspace, spelled as the feed spells it; key in `Authorization: Bearer`; `User-Agent: DUSA-Report-Hit/1.9.0`. (1.8.0 and earlier: every IP and URL entity.)
+- **What crosses:** `{"consumer_kind":"sentinel","hits":[{indicator, action:"alerted", direction:"inbound", count:1}]}` for each value on the incident that **exactly matches a DugganUSA indicator** in your workspace, spelled as the feed spells it; key in `Authorization: Bearer`; `User-Agent: DUSA-Report-Hit/1.9.1`. (1.8.0 and earlier: every IP and URL entity.)
 - **Leaves your tenant?** Yes, matches only
 
 #### ⑦ mde-indicator-sync / exchange-tabl-sync → `analytics.dugganusa.com/api/v1/stix-feed/*.csv`
@@ -286,3 +286,5 @@ A quick list from the Azure CLI (read-only):
 az resource list -g <resource-group> --query "[?starts_with(name,'DUSA') || starts_with(name,'azuresentinel-DUSA')].{name:name,type:type}" -o table
 az deployment group list -g <resource-group> --query "[?starts_with(name,'pid-')].name" -o tsv
 ```
+
+Corrected 2026-12-14: version references updated (current release 1.16.2; user agents as the templates send them today, DUSA-Enrich-Incident/1.10.0 and DUSA-Report-Hit/1.9.1).
