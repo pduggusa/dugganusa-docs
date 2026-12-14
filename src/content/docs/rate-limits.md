@@ -17,7 +17,7 @@ Each keyed request to the feed, search or enrichment counts as one query against
 
 Prices and current plan details: [analytics.dugganusa.com/pricing](https://analytics.dugganusa.com/pricing). The live values are also at `GET /api/v1/billing/prices`.
 
-A TAXII client pages 100 objects per request, and each page counts as one query. On the free tier, poll once a day (Sentinel: `OnceADay`); hourly polling on a free key runs past the quota and gets HTTP 429.
+Feed pulls have their own allowance: 24 a day per TAXII collection or CSV file on every plan, and paging through one TAXII poll is free (before 2026-12-06 pulls counted as queries). A free key can poll hourly; past 24 pulls a day on one lane it gets HTTP 429. On Pro and Enterprise, pulls past 24 draw from the query allowance.
 
 ## Headers
 
@@ -54,3 +54,5 @@ MCP tool calls do not use your daily API quota. Jeevesus limits `tools/call` on 
 | Enterprise key | 2,000 | 100,000 |
 
 When the daily allowance is used up, `tools/call` answers HTTP `200` with a tool result marked `isError: true` whose text says how to continue: register a free key, or upgrade to [Pro](https://analytics.dugganusa.com/pricing). Your agent shows that text to you. The per-minute cap still answers `429`.
+
+Corrected 2026-12-14: feed pulls are 24 a day per lane on every plan and no longer count against the Free 10-query allowance (live values: GET /api/v1/billing/prices).

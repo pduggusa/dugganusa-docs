@@ -116,7 +116,7 @@ The SQL form maps each rule to OCSF classes in its first CTE and keeps the detec
 
 ## Polling and quota
 
-Each pull of any lane counts as one query against your key's daily quota. Free keys get 10 queries per day; see [Rate limits](/rate-limits/) and [Plans](/account/plans/). Lanes are cached for a few minutes on our side, so polling more often than every 15 minutes gains nothing. A Caver subscription runs on its `cron`; on a free key set it to once a day as above. One TAXII sync walks the whole collection, so if our pages are smaller than Caver's request, a sync costs one query per page. The CSV script above costs one query per run.
+Each lane has its own allowance of 24 pulls a day per file on every plan, separate from the search quota (Free keys get 10 search queries per day); see [Rate limits](/rate-limits/) and [Plans](/account/plans/). Lanes are cached for a few minutes on our side, so polling more often than every 15 minutes gains nothing. A Caver subscription runs on its `cron`; on a free key set it to once a day as above. One TAXII sync walks the whole collection, so if our pages are smaller than Caver's request, a sync costs one query per page. The CSV script above costs one query per run.
 
 ## If a tool accepts only a URL
 
@@ -125,3 +125,5 @@ Caver's feed client has no URL-only mode and does not send `?api_key=`. Its quer
 ## Limits
 
 DugganUSA has not run the Caver side of this page. Feed contents change, and confidence scores are our assessments, not guarantees. Indicators are for blocking and triage, and some are shared infrastructure: review before enforcing.
+
+Corrected 2026-12-14: feed pulls are 24 a day per lane on every plan and no longer count against the Free 10-query allowance (live values: GET /api/v1/billing/prices).

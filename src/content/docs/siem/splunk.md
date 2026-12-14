@@ -132,7 +132,7 @@ The `threat_type` column is quoted text. For anything beyond a quick start, pars
 
 ## Polling and quota
 
-Each pull of any lane counts as one query against your key's daily quota (Free: 10 per day). Lanes are cached for a few minutes, so polling more than every 15 minutes gains nothing. A Free key covers, for example, `ips.csv` every 4 hours plus one daily pull of `domains.csv` and `hashes.csv`. See [Rate limits](/rate-limits/) and [Plans](/account/plans/).
+Each lane has its own allowance of 24 pulls a day per file on every plan (not the 10-query search quota; past 24 a Free key gets HTTP 429, Pro and Enterprise draw from the query allowance). Lanes are cached for a few minutes, so polling more than every 15 minutes gains nothing. A Free key covers, for example, `ips.csv` every 4 hours plus one daily pull of `domains.csv` and `hashes.csv`. See [Rate limits](/rate-limits/) and [Plans](/account/plans/).
 
 ## Detection rules as SPL
 
@@ -178,3 +178,5 @@ https://analytics.dugganusa.com/api/v1/stix-feed/ips.csv?api_key=dugusa_YOUR_KEY
 ```
 
 The key is then stored in that tool's configuration and written to proxy and web-server logs. Use the header-based options above where you can. If you must use a URL, use a key dedicated to that one tool so you can delete and replace it without touching anything else. See [Separate keys for exposed integrations](/account/keys/#separate-keys-for-exposed-integrations).
+
+Corrected 2026-12-14: feed pulls are 24 a day per lane on every plan and no longer count against the Free 10-query allowance (live values: GET /api/v1/billing/prices).

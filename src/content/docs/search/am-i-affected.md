@@ -55,4 +55,6 @@ For abuse prevention we keep a keyed fingerprint and a masked form of your addre
 
 ## Next step if something matches
 
-Block the listed indicators. The same indicators are in our free [threat-intel feed](/feed/), so a [free key](https://analytics.dugganusa.com/stix/register?utm_source=docs&utm_medium=am-i-affected) lets your firewall or DNS filter pull them automatically.
+Block the listed indicators. The same indicators are in our free [threat-intel feed](/feed/csv-blocklists/), so a [free key](https://analytics.dugganusa.com/stix/register?utm_source=docs&utm_medium=am-i-affected) lets your firewall or DNS filter pull them automatically.
+
+Corrected 2026-12-14: the feed link pointed at a page that does not exist (404); it now points to the CSV blocklists page.
