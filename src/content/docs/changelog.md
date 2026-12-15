@@ -7,7 +7,7 @@ Corrections, including our own mistakes, are also published at [analytics.duggan
 
 ## 2026-12-15
 
-- **New page: [How we handle peer intel](/research/peer-intake-safety/).** The protections every TLP-labelled card goes through, trusted partners included. The exchange's new home is RedEye Security's [CCX](https://feeds.redeyesecurity.com/exchange/). Nothing in the API or feeds changed.
+- **New page: [How we handle peer intel](/research/peer-intake-safety/).** The protections every TLP-labelled card goes through, trusted partners included. [CCX](https://feeds.redeyesecurity.com/exchange/), run by RedEye Security, is now the standard we follow, and RedEye handles intake; our [corroboration draft](/research/peer-corroboration-v1/) stays as background. Nothing in the API or feeds changed.
 
 ## 2026-12-13
 

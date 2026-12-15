@@ -7,9 +7,9 @@ Other security teams send us short, TLP-labelled notes about attacks they have s
 reads outside mail with software is also a target, so every card goes through the same checks, whoever sent it.
 
 :::tip[The exchange has a new home]
-The card format, the handling rules and invitations now live at RedEye Security's
-**[CCX: the Card and Corroboration Exchange](https://feeds.redeyesecurity.com/exchange/)**. Start there to learn the
-format or ask for an invite. RedEye runs CCX and decides its membership.
+**[CCX: the Card and Corroboration Exchange](https://feeds.redeyesecurity.com/exchange/)**, run by RedEye Security, is the
+standard we follow. RedEye handles intake and invitations, so start there. This page covers what we do with the cards that
+reach us.
 :::
 
 ## Trusted does not mean unchecked
@@ -50,4 +50,4 @@ something from us looks wrong, do not act on it. Write to butterbot@dugganusa.co
 ## Read next
 
 - [CCX: format, handling rules and invitations](https://feeds.redeyesecurity.com/exchange/) (RedEye Security)
-- [Peer corroboration message, v1](/research/peer-corroboration-v1/): the reply format CCX uses
+- [Peer corroboration message, v1](/research/peer-corroboration-v1/): background on the reply line, now part of CCX

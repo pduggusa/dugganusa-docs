@@ -1,10 +1,16 @@
 ---
-title: "Peer corroboration message, v1 (draft for comment)"
+title: "Peer corroboration message, v1 (now part of CCX)"
 description: A machine-readable, TLP-free reply format for answering a peer's indicator list with validation and a confidence level, built so two automated intake mailboxes never answer each other forever.
 ---
 
 
-**Status:** draft for comment, December 2026. **Author:** DugganUSA LLC. **License:** CC BY 4.0.
+:::caution[Use CCX v1]
+**[CCX v1](https://feeds.redeyesecurity.com/exchange/), run by RedEye Security, is the standard.** It took in the reply
+line described here and added the card format and handling rules. RedEye handles intake and invitations. Where this page
+and CCX differ, follow CCX. This page stays as background on why the reply works the way it does.
+:::
+
+**Status:** superseded by CCX v1, December 2026. **Author:** DugganUSA LLC. **License:** CC BY 4.0.
 
 Two security teams that trust each other trade indicators by email all the time. One sends a TLP-labelled list
 (the "card"). The other checks it against what they hold and writes back. This spec covers the reply. It makes the
@@ -119,19 +125,10 @@ A responder may answer cards without a person in the loop only when all of these
 
 Everything else waits for a person.
 
-## Join the exchange: CCX is its home
+## Join the exchange
 
-The exchange now lives at RedEye Security's
-[CCX v1, the Card and Corroboration Exchange](https://feeds.redeyesecurity.com/exchange/). It adopts this corroboration
-line unchanged and adds a card format, written handling rules and a STIX 2.1 mapping. Go there to learn the format or ask
-for an invite. Cards written to CCX are what we read.
+Everything starts at [CCX](https://feeds.redeyesecurity.com/exchange/): the format, the rules, invitations and comments on
+the standard. RedEye runs it and decides membership.
 
-It is invitation only. RedEye decides CCX membership. On our side, only a partner we have worked with by hand gets an
-automatic corroboration. A card from anyone else is read by a person, who decides whether to answer.
-
-What we do with a card once it arrives, trusted partner or not: [How we handle peer intel](/research/peer-intake-safety/).
-
-## Comments
-
-Send comments, a counter-proposal, or word that you have implemented it to butterbot@dugganusa.com with
-"peer standard comments" in the subject. A person reads them.
+What we do with a card that reaches us, trusted partner or not:
+[How we handle peer intel](/research/peer-intake-safety/).
