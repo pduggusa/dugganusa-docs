@@ -34,14 +34,14 @@ Only public IP addresses, file hashes and domain names. For a URL, only its host
 
 - **Logic Apps bills you for every run.** The playbook is an Azure Logic App on the Consumption plan, which charges for the steps each run executes. It runs once per new incident, so the bill follows how many incidents you get. See [Azure Logic Apps pricing](https://azure.microsoft.com/pricing/details/logic-apps/).
 - **Each indicator is one DugganUSA query** against your key's daily allowance. The default limit of 10 per incident keeps a noisy incident from using it up.
-- **It needs a Pro key.** The lookup it uses is not open to Free keys: with a Free key every row reads `unknown`. See [plans](https://analytics.dugganusa.com/pricing?utm_source=docs&utm_medium=siem-enrich-incidents&utm_campaign=defender).
+- **A Free key works, with the verdict only.** Free gives 25 lookups a day: do we hold it, how strongly, and the verdict. Pro gives 2,000 a day and fills every column. See [plans](/defender-sentinel/plans/).
 
 ## Before you start
 
 | You need | Why |
 |---|---|
 | A Log Analytics workspace with Microsoft Sentinel turned on | The playbook runs on Sentinel incidents. The DugganUSA feed itself is optional here, but see [Microsoft Sentinel (Deploy to Azure)](/siem/sentinel/) |
-| A DugganUSA **Pro** API key | For the lookups |
+| A DugganUSA API key | For the lookups. Free: 25 a day, verdict only. Pro: 2,000 a day, every column |
 | Owner, or Contributor plus User Access Administrator, on the workspace's resource group | The deployment gives the playbook two roles. Without the right to grant roles, set `GrantResponderRole` to `false` and have an admin grant **Microsoft Sentinel Responder** to the playbook by hand |
 | A Key Vault in that **same** resource group, using **Azure role-based access control** | The playbook reads your key from it. Step 1 covers this |
 
@@ -111,7 +111,7 @@ No comment? Look at the playbook's own log: in the Azure portal open **Logic app
 | No runs at all | The automation rule did not fire | Check the rule is enabled, its trigger is **When incident is created**, and its conditions are not filtering the incident out |
 | A run failed at reading the key | The playbook cannot read your secret | Check the vault uses Azure role-based access control and the secret name matches **Secret Name** |
 | A run failed at the comment or tag step | The playbook lacks **Microsoft Sentinel Responder** | Grant it to the playbook's identity on the resource group (needed if you set `GrantResponderRole` to `false`) |
-| Every row reads `unknown` | The key was refused | You need a Pro key, or the key is wrong or out of queries for today |
+| Every row reads `unknown` | The key was refused | The key is wrong, or out of lookups for today (Free has 25, Pro has 2,000) |
 | A run succeeded but wrote no comment | The incident had no public IP, domain, URL or hash left after the private-address and `SkipDomains` filters (the step **Condition_any** is false) | Nothing to look up. This is normal for incidents about accounts or devices only |
 
 ## Related pages
