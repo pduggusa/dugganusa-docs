@@ -202,7 +202,7 @@ To check your own workspace after your next poll, run `ThreatIntelIndicators | w
 
 - **Pro and Enterprise:** best-effort email support at **butterbot@dugganusa.com** (support@dugganusa.com reaches the same inbox). That is what our live pricing says. There is no phone line and no guaranteed response time.
 - **Free:** the same address, but no commitment.
-- **Content hub:** the solution we submitted to Microsoft is listed as **community-supported**.
+- **Content hub:** the solution we submitted to Microsoft is listed as **partner-supported**: we support it, not Microsoft.
 
 We are a small company, and we would rather say so than promise round-the-clock cover we do not have.
 

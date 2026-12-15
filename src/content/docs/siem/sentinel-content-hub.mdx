@@ -23,7 +23,11 @@ We sent the **DugganUSA Threat Intelligence** solution to Microsoft on December 
 - Eight hunting queries you run by hand (the same checks over a longer window, a 30-day look back, and searches of your Defender data), including the Defender XDR ones described in [Defender XDR hunting and detections](/siem/defender-xdr/).
 - A workbook, **DugganUSA Threat Intelligence**: active indicators by type, arrivals over time, confidence distribution, and where indicators met your network and DNS activity.
 
-The solution is community-supported: DugganUSA supports it, not Microsoft.
+The solution is partner-supported: DugganUSA supports it, not Microsoft.
+
+## Do I have to buy something first?
+
+No. The solution is free to install and works with any DugganUSA key, Free included. If you already bought Pro or Enterprise, on Microsoft Marketplace or by card, use that key and do not buy again. [Already a customer?](/defender-sentinel/already-a-customer/)
 
 ## If you already used Deploy to Azure
 
@@ -60,7 +64,7 @@ These steps are written against the Microsoft Defender portal, where Sentinel no
 
 On the connector page you have two choices:
 
-- **Deploy to Azure** (recommended): select the button and fill in the same form as [step 3 of the Sentinel guide](/siem/sentinel/#step-3-fill-in-the-form): resource group, workspace **name** (not a display name), API key, **OnceADay** polling on a free key, and the default 7-day import. Then **Review + create**, **Create**.
+- **Deploy to Azure** (recommended): select the button and fill in the same form as [step 3 of the Sentinel guide](/siem/sentinel/#step-3-fill-in-the-form): resource group, workspace **name** (not a display name), API key, **OnceADay** or **OnceAnHour** polling (both fit a free key), and the default 7-day import. Then **Review + create**, **Create**.
 - **By hand**: the page lists the values to enter in Microsoft's **Threat Intelligence - TAXII** connector. They are the same values as [Set it up by hand](/siem/sentinel/#set-it-up-by-hand-instead).
 
 <Shot file="contenthub-04-connector-page.png" alt="The DugganUSA Threat Intelligence (via TAXII) connector page: description on the left, connection status and the Deploy to Azure button with the manual TAXII values on the right." />

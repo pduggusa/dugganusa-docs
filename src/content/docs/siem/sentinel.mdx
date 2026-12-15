@@ -62,7 +62,7 @@ On the **Basics** tab, set each field:
 | Resource group | | The workspace's resource group from step 1, for example `rg-security`. Pick the existing group; do not create a new one |
 | Microsoft Sentinel workspace | `workspaceName` | Pick it from the list. The list shows the Log Analytics workspaces in that resource group that your account can read. If it is empty, the form says so: pick another resource group, or ask an admin for read access. If the workspace does not have Sentinel turned on, the form warns you before you deploy |
 | DugganUSA API key | `apiKey` | Your DugganUSA API key. The field is masked and is a secure parameter: Azure does not show it in deployment history. The form rejects a value with spaces or one that is too short |
-| How often to poll | `pollingFrequency` | **Once a day (free key)**, or **Once an hour (paid key)** only on a Pro or Enterprise key. A free key polled hourly gets refused with HTTP 429 |
+| How often to poll | `pollingFrequency` | **Once a day** or **Once an hour**. Both fit any key, Free included: each poll is one of 24 feed pulls a day |
 
 The template also imports indicators added in the last 7 days on first run (`importFrom`); older indicators are mostly stale. To change that, deploy with the Azure CLI as the [repository README](https://github.com/pduggusa/dugganusa-sentinel) shows.
 
@@ -119,7 +119,7 @@ Next: see the indicators themselves in **Threat intelligence > Intel explorer**:
 | `ResourceNotFound` naming `Microsoft.OperationalInsights/workspaces/<name>` | The workspace is not in the selected resource group. The form's list prevents this; it happens with the Azure CLI or an old copy of the deployment link, where the name is typed | Use the **Deploy to Azure** link in step 2 and pick the workspace from the list. With the CLI, pass the workspace's resource **Name** exactly and its own resource group |
 | `There are two connectors with different names and the same kind and context ID.` | A DugganUSA TAXII connection already exists in this workspace. Sentinel allows one per server and collection | **You are already connected; the deployment changed nothing.** Run the step 5 query. To change the key or polling frequency, delete the existing DugganUSA entry on the **Threat Intelligence - TAXII** connector page first, then deploy again |
 | Connector status or logs show HTTP `401` | The connector is not sending a valid key: the key was mistyped, revoked, or left empty | Check the key works: in a terminal, run the [TAXII test](#test-the-taxii-server-yourself). Delete the DugganUSA entry on the TAXII connector page and deploy again with the correct key |
-| HTTP `429` | The key has used its daily quota. On a free key this almost always means hourly polling (`OnceAnHour`), or another tool sharing the same key | Redeploy with **OnceADay** (delete the existing entry first), use a separate key for the other tool, or move to Pro. The quota resets daily |
+| HTTP `429` | The key has used its 24 feed pulls for the day on this collection. One hourly connection fits, so another tool or workspace is usually sharing the same key | Set one of them to **OnceADay**, or use a separate key for the other tool. Pro and Enterprise keys use a query for each extra pull instead of being refused. The count resets at 00:00 UTC |
 | Zero rows from the step 5 query after 24 hours | The first poll did not complete, or the query is filtering the wrong thing | 1. Widen the time range to 7 days. 2. Run the query on `created_by_ref` above in case the connection has a different name. 3. Run the [TAXII test](#test-the-taxii-server-yourself) with your key: a 401 or 429 there explains it. 4. Check the legacy `ThreatIntelligenceIndicator` table; older workspaces may still write there. 5. Still nothing: email butterbot@dugganusa.com with the deployment's correlation ID (never the key) |
 | Indicators stop arriving after some days | The key's quota or the key itself changed | Run the **What arrived (feed health)** query: its newest arrival tells you when polling stopped. Then check for 401 or 429 as above |
 
@@ -138,7 +138,7 @@ If you prefer not to run a deployment, enter the same values in Sentinel's own c
 1. In Microsoft Sentinel, open **Content management > Content hub**, search **Threat Intelligence** (publisher Microsoft) and select **Install**.
 2. Go to **Configuration > Data connectors**, open **Threat Intelligence - TAXII**, then **Open connector page**.
 3. Enter the values above.
-4. Set **Import indicators** to one week and **Polling frequency** to **Once a day** on a free key (once an hour on a paid key), then select **Add**.
+4. Set **Import indicators** to one week and **Polling frequency** to **Once a day** or **Once an hour** (both fit any key), then select **Add**.
 5. Verify with the step 5 query.
 
 The key is read from the password field (or from the username if the password is empty), so it never goes in a URL. Manual setup does not install the three hunting queries; copy them from [github.com/pduggusa/dugganusa-sentinel](https://github.com/pduggusa/dugganusa-sentinel).
