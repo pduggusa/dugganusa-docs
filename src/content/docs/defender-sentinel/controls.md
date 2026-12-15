@@ -29,7 +29,7 @@ Three rules for reading this page:
 | **Analytics rules** (Sentinel) | Alerts when someone signs in from an address on our list | Alerts and incidents, with the matching indicator |
 | **Case enrichment** (Sentinel playbook) | Writes a plain answer into each case (seen by us, a public list we carry, or no record) and finds your related cases | A comment on the incident, with the source of every answer, and group labels on the case |
 | **Indicator sync** (Defender for Endpoint / Business) | Turns our highest-confidence entries into device indicators, alert only by default | The custom indicators it created, and the alerts they raise |
-| **Edge Shield** (your Cloudflare) | Blocks listed addresses before they reach your site | Block and observe decisions in your Workers logs (and in Sentinel, if you send them) |
+| **Block lists** (your firewall) | Block listed addresses before they reach your network | Block decisions in your firewall's logs (and in Sentinel, if you send them) |
 | **Package checks** (MCP server and API) | Checks a dependency before it is installed: known-malicious lists and published vulnerabilities | The answer, with its source, in your agent's or pipeline's log |
 
 ## By framework
@@ -40,7 +40,7 @@ Three rules for reading this page:
 |---|---|---|
 | **ID.RA-02** | Cyber threat intelligence is received from information sharing forums and sources | The TAXII connector: a scheduled, recorded feed into Sentinel |
 | **ID.RA-03** | Internal and external threats are identified and recorded | Indicators with type, confidence, source and dates; ATT&CK links in Intel explorer |
-| **DE.CM-01** | Networks and network services are monitored for potentially adverse events | Analytics rules over your sign-in logs; Edge Shield at your web edge |
+| **DE.CM-01** | Networks and network services are monitored for potentially adverse events | Analytics rules over your sign-in logs; block lists on your firewall |
 | **DE.AE-02** | Potentially adverse events are analyzed | Case enrichment: what we know about every address and domain in the case |
 | **DE.AE-07** | Threat intelligence and other context are integrated into the analysis | Enrichment comments and related cases, written into the incident itself |
 | **RS.AN-03** | Analysis establishes what took place during an incident | Related cases, open and closed, and what your team did last time |
@@ -55,7 +55,7 @@ Three rules for reading this page:
 | **RA-10** | Threat Hunting | Indicators to hunt with in your own logs, and a one-time First Look across the logs you already keep |
 | **SI-4** | System Monitoring | Analytics rules and device indicators that alert on listed addresses |
 | **SI-5** | Security Alerts, Advisories, and Directives | The feed itself, received and recorded in your workspace |
-| **SC-7** | Boundary Protection | Edge Shield and firewall blocklists |
+| **SC-7** | Boundary Protection | Firewall block lists |
 | **IR-4** | Incident Handling | Enrichment and related cases in each incident |
 
 ### NIST SP 800-171 Rev. 2 and CMMC 2.0 Level 2
@@ -65,7 +65,7 @@ Three rules for reading this page:
 | **SI.L2-3.14.3** | Monitor security alerts and advisories, and act on them | The feed, recorded in Sentinel; alerts that cite the indicator |
 | **SI.L2-3.14.6** | Monitor systems and communications to detect attacks and indicators of attack | Analytics rules and device indicators |
 | **SI.L2-3.14.7** | Identify unauthorized use of systems | Sign-in alerts from listed addresses, including MFA-stopped attempts |
-| **SC.L1-3.13.1** | Monitor, control and protect communications at the boundary | Edge Shield and blocklists |
+| **SC.L1-3.13.1** | Monitor, control and protect communications at the boundary | Firewall block lists |
 | **IR.L2-3.6.1** | Establish an incident-handling capability | Enrichment and related cases inside each incident |
 
 ### ISO/IEC 27001:2022 (Annex A)
@@ -74,7 +74,7 @@ Three rules for reading this page:
 |---|---|---|
 | **A.5.7** | Threat intelligence | Collection (the feed), analysis (enrichment and related cases), and use (alerts, device indicators, edge blocks), each leaving a record |
 | **A.8.16** | Monitoring activities | Analytics rules and device indicators |
-| **A.8.20** | Networks security | Edge Shield and IP blocklists at the boundary |
+| **A.8.20** | Networks security | IP block lists at the boundary |
 | **A.8.23** | Web filtering | Domain, URL and DNS blocklists |
 
 ### CIS Critical Security Controls v8.1

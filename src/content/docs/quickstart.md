@@ -57,7 +57,7 @@ The key is optional for MCP; without one you get a smaller anonymous allowance. 
 
 ## Next
 
-- Wire a firewall: [OPNsense](/firewall/opnsense/) or [Cloudflare](/firewall/edge-shield/)
+- Wire a firewall: [OPNsense](/firewall/opnsense/), or any firewall that reads a [CSV block list](/feed/csv-blocklists/)
 - Wire a SIEM: [Microsoft Sentinel](/siem/sentinel/) or [Splunk](/siem/splunk/)
 - Gate installs in CI and agents: [check-package](/agents/check-package/)
 - Limits per plan: [Rate limits](/rate-limits/)

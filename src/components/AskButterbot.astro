@@ -2,11 +2,12 @@
 // "Ask Butterbot": a small help box that answers from these docs only (2026-12-06).
 // The answer comes from POST https://analytics.dugganusa.com/api/v1/docs/ask and is rendered as
 // TEXT (textContent, never innerHTML). Source links are built with URL() and shown only when the
-// host is docs.dugganusa.com. No cookies, no storage, no tracking: the server meters model calls.
+// host is docs.dugganusa.com. This box sets no cookies or storage; the server meters model calls. Clarity (Clarity.astro)
+// runs on the page but everything in this box is masked from it.
 const ENDPOINT = 'https://analytics.dugganusa.com/api/v1/docs/ask';
 ---
 
-<div class="ab-root" data-endpoint={ENDPOINT} data-pagefind-ignore="all">
+<div class="ab-root" data-clarity-mask="true" data-endpoint={ENDPOINT} data-pagefind-ignore="all">
 	<button type="button" class="ab-open" aria-expanded="false" aria-controls="ab-panel">
 		Ask Butterbot
 	</button>

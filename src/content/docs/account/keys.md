@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-One key works across the feed, search, enrichment, the firewall lanes, the MCP servers and Edge Shield. Keys look like `dugusa_` followed by 32 URL-safe characters.
+One key works across the feed, search, enrichment, the firewall lanes and the MCP servers. Keys look like `dugusa_` followed by 32 URL-safe characters.
 
 ## Register
 

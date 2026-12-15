@@ -5,6 +5,7 @@ import starlightLlmsTxt from 'starlight-llms-txt';
 
 export default defineConfig({
   site: 'https://docs.dugganusa.com',
+  redirects: { '/firewall/edge-shield/': '/feed/csv-blocklists/' },
   integrations: [
     starlight({
       title: 'DugganUSA Docs',

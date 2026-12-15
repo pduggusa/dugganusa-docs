@@ -1,0 +1,31 @@
+---
+// Microsoft Clarity, same project as www (wbd51zwgr8) so one visit reads as one path: blog -> docs -> buy.
+// No banner, as on www (owner decision 2026-10-02). Event names only, never a value. Anything a reader types or picks
+// sits under data-clarity-mask (Calculator, Ask Butterbot). A browser that sends Global Privacy Control is left out.
+---
+<script>
+	if (location.hostname === 'docs.dugganusa.com' && !(navigator as any).globalPrivacyControl) {
+		const w = window as any;
+		w.clarity = w.clarity || function () { (w.clarity.q = w.clarity.q || []).push(arguments); };
+		const s = document.createElement('script');
+		s.async = true; s.src = 'https://www.clarity.ms/tag/wbd51zwgr8';
+		document.head.appendChild(s);
+		const fire = (name: string) => w.clarity('event', name);
+		const p = location.pathname;
+		w.clarity('set', 'page_type', 'docs');
+		w.clarity('set', 'docs_section', p.split('/')[1] || 'home');
+		fire('docs_view');
+		if (p.startsWith('/defender-sentinel/prices')) fire('pricing_view'); // same name as the www funnel step
+		document.addEventListener('click', (e) => {
+			const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+			if (!a) return;
+			const u = new URL(a.href, location.href);
+			const name = u.hostname === 'marketplace.microsoft.com' ? 'cta_marketplace'
+				: u.hostname !== 'analytics.dugganusa.com' ? null
+				: u.pathname.startsWith('/stix/register') ? 'cta_free_feed'
+				: u.pathname.startsWith('/pricing') ? 'pricing_cta' : null;
+			if (name) { fire(name); w.clarity('upgrade', name); }
+		}, true);
+		document.querySelector('.dc-form')?.addEventListener('input', () => { fire('calculator_used'); w.clarity('upgrade', 'calculator_used'); }, { once: true });
+	}
+</script>

@@ -3,7 +3,7 @@
 import countries from '../data/regional-prices.json';
 import { REGIONS } from '../lib/cost-calc.js';
 ---
-<div class="dc-root not-content">
+<div class="dc-root not-content" data-clarity-mask="true">
 	<form class="dc-form" onsubmit="return false">
 		<label>Country
 			<select name="country">
@@ -37,6 +37,7 @@ import { REGIONS } from '../lib/cost-calc.js';
 			<label class="dc-check"><input type="checkbox" name="summary" checked /> Summary on every case</label>
 			<label class="dc-check"><input type="checkbox" name="analyst" /> Analyst on every case</label>
 		</fieldset>
+		<label class="dc-check"><input type="checkbox" name="partner" /> I'm a partner: show my share</label>
 	</form>
 	<div class="dc-out">
 		<dl>
@@ -45,10 +46,12 @@ import { REGIONS } from '../lib/cost-calc.js';
 			<div class="dc-sub"><dt>Our feed in Sentinel</dt><dd data-o="feed"></dd></div>
 			<div class="dc-sub"><dt>Enriching cases</dt><dd data-o="playbook"></dd></div>
 			<div class="dc-sub"><dt>AI</dt><dd data-o="ai"></dd></div>
-			<div class="dc-total"><dt>Both, per month</dt><dd data-o="total"></dd></div>
+			<div class="dc-total"><dt>Total a month</dt><dd data-o="total"></dd></div>
 		</dl>
 		<div aria-live="polite"><ul class="dc-notes"></ul></div>
-		<p class="dc-fine">An estimate, not a quote. It runs in your browser; nothing you enter is sent anywhere.</p>
+		<p class="dc-buy"><a class="dc-go" data-o="go" href="https://analytics.dugganusa.com/pricing?utm_source=docs&utm_medium=calculator&utm_campaign=prices">See plans and buy</a>
+			<a class="dc-free" href="https://analytics.dugganusa.com/stix/register?utm_source=docs&utm_medium=calculator&utm_campaign=prices">or start free, no card</a></p>
+		<p class="dc-fine">An estimate, not a quote. The math runs in your browser, and what you enter is masked from our site analytics.</p>
 	</div>
 </div>
 
@@ -76,6 +79,11 @@ import { REGIONS } from '../lib/cost-calc.js';
 			set('ms', span(r.ms)); set('feed', usd(r.feed)); set('playbook', span(r.playbook));
 			set('ai', span({ low: r.summary.low + r.analyst, high: r.summary.high + r.analyst }));
 			set('total', span(r.total));
+			const go = root.querySelector<HTMLAnchorElement>('[data-o="go"]')!;
+			const tag = '?utm_source=docs&utm_medium=calculator&utm_campaign=prices';
+			go.href = free ? `https://analytics.dugganusa.com/stix/register${tag}` : viaMs ? 'https://marketplace.microsoft.com/en-us/product/dugganusa.dugganusa-threat-intel' : `https://analytics.dugganusa.com/pricing${tag}`;
+			go.textContent = free ? 'Get a free key' : viaMs ? 'Buy on Microsoft Marketplace' : `Buy ${i.plan === 'pro' ? 'Pro' : 'Enterprise'} by card`;
+			root.querySelector<HTMLElement>('.dc-free')!.hidden = free;
 			const notes: string[] = [];
 			if (r.regional && !free) notes.push(`${c.textContent} pays ${r.regional}% less by card.`);
 			if (el('pay').value === 'marketplace' && !sold && !free) notes.push('Marketplace does not sell our plans there, so this shows the card price.');
@@ -84,7 +92,7 @@ import { REGIONS } from '../lib/cost-calc.js';
 			if (!sentinel) notes.push('Block lists in Defender add nothing to your Microsoft bill. Case notes and AI need Sentinel.');
 			else if (!r.fits) notes.push(`That is up to ${r.lookupsPerDay.toLocaleString('en-US')} lookups a day, more than any plan includes. Talk to us.`);
 			else if (r.fits !== i.plan && (PLANS[r.fits as keyof typeof PLANS].lookups > PLANS[i.plan].lookups)) notes.push(Number(i.workspaces) > 1 ? 'Managing clients? One Enterprise plan covers them all.' : `${PLANS[r.fits as keyof typeof PLANS].name} fits this better: up to ${r.lookupsPerDay.toLocaleString('en-US')} lookups a day.`);
-			if (!free) notes.push(`Partners: the 20% share on this plan is ${usd(r.partner)} a ${i.term}. We pay it; the customer's price doesn't change.`);
+			if (!free && el('partner').checked) notes.push(`Partners: the 20% share on this plan is ${usd(r.partner)} a ${i.term}. We pay it; the customer's price doesn't change.`);
 			root.querySelector('.dc-notes')!.replaceChildren(...notes.map((t) => { const li = document.createElement('li'); li.textContent = t; return li; }));
 		};
 		form.addEventListener('input', draw); draw();
@@ -103,5 +111,9 @@ import { REGIONS } from '../lib/cost-calc.js';
 	dl div:first-child { border-top: 0; } dt { font-weight: 600; } dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
 	.dc-sub { padding-left: 1rem; } .dc-sub dt { font-weight: 400; } .dc-sub, .dc-fine { color: var(--sl-color-gray-2); }
 	.dc-total { font-size: var(--sl-text-lg); color: var(--sl-color-white); } .dc-total dd { font-weight: 700; }
+	.dc-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 1rem 0; }
+	.dc-go { background: var(--sl-color-accent); color: #fff; padding: 0.6rem 1.1rem; border-radius: 0.5rem; font-weight: 600; text-decoration: none; }
+	.dc-free[hidden] { display: none; }
+	.dc-buy a:focus-visible { outline: 2px solid var(--sl-color-accent-high); outline-offset: 2px; }
 	.dc-notes { margin: 0.75rem 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; } .dc-fine { margin: 0; font-size: var(--sl-text-xs); }
 </style>

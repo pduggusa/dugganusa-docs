@@ -27,7 +27,7 @@ Five things, all ours:
 Both releases went out before the rule's next daily run. Each query was run against our own live workspace before it shipped (one had no matching events that night, so it was checked for syntax only). Templates, history and changelog are public in [dugganusa-sentinel](https://github.com/pduggusa/dugganusa-sentinel/blob/main/CHANGELOG.md).
 
 - **1.16.1:** case numbers are the ones the Defender portal shows. The text reads in working order: what to do, the cases, what they share in plain words ("the network 45.138.12.0/24"), what your team decided last time, then why it matters. One case per set of cases, not one per key. Edge canary behaviours are never families. A new option, `CloseOnCreate` (on by default), closes each pattern case the moment it is created: it records the pattern without sitting in your queue, and it never closes or changes the cases it lists.
-- **1.16.2:** the enrich playbook's "we've seen this before" comment uses portal case numbers too, pattern case titles are in plain words ("repeating case pattern on the network 45.138.12.0/24 (4 cases, information only)"), and the Edge Shield second-surface case opens with what to do first.
+- **1.16.2:** the enrich playbook's "we've seen this before" comment uses portal case numbers too, pattern case titles are in plain words ("repeating case pattern on the network 45.138.12.0/24 (4 cases, information only)"), and the case for an address also seen at the website edge opens with what to do first.
 
 Before deploying, an Azure what-if preview showed exactly what would change and nothing else. After deploying, we read the playbooks back to confirm the new text was live.
 

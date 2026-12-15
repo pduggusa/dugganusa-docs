@@ -22,7 +22,7 @@ Everything runs in **your** Microsoft tenant. Your logs stay with you; see [What
 | **A first look** | One case on day one | Your last 90 days of logs, re-read against today's list: what had already reached you before you installed. |
 | **An email when it matters** | Your inbox | One email per new open case at Medium or High. Probes stopped at your website edge never email, so the email means a person should look. [Deploy it](https://github.com/pduggusa/dugganusa-sentinel#email-when-a-case-is-worth-a-look-1130) (workspace name and an email address). |
 | **A customer report** | Sentinel workbook **DUSA - DugganUSA report** | See below. |
-| **Your website edge** (if you run Edge Shield) | Sentinel table `DugganUSAEdgeDecisions_CL` | Every block and trap hit at your website, already answered: what it is, whether it is on the feed, who is behind it. |
+| **Your website edge** (if you send its decisions) | Sentinel table `DugganUSAEdgeDecisions_CL` | Every block and trap hit at your website, already answered: what it is, whether it is on the feed, who is behind it. |
 
 Setup is Deploy to Azure buttons, one per piece, in order: [Sentinel setup](/siem/sentinel/). Which pieces your
 licence can run: [By Microsoft licence](/defender-sentinel/by-licence/).
@@ -55,7 +55,7 @@ found" only means something if a lot was checked.**
 **3. Cases.** Every case DUSA raised or labelled, **open and closed**: how it was closed, how long it took,
 and your team's closing note as written. A closed case is part of the record, so it stays in the report.
 
-**4. Your website edge.** What Edge Shield blocked, where it came from and what it was after.
+**4. Your website edge.** What your firewall or web edge blocked, where it came from and what it was after.
 
 ### What the report showed in our own tenant
 
@@ -70,7 +70,7 @@ people will see more on sign-ins, email and endpoints, which is where the "revie
 
 ## What it does not do
 
-- It does not block anything on its own. Blocking stays with your Defender settings and Edge Shield.
+- It does not block anything on its own. Blocking stays with your Defender settings and your firewall.
 - It does not read logs you do not send to Sentinel. The lookback's source list shows exactly what it read.
 - A verdict on an older case is the one given when the case was enriched. An address we list later can read
   "not held" on a case from before, and that is correct for that day.

@@ -58,7 +58,7 @@ HTTP Basic with the key as the password is accepted on TAXII routes. Setup: [Mic
 | GET | `/api/v1/opnsense/info` | key | Lane URLs and data-source counts | JSON |
 | GET | `/api/v1/opnsense/help` | key | Lane parameters | JSON |
 
-These five routes also accept the key as `?token=` for clients that can only take a URL. See [OPNsense](/firewall/opnsense/). Edge Shield uses the feed lanes above: [Edge Shield](/firewall/edge-shield/).
+These five routes also accept the key as `?token=` for clients that can only take a URL. See [OPNsense](/firewall/opnsense/).
 
 ## SIEM and detection rules
 
