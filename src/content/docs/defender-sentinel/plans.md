@@ -12,7 +12,7 @@ sidebar:
 | Price | $0 | $99 a month, or $948 a year (20% off) | $995 a month, or $9,950 a year (two months free) |
 | Billing | none | your Microsoft bill, through [Microsoft Marketplace](https://marketplace.microsoft.com/en-us/product/dugganusa.dugganusa-threat-intel), or card | the same, or NET-30 invoice |
 
-Card checkout lowers the USD price in 73 countries, by 30 to 70 percent, to match local purchasing power. Microsoft Marketplace charges the list price. Every allowance resets at 00:00 UTC.
+Card checkout lowers the USD price in 73 countries, by 30 to 70 percent, to match local purchasing power. Microsoft Marketplace charges the list price. [Every country's price, and a calculator](/defender-sentinel/prices/). Every allowance resets at 00:00 UTC.
 
 The templates, rules, queries and playbooks in the public repository are free and open source (MIT). Your plan decides how much of our service the key can use each day. The DUSA AI Pack is the exception: it is not open source, and it comes with Pro and Enterprise.
 
@@ -55,7 +55,7 @@ Status: **Live** = enforced in our code and served now (checked against the code
 - **Enrich playbook: full answer**: This is the research and correlation behind the verdict: the part that saves an analyst the search.
 - **What it did / Tooling**: Our edge observations are first-party work. Pro's 2,000 lookups are their own allowance (they do not spill into the 2,000 queries; past 2,000 the playbook gets HTTP 429 and writes `unknown`). That is about 200 incidents a day at 10 indicators each. Enterprise draws lookups from its 50,000 queries.
 - **Related cases, open and closed**: It reads your own cases, not our service. Links by network block, domain, family and toolkit use the fields only Pro returns, so with a Free key it mostly finds same-address matches (read from the template; not tested with a Free key).
-- **DUSA AI Pack**: Runs on **your own** Azure OpenAI, so the model cost is yours. It builds on the full enrichment answer (what it did, tooling, family), which only Pro and Enterprise return. Advisory only: it never closes or changes a case. The analyst's lookups count against your key's MCP tool calls. Release 1.8.0 had an earlier AI summary inside the enrich playbook; 1.9.0 removed it from the free core. Your Pro or Enterprise key gets 15-minute download links: see [How do I get the AI Pack?](/defender-sentinel/faq/#how-do-i-get-the-ai-pack).
+- **DUSA AI Pack**: Runs on **your own** Azure OpenAI, so the model cost is yours. You choose the model: [hold your own AI tryout](/defender-sentinel/ai-tryout/). It builds on the full enrichment answer (what it did, tooling, family), which only Pro and Enterprise return. Advisory only: it never closes or changes a case. The analyst's lookups count against your key's MCP tool calls. Release 1.8.0 had an earlier AI summary inside the enrich playbook; 1.9.0 removed it from the free core. Your Pro or Enterprise key gets 15-minute download links: see [How do I get the AI Pack?](/defender-sentinel/faq/#how-do-i-get-the-ai-pack).
 - **Report-hit**: Sending us hits helps us retire dead indicators for everyone; it should never cost a plan.
 - **Search API queries**: Search is research by a person or a script. Free is for evaluation.
 - **MCP tool calls**: A separate allowance, so agents never eat the feed or enrichment budget.

@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-Prices, annual options and current offers: [analytics.dugganusa.com/pricing](https://analytics.dugganusa.com/pricing). Checkout adjusts the USD list price for regional purchasing power automatically.
+Prices, annual options and current offers: [analytics.dugganusa.com/pricing](https://analytics.dugganusa.com/pricing). Card checkout charges less in 73 countries: [every country's price, and a calculator](/defender-sentinel/prices/). You can also buy on your Microsoft bill, through [Microsoft Marketplace](https://marketplace.microsoft.com/en-us/product/dugganusa.dugganusa-threat-intel), at list price.
 
 ## Limits by plan
 
@@ -35,7 +35,7 @@ Free keys receive real-time feed data: the same indicators every other plan rece
 Which plan fits:
 
 - **Free:** evaluation, a daily SIEM or firewall pull, a few manual searches.
-- **Pro:** hourly polling of the full feed, [Edge Shield](/firewall/edge-shield/) on an hourly refresh, several integrations, full search and correlation.
+- **Pro:** several integrations, full search and correlation.
 - **Enterprise:** high-volume enrichment and automation.
 
 The full list of customer indexes is on [Search](/search/search/#plan-limits).

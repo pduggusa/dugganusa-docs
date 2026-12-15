@@ -1,0 +1,107 @@
+---
+// Price and running-cost calculator. All arithmetic runs in the browser: no network call, no storage.
+import countries from '../data/regional-prices.json';
+import { REGIONS } from '../lib/cost-calc.js';
+---
+<div class="dc-root not-content">
+	<form class="dc-form" onsubmit="return false">
+		<label>Country
+			<select name="country">
+				{countries.map((c) => <option value={c.code} data-discount={c.discount} data-market={c.marketplace ? '1' : '0'} selected={c.code === 'US'}>{c.name}</option>)}
+				<option value="other" data-discount="0" data-market="0">Another country</option>
+			</select>
+		</label>
+		<label>Plan
+			<select name="plan"><option value="free">Free</option><option value="pro" selected>Pro</option><option value="enterprise">Enterprise</option></select>
+		</label>
+		<label>Pay
+			<select name="term"><option value="month">Monthly</option><option value="year">Yearly</option></select>
+		</label>
+		<label>Pay with
+			<select name="pay"><option value="card">Card</option><option value="marketplace">Microsoft bill (Marketplace)</option></select>
+		</label>
+		<label>Cases a month, all workspaces
+			<input name="cases" type="number" min="0" max="1000000" step="1" value="150" inputmode="numeric" />
+		</label>
+		<label>Where Sentinel runs
+			<select name="region">
+				{Object.entries(REGIONS).map(([k, r]) => <option value={k}>{r.name}</option>)}
+				<option value="none">No Sentinel, Defender only</option>
+			</select>
+		</label>
+		<label>Workspaces (yours and clients')
+			<input name="workspaces" type="number" min="1" max="10000" step="1" value="1" inputmode="numeric" />
+		</label>
+		<fieldset>
+			<legend>AI, on your own Azure OpenAI</legend>
+			<label class="dc-check"><input type="checkbox" name="summary" checked /> Summary on every case</label>
+			<label class="dc-check"><input type="checkbox" name="analyst" /> Analyst on every case</label>
+		</fieldset>
+	</form>
+	<div class="dc-out">
+		<dl>
+			<div><dt>DugganUSA</dt><dd data-o="ours"></dd></div>
+			<div><dt>Microsoft, on your Azure</dt><dd data-o="ms"></dd></div>
+			<div class="dc-sub"><dt>Our feed in Sentinel</dt><dd data-o="feed"></dd></div>
+			<div class="dc-sub"><dt>Enriching cases</dt><dd data-o="playbook"></dd></div>
+			<div class="dc-sub"><dt>AI</dt><dd data-o="ai"></dd></div>
+			<div class="dc-total"><dt>Both, per month</dt><dd data-o="total"></dd></div>
+		</dl>
+		<div aria-live="polite"><ul class="dc-notes"></ul></div>
+		<p class="dc-fine">An estimate, not a quote. It runs in your browser; nothing you enter is sent anywhere.</p>
+	</div>
+</div>
+
+<script>
+	import { estimate, PLANS } from '../lib/cost-calc.js';
+	const usd = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+	const span = (r: { low: number; high: number }) => (usd(r.low) === usd(r.high) ? usd(r.low) : `${usd(r.low)} to ${usd(r.high)}`);
+	for (const root of document.querySelectorAll<HTMLElement>('.dc-root')) {
+		const form = root.querySelector<HTMLFormElement>('.dc-form')!;
+		const el = (n: string) => form.elements.namedItem(n) as any;
+		const set = (k: string, v: string) => { root.querySelector(`[data-o="${k}"]`)!.textContent = v; };
+		const draw = () => {
+			const c = el('country').selectedOptions[0];
+			const free = el('plan').value === 'free';
+			const sentinel = el('region').value !== 'none';
+			const sold = c.dataset.market === '1';
+			const viaMs = el('pay').value === 'marketplace' && sold && !free;
+			for (const n of ['summary', 'analyst']) el(n).disabled = free || !sentinel;
+			const i = {
+				plan: el('plan').value as keyof typeof PLANS, term: el('term').value, pay: viaMs ? 'marketplace' : 'card', discount: Number(c.dataset.discount),
+				region: el('region').value, cases: el('cases').value, workspaces: el('workspaces').value, summary: el('summary').checked, analyst: el('analyst').checked,
+			};
+			const r = estimate(i);
+			set('ours', free ? '$0.00' : i.term === 'year' ? `${usd(r.ours)} a month (${usd(r.billed)} a year)` : `${usd(r.ours)} a month`);
+			set('ms', span(r.ms)); set('feed', usd(r.feed)); set('playbook', span(r.playbook));
+			set('ai', span({ low: r.summary.low + r.analyst, high: r.summary.high + r.analyst }));
+			set('total', span(r.total));
+			const notes: string[] = [];
+			if (r.regional && !free) notes.push(`${c.textContent} pays ${r.regional}% less by card.`);
+			if (el('pay').value === 'marketplace' && !sold && !free) notes.push('Marketplace does not sell our plans there, so this shows the card price.');
+			if (viaMs && i.discount) notes.push(`Marketplace charges list price today. By card it is ${i.discount}% less.`);
+			if (free && sentinel) notes.push('The AI needs Pro or Enterprise.');
+			if (!sentinel) notes.push('Block lists in Defender add nothing to your Microsoft bill. Case notes and AI need Sentinel.');
+			else if (!r.fits) notes.push(`That is up to ${r.lookupsPerDay.toLocaleString('en-US')} lookups a day, more than any plan includes. Talk to us.`);
+			else if (r.fits !== i.plan && (PLANS[r.fits as keyof typeof PLANS].lookups > PLANS[i.plan].lookups)) notes.push(Number(i.workspaces) > 1 ? 'Managing clients? One Enterprise plan covers them all.' : `${PLANS[r.fits as keyof typeof PLANS].name} fits this better: up to ${r.lookupsPerDay.toLocaleString('en-US')} lookups a day.`);
+			if (!free) notes.push(`Partners: the 20% share on this plan is ${usd(r.partner)} a ${i.term}. We pay it; the customer's price doesn't change.`);
+			root.querySelector('.dc-notes')!.replaceChildren(...notes.map((t) => { const li = document.createElement('li'); li.textContent = t; return li; }));
+		};
+		form.addEventListener('input', draw); draw();
+	}
+</script>
+
+<style>
+	.dc-root { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); border: 1px solid var(--sl-color-hairline); border-radius: 0.5rem; padding: 1.25rem; margin: 1.5rem 0; background: var(--sl-color-gray-7, var(--sl-color-gray-6)); color: var(--sl-color-gray-1); font-size: var(--sl-text-sm); }
+	.dc-form { display: grid; gap: 0.75rem; align-content: start; }
+	.dc-form label { display: grid; gap: 0.25rem; font-weight: 600; }
+	.dc-form select, .dc-form input[type='number'] { font: inherit; font-weight: 400; width: 100%; min-height: 2.5rem; padding: 0.4rem 0.6rem; border: 1px solid var(--sl-color-gray-4); border-radius: 0.375rem; background: var(--sl-color-black); color: var(--sl-color-white); }
+	.dc-form :focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 2px; }
+	fieldset { border: 0; padding: 0; margin: 0; } legend { font-weight: 600; padding: 0; }
+	.dc-form .dc-check { display: flex; align-items: center; gap: 0.5rem; font-weight: 400; min-height: 2rem; }
+	dl { margin: 0; } dl div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-top: 1px solid var(--sl-color-hairline); }
+	dl div:first-child { border-top: 0; } dt { font-weight: 600; } dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+	.dc-sub { padding-left: 1rem; } .dc-sub dt { font-weight: 400; } .dc-sub, .dc-fine { color: var(--sl-color-gray-2); }
+	.dc-total { font-size: var(--sl-text-lg); color: var(--sl-color-white); } .dc-total dd { font-weight: 700; }
+	.dc-notes { margin: 0.75rem 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; } .dc-fine { margin: 0; font-size: var(--sl-text-xs); }
+</style>

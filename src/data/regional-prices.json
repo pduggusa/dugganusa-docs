@@ -1,0 +1,602 @@
+[
+ {
+  "code": "DZ",
+  "name": "Algeria",
+  "discount": 60,
+  "marketplace": false
+ },
+ {
+  "code": "AR",
+  "name": "Argentina",
+  "discount": 30,
+  "marketplace": false
+ },
+ {
+  "code": "AM",
+  "name": "Armenia",
+  "discount": 60,
+  "marketplace": true
+ },
+ {
+  "code": "AU",
+  "name": "Australia",
+  "discount": 0,
+  "marketplace": true
+ },
+ {
+  "code": "AT",
+  "name": "Austria",
+  "discount": 0,
+  "marketplace": true
+ },
+ {
+  "code": "BD",
+  "name": "Bangladesh",
+  "discount": 70,
+  "marketplace": false
+ },
+ {
+  "code": "BB",
+  "name": "Barbados",
+  "discount": 0,
+  "marketplace": true
+ },
+ {
+  "code": "BE",
+  "name": "Belgium",
+  "discount": 0,
+  "marketplace": true
+ },
+ {
+  "code": "BO",
+  "name": "Bolivia",
+  "discount": 60,
+  "marketplace": false
+ },
+ {
+  "code": "BR",
+  "name": "Brazil",
+  "discount": 50,
+  "marketplace": true
+ },
+ {
+  "code": "BG",
+  "name": "Bulgaria",
+  "discount": 50,
+  "marketplace": true
+ },
+ {
+  "code": "KH",
+  "name": "Cambodia",
+  "discount": 70,
+  "marketplace": false
+ },
+ {
+  "code": "CM",
+  "name": "Cameroon",
+  "discount": 70,
+  "marketplace": false
+ },
+ {
+  "code": "CA",
+  "name": "Canada",
+  "discount": 0,
+  "marketplace": true
+ },
+ {
+  "code": "CL",
+  "name": "Chile",
+  "discount": 30,
+  "marketplace": true
+ },
+ {
+  "code": "CO",
+  "name": "Colombia",
+  "discount": 50,
+  "marketplace": true
+ },
+ {
+  "code": "CR",
+  "name": "Costa Rica",
+  "discount": 50,
+  "marketplace": false
+ },
+ {
+  "code": "CI",
+  "name": "Côte d’Ivoire",
+  "discount": 70,
+  "marketplace": false
+ },
+ {
+  "code": "HR",
+  "name": "Croatia",
+  "discount": 50,
+  "marketplace": true
+ },
+ {
+  "code": "CY",
+  "name": "Cyprus",
+  "discount": 0,
+  "marketplace": true
+ },
+ {
+  "code": "CZ",
+  "name": "Czechia",
+  "discount": 50,
+  "marketplace": true
+ },
+ {
+  "code": "DK",
+  "name": "Denmark",
+  "discount": 0,
+  "marketplace": true
+ },
+ {
+  "code": "DO",
+  "name": "Dominican Republic",
+  "discount": 50,
+  "marketplace": false
+ },
+ {
+  "code": "EC",
+  "name": "Ecuador",
+  "discount": 50,
+  "marketplace": false
+ },
+ {
+  "code": "EG",
+  "name": "Egypt",
+  "discount": 60,
+  "marketplace": true
+ },
+ {
+  "code": "SV",
+  "name": "El Salvador",
+  "discount": 60,
+  "marketplace": false
+ },
+ {
+  "code": "EE",
+  "name": "Estonia",
+  "discount": 30,
+  "marketplace": true
+ },
+ {
+  "code": "ET",
+  "name": "Ethiopia",
+  "discount": 70,
+  "marketplace": false
+ },
+ {
+  "code": "FI",
+  "name": "Finland",
+  "discount": 0,
+  "marketplace": true
+ },
+ {
+  "code": "FR",
+  "name": "France",
+  "discount": 0,
+  "marketplace": true
+ },
+ {
+  "code": "GE",
+  "name": "Georgia",
+  "discount": 60,
+  "marketplace": false
+ },
+ {
+  "code": "DE",
+  "name": "Germany",
+  "discount": 0,
+  "marketplace": true
+ },
+ {
+  "code": "GH",
+  "name": "Ghana",
+  "discount": 70,
+  "marketplace": false
+ },
+ {
+  "code": "GR",
+  "name": "Greece",
+  "discount": 30,
+  "marketplace": true
+ },
+ {
+  "code": "GT",
+  "name": "Guatemala",
+  "discount": 60,
+  "marketplace": false
+ },
+ {
+  "code": "HN",
+  "name": "Honduras",
+  "discount": 60,
+  "marketplace": false
+ },
+ {
+  "code": "HU",
+  "name": "Hungary",
+  "discount": 50,
+  "marketplace": true
+ },
+ {
+  "code": "IS",
+  "name": "Iceland",
+  "discount": 0,
+  "marketplace": true
+ },
+ {
+  "code": "IN",
+  "name": "India",
+  "discount": 70,
+  "marketplace": true
+ },
+ {
+  "code": "ID",
+  "name": "Indonesia",
+  "discount": 60,
+  "marketplace": true
+ },
+ {
+  "code": "IE",
+  "name": "Ireland",
+  "discount": 0,
+  "marketplace": true
+ },
+ {
+  "code": "IL",
+  "name": "Israel",
+  "discount": 30,
+  "marketplace": false
+ },
+ {
+  "code": "IT",
+  "name": "Italy",
+  "discount": 30,
+  "marketplace": true
+ },
+ {
+  "code": "KZ",
+  "name": "Kazakhstan",
+  "discount": 60,
+  "marketplace": false
+ },
+ {
+  "code": "KE",
+  "name": "Kenya",
+  "discount": 70,
+  "marketplace": true
+ },
+ {
+  "code": "KG",
+  "name": "Kyrgyzstan",
+  "discount": 60,
+  "marketplace": false
+ },
+ {
+  "code": "LA",
+  "name": "Laos",
+  "discount": 70,
+  "marketplace": false
+ },
+ {
+  "code": "LV",
+  "name": "Latvia",
+  "discount": 30,
+  "marketplace": true
+ },
+ {
+  "code": "LI",
+  "name": "Liechtenstein",
+  "discount": 0,
+  "marketplace": true
+ },
+ {
+  "code": "LT",
+  "name": "Lithuania",
+  "discount": 30,
+  "marketplace": true
+ },
+ {
+  "code": "LU",
+  "name": "Luxembourg",
+  "discount": 0,
+  "marketplace": true
+ },
+ {
+  "code": "MG",
+  "name": "Madagascar",
+  "discount": 70,
+  "marketplace": false
+ },
+ {
+  "code": "MW",
+  "name": "Malawi",
+  "discount": 70,
+  "marketplace": false
+ },
+ {
+  "code": "MY",
+  "name": "Malaysia",
+  "discount": 50,
+  "marketplace": true
+ },
+ {
+  "code": "MT",
+  "name": "Malta",
+  "discount": 0,
+  "marketplace": true
+ },
+ {
+  "code": "MX",
+  "name": "Mexico",
+  "discount": 50,
+  "marketplace": true
+ },
+ {
+  "code": "MC",
+  "name": "Monaco",
+  "discount": 0,
+  "marketplace": true
+ },
+ {
+  "code": "MA",
+  "name": "Morocco",
+  "discount": 60,
+  "marketplace": false
+ },
+ {
+  "code": "MZ",
+  "name": "Mozambique",
+  "discount": 70,
+  "marketplace": false
+ },
+ {
+  "code": "MM",
+  "name": "Myanmar (Burma)",
+  "discount": 70,
+  "marketplace": false
+ },
+ {
+  "code": "NP",
+  "name": "Nepal",
+  "discount": 70,
+  "marketplace": false
+ },
+ {
+  "code": "NL",
+  "name": "Netherlands",
+  "discount": 0,
+  "marketplace": true
+ },
+ {
+  "code": "NZ",
+  "name": "New Zealand",
+  "discount": 0,
+  "marketplace": true
+ },
+ {
+  "code": "NI",
+  "name": "Nicaragua",
+  "discount": 60,
+  "marketplace": false
+ },
+ {
+  "code": "NG",
+  "name": "Nigeria",
+  "discount": 70,
+  "marketplace": true
+ },
+ {
+  "code": "NO",
+  "name": "Norway",
+  "discount": 0,
+  "marketplace": true
+ },
+ {
+  "code": "PK",
+  "name": "Pakistan",
+  "discount": 70,
+  "marketplace": false
+ },
+ {
+  "code": "PY",
+  "name": "Paraguay",
+  "discount": 60,
+  "marketplace": false
+ },
+ {
+  "code": "PE",
+  "name": "Peru",
+  "discount": 50,
+  "marketplace": false
+ },
+ {
+  "code": "PH",
+  "name": "Philippines",
+  "discount": 60,
+  "marketplace": false
+ },
+ {
+  "code": "PL",
+  "name": "Poland",
+  "discount": 50,
+  "marketplace": true
+ },
+ {
+  "code": "PT",
+  "name": "Portugal",
+  "discount": 30,
+  "marketplace": true
+ },
+ {
+  "code": "PR",
+  "name": "Puerto Rico",
+  "discount": 0,
+  "marketplace": true
+ },
+ {
+  "code": "RO",
+  "name": "Romania",
+  "discount": 50,
+  "marketplace": true
+ },
+ {
+  "code": "RW",
+  "name": "Rwanda",
+  "discount": 70,
+  "marketplace": false
+ },
+ {
+  "code": "SA",
+  "name": "Saudi Arabia",
+  "discount": 0,
+  "marketplace": true
+ },
+ {
+  "code": "SN",
+  "name": "Senegal",
+  "discount": 70,
+  "marketplace": false
+ },
+ {
+  "code": "RS",
+  "name": "Serbia",
+  "discount": 50,
+  "marketplace": true
+ },
+ {
+  "code": "SG",
+  "name": "Singapore",
+  "discount": 0,
+  "marketplace": true
+ },
+ {
+  "code": "SK",
+  "name": "Slovakia",
+  "discount": 50,
+  "marketplace": true
+ },
+ {
+  "code": "SI",
+  "name": "Slovenia",
+  "discount": 30,
+  "marketplace": true
+ },
+ {
+  "code": "ZA",
+  "name": "South Africa",
+  "discount": 50,
+  "marketplace": true
+ },
+ {
+  "code": "KR",
+  "name": "South Korea",
+  "discount": 30,
+  "marketplace": true
+ },
+ {
+  "code": "ES",
+  "name": "Spain",
+  "discount": 30,
+  "marketplace": true
+ },
+ {
+  "code": "LK",
+  "name": "Sri Lanka",
+  "discount": 70,
+  "marketplace": false
+ },
+ {
+  "code": "SE",
+  "name": "Sweden",
+  "discount": 0,
+  "marketplace": true
+ },
+ {
+  "code": "CH",
+  "name": "Switzerland",
+  "discount": 0,
+  "marketplace": true
+ },
+ {
+  "code": "TW",
+  "name": "Taiwan",
+  "discount": 30,
+  "marketplace": true
+ },
+ {
+  "code": "TZ",
+  "name": "Tanzania",
+  "discount": 70,
+  "marketplace": false
+ },
+ {
+  "code": "TH",
+  "name": "Thailand",
+  "discount": 50,
+  "marketplace": true
+ },
+ {
+  "code": "TN",
+  "name": "Tunisia",
+  "discount": 60,
+  "marketplace": false
+ },
+ {
+  "code": "TR",
+  "name": "Türkiye",
+  "discount": 50,
+  "marketplace": true
+ },
+ {
+  "code": "UG",
+  "name": "Uganda",
+  "discount": 70,
+  "marketplace": false
+ },
+ {
+  "code": "UA",
+  "name": "Ukraine",
+  "discount": 60,
+  "marketplace": false
+ },
+ {
+  "code": "AE",
+  "name": "United Arab Emirates",
+  "discount": 0,
+  "marketplace": true
+ },
+ {
+  "code": "GB",
+  "name": "United Kingdom",
+  "discount": 0,
+  "marketplace": true
+ },
+ {
+  "code": "US",
+  "name": "United States",
+  "discount": 0,
+  "marketplace": true
+ },
+ {
+  "code": "UY",
+  "name": "Uruguay",
+  "discount": 30,
+  "marketplace": false
+ },
+ {
+  "code": "UZ",
+  "name": "Uzbekistan",
+  "discount": 60,
+  "marketplace": false
+ },
+ {
+  "code": "VN",
+  "name": "Vietnam",
+  "discount": 60,
+  "marketplace": true
+ }
+]

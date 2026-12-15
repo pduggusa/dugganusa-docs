@@ -5,7 +5,7 @@ sidebar:
   order: 6
 ---
 
-This page is about **your Microsoft bill**, not our price. Our plans are on [Free, Pro and Enterprise](/defender-sentinel/plans/).
+This page is about **your Microsoft bill**, not our price. Our plans are on [Free, Pro and Enterprise](/defender-sentinel/plans/). To see both bills for your own number of cases, use the [calculator](/defender-sentinel/prices/).
 
 **How to read the numbers.** Prices are Microsoft's **USD list prices, pay-as-you-go**, read on **2026-12-06** from the [Azure Retail Prices API](https://prices.azure.com/api/retail/prices) (the data behind Microsoft's pricing pages, which load prices in the browser). We use **East US** unless we say otherwise. **Prices vary by region**, by currency and by your agreement (Enterprise Agreement, commitment tiers, credits). Check yours in the [Azure pricing calculator](https://azure.microsoft.com/pricing/calculator/). Where we could not get a number, we say **UNKNOWN**.
 
@@ -160,7 +160,7 @@ DugganUSA plan: **Enterprise** (one subscription covers every client you manage)
 
 - **Your other Sentinel data** (sign-in logs, firewall logs): our sign-in rules need Entra sign-in logs in the workspace. If you do not already send them, that ingestion is a new cost and usually much larger than our feed. **UNKNOWN** for you; check **Usage and estimated costs** in the workspace.
 - **Microsoft Sentinel data lake** charges, if you move tables there.
-- **Security Copilot**: our prompts are not a plugin and are untested. Microsoft 365 E5 and E7 include 400 Security Compute Units a month per 1,000 licences (up to 10,000); without E5 or E7, Microsoft shows no list price for provisioned units (its example uses $4 per unit), so **UNKNOWN**.
+- **Security Copilot**: our prompts are not a plugin and are untested. Microsoft 365 E5 and E7 include 400 Security Compute Units a month per 1,000 licences (up to 10,000); without E5 or E7, the list price is $4 an hour for each provisioned unit and $6 for each pay-as-you-go unit (Azure Retail Prices API, read 2026-12-15). Side by side with our AI Pack: [Prices by country, and a calculator](/defender-sentinel/prices/#next-to-security-copilot).
 - **Your Microsoft 365 licence.** Always the bigger bill. Side by side with our costs at 25, 300 and 2,500 seats: [By Microsoft licence](/defender-sentinel/by-licence/).
 
 Sources (all read 2026-12-06): [Azure Retail Prices API](https://prices.azure.com/api/retail/prices) (meters: Sentinel "Pay-as-you-go Analysis"; Logic Apps "Consumption Built-in Actions", "Consumption Standard Connector Actions", "Consumption Data Retention"; Key Vault "Operations"; Foundry Models "5.4 mini Inp Gl", "5.4 mini cd Inp Gl", "5.4 mini Opt Gl"), [Microsoft Sentinel pricing](https://www.microsoft.com/en-us/security/pricing/microsoft-sentinel/), [Logic Apps pricing](https://azure.microsoft.com/en-us/pricing/details/logic-apps/), [Azure OpenAI pricing](https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/), and the Learn pages linked above.

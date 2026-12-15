@@ -1,0 +1,149 @@
+---
+title: Prices by country, and a calculator
+description: What DugganUSA costs in your country by card or on your Microsoft bill, and an estimate of what each case and the optional AI costs on your own Azure. Full list of 73 countries with regional prices.
+sidebar:
+  order: 5.1
+---
+import Calculator from '../../../components/Calculator.astro';
+
+Pick your country and how many cases you get. You will see two bills: **ours**, and **Microsoft's** for what runs on your own Azure.
+
+<Calculator />
+
+## Your data stays with you
+
+The cases, the logs and the AI all run in **your** Microsoft tenant. The AI is your own Azure OpenAI, so you pay Microsoft for it, and your prompts and its answers don't come to us. Pick the model yourself: [hold your own AI tryout](/defender-sentinel/ai-tryout/).
+
+What does reach us is small: your API key, and the public address, domain or file hash being looked up. Never case titles, user names, device names or logs. The full list, line by line: [What we give, what we take](/defender-sentinel/data-sovereignty/).
+
+## Ways to pay
+
+- **On your Microsoft bill**, through [Microsoft Marketplace](https://marketplace.microsoft.com/en-us/product/dugganusa.dugganusa-threat-intel). List price everywhere today.
+- **By card**, at [analytics.dugganusa.com/pricing](https://analytics.dugganusa.com/pricing). Regional prices apply on their own, from the country you connect from. No code to type.
+- **By invoice or purchase order**, NET-30, for Enterprise.
+
+**Through a partner?** Your price is the same. We pay the partner 20% of what you pay, out of our side.
+
+**Managed service providers:** one Enterprise plan covers you and every client you manage.
+
+## Next to Security Copilot
+
+Microsoft sells Security Copilot by the Security Compute Unit. The list price is $4 an hour for each unit you reserve, or $6 a unit as you go (Azure Retail Prices API, read 2026-12-15).
+
+| | AI summaries for 1,500 cases a month |
+|---|---|
+| Our AI Pack, on your own Azure OpenAI | about $9 to $11, plus your Pro or Enterprise plan |
+| Security Copilot, one reserved unit left on all month | $2,920 |
+
+That is not the whole story. Security Copilot does far more than write case summaries. And **if you have Microsoft 365 E5 or E7, some of it is already included**: 400 units a month for every 1,000 users. Use that first. Microsoft's own example puts one incident summary at half a unit, so 400 units would cover about 800.
+
+## Every country with a regional price
+
+List price is $99 a month or $948 a year for Pro, and $995 a month or $9,950 a year for Enterprise. These 73 countries pay less by card. All prices are in US dollars, before any local tax.
+
+{/* table:start */}
+
+| Country | Off | Pro / month | Pro / year | Enterprise / month | Enterprise / year | On Marketplace |
+|---|---|---|---|---|---|---|
+| Algeria | 60% | $39.60 | $379.20 | $398 | $3,980 | Card only |
+| Argentina | 30% | $69.30 | $663.60 | $696.50 | $6,965 | Card only |
+| Armenia | 60% | $39.60 | $379.20 | $398 | $3,980 | Yes |
+| Bangladesh | 70% | $29.70 | $284.40 | $298.50 | $2,985 | Card only |
+| Bolivia | 60% | $39.60 | $379.20 | $398 | $3,980 | Card only |
+| Brazil | 50% | $49.50 | $474 | $497.50 | $4,975 | Yes |
+| Bulgaria | 50% | $49.50 | $474 | $497.50 | $4,975 | Yes |
+| Cambodia | 70% | $29.70 | $284.40 | $298.50 | $2,985 | Card only |
+| Cameroon | 70% | $29.70 | $284.40 | $298.50 | $2,985 | Card only |
+| Chile | 30% | $69.30 | $663.60 | $696.50 | $6,965 | Yes |
+| Colombia | 50% | $49.50 | $474 | $497.50 | $4,975 | Yes |
+| Costa Rica | 50% | $49.50 | $474 | $497.50 | $4,975 | Card only |
+| Côte d’Ivoire | 70% | $29.70 | $284.40 | $298.50 | $2,985 | Card only |
+| Croatia | 50% | $49.50 | $474 | $497.50 | $4,975 | Yes |
+| Czechia | 50% | $49.50 | $474 | $497.50 | $4,975 | Yes |
+| Dominican Republic | 50% | $49.50 | $474 | $497.50 | $4,975 | Card only |
+| Ecuador | 50% | $49.50 | $474 | $497.50 | $4,975 | Card only |
+| Egypt | 60% | $39.60 | $379.20 | $398 | $3,980 | Yes |
+| El Salvador | 60% | $39.60 | $379.20 | $398 | $3,980 | Card only |
+| Estonia | 30% | $69.30 | $663.60 | $696.50 | $6,965 | Yes |
+| Ethiopia | 70% | $29.70 | $284.40 | $298.50 | $2,985 | Card only |
+| Georgia | 60% | $39.60 | $379.20 | $398 | $3,980 | Card only |
+| Ghana | 70% | $29.70 | $284.40 | $298.50 | $2,985 | Card only |
+| Greece | 30% | $69.30 | $663.60 | $696.50 | $6,965 | Yes |
+| Guatemala | 60% | $39.60 | $379.20 | $398 | $3,980 | Card only |
+| Honduras | 60% | $39.60 | $379.20 | $398 | $3,980 | Card only |
+| Hungary | 50% | $49.50 | $474 | $497.50 | $4,975 | Yes |
+| India | 70% | $29.70 | $284.40 | $298.50 | $2,985 | Yes |
+| Indonesia | 60% | $39.60 | $379.20 | $398 | $3,980 | Yes |
+| Israel | 30% | $69.30 | $663.60 | $696.50 | $6,965 | Card only |
+| Italy | 30% | $69.30 | $663.60 | $696.50 | $6,965 | Yes |
+| Kazakhstan | 60% | $39.60 | $379.20 | $398 | $3,980 | Card only |
+| Kenya | 70% | $29.70 | $284.40 | $298.50 | $2,985 | Yes |
+| Kyrgyzstan | 60% | $39.60 | $379.20 | $398 | $3,980 | Card only |
+| Laos | 70% | $29.70 | $284.40 | $298.50 | $2,985 | Card only |
+| Latvia | 30% | $69.30 | $663.60 | $696.50 | $6,965 | Yes |
+| Lithuania | 30% | $69.30 | $663.60 | $696.50 | $6,965 | Yes |
+| Madagascar | 70% | $29.70 | $284.40 | $298.50 | $2,985 | Card only |
+| Malawi | 70% | $29.70 | $284.40 | $298.50 | $2,985 | Card only |
+| Malaysia | 50% | $49.50 | $474 | $497.50 | $4,975 | Yes |
+| Mexico | 50% | $49.50 | $474 | $497.50 | $4,975 | Yes |
+| Morocco | 60% | $39.60 | $379.20 | $398 | $3,980 | Card only |
+| Mozambique | 70% | $29.70 | $284.40 | $298.50 | $2,985 | Card only |
+| Myanmar (Burma) | 70% | $29.70 | $284.40 | $298.50 | $2,985 | Card only |
+| Nepal | 70% | $29.70 | $284.40 | $298.50 | $2,985 | Card only |
+| Nicaragua | 60% | $39.60 | $379.20 | $398 | $3,980 | Card only |
+| Nigeria | 70% | $29.70 | $284.40 | $298.50 | $2,985 | Yes |
+| Pakistan | 70% | $29.70 | $284.40 | $298.50 | $2,985 | Card only |
+| Paraguay | 60% | $39.60 | $379.20 | $398 | $3,980 | Card only |
+| Peru | 50% | $49.50 | $474 | $497.50 | $4,975 | Card only |
+| Philippines | 60% | $39.60 | $379.20 | $398 | $3,980 | Card only |
+| Poland | 50% | $49.50 | $474 | $497.50 | $4,975 | Yes |
+| Portugal | 30% | $69.30 | $663.60 | $696.50 | $6,965 | Yes |
+| Romania | 50% | $49.50 | $474 | $497.50 | $4,975 | Yes |
+| Rwanda | 70% | $29.70 | $284.40 | $298.50 | $2,985 | Card only |
+| Senegal | 70% | $29.70 | $284.40 | $298.50 | $2,985 | Card only |
+| Serbia | 50% | $49.50 | $474 | $497.50 | $4,975 | Yes |
+| Slovakia | 50% | $49.50 | $474 | $497.50 | $4,975 | Yes |
+| Slovenia | 30% | $69.30 | $663.60 | $696.50 | $6,965 | Yes |
+| South Africa | 50% | $49.50 | $474 | $497.50 | $4,975 | Yes |
+| South Korea | 30% | $69.30 | $663.60 | $696.50 | $6,965 | Yes |
+| Spain | 30% | $69.30 | $663.60 | $696.50 | $6,965 | Yes |
+| Sri Lanka | 70% | $29.70 | $284.40 | $298.50 | $2,985 | Card only |
+| Taiwan | 30% | $69.30 | $663.60 | $696.50 | $6,965 | Yes |
+| Tanzania | 70% | $29.70 | $284.40 | $298.50 | $2,985 | Card only |
+| Thailand | 50% | $49.50 | $474 | $497.50 | $4,975 | Yes |
+| Tunisia | 60% | $39.60 | $379.20 | $398 | $3,980 | Card only |
+| Türkiye | 50% | $49.50 | $474 | $497.50 | $4,975 | Yes |
+| Uganda | 70% | $29.70 | $284.40 | $298.50 | $2,985 | Card only |
+| Ukraine | 60% | $39.60 | $379.20 | $398 | $3,980 | Card only |
+| Uruguay | 30% | $69.30 | $663.60 | $696.50 | $6,965 | Card only |
+| Uzbekistan | 60% | $39.60 | $379.20 | $398 | $3,980 | Card only |
+| Vietnam | 60% | $39.60 | $379.20 | $398 | $3,980 | Yes |
+
+{/* table:end */}
+
+"Card only" means Microsoft Marketplace doesn't sell our plans there.
+
+## List price, on Marketplace or by card
+
+{/* full:start */}
+
+Australia, Austria, Barbados, Belgium, Canada, Cyprus, Denmark, Finland, France, Germany, Iceland, Ireland, Liechtenstein, Luxembourg, Malta, Monaco, Netherlands, New Zealand, Norway, Puerto Rico, Saudi Arabia, Singapore, Sweden, Switzerland, United Arab Emirates, United Kingdom, United States
+
+{/* full:end */}
+
+Not on either list? You can still pay list price by card.
+
+## How the estimate works
+
+Microsoft's part uses its US dollar list prices, read on 2026-12-06. The feed price follows the region you pick. Playbook and AI prices are for East US.
+
+| What | Cost used |
+|---|---|
+| Our feed in Sentinel | $3.23 to $4.69 a month for each workspace, by region |
+| Enriching one case | $0.0008 to $0.0075 |
+| AI summary of one case | $0.0059 to $0.0074 |
+| AI analyst on one case | about $0.007 |
+
+The AI figures are for GPT-5.4 mini.
+
+The feed size and the low playbook figure were measured in our own workspace. The high figure and the AI costs are estimates. Other logs you send to Sentinel are not included, and they are usually the bigger cost. The working behind every number: [What it costs you to run](/defender-sentinel/customer-cost/).
