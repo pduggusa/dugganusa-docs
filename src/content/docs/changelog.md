@@ -5,6 +5,10 @@ description: Changes to the API, feeds and MCP servers that affect integrations.
 
 Corrections, including our own mistakes, are also published at [analytics.dugganusa.com/updates](https://analytics.dugganusa.com/updates).
 
+## 2026-12-15
+
+- **New page: [How we handle peer intel](/research/peer-intake-safety/).** The protections every TLP-labelled card goes through, trusted partners included. The exchange's new home is RedEye Security's [CCX](https://feeds.redeyesecurity.com/exchange/). Nothing in the API or feeds changed.
+
 ## 2026-12-13
 
 - **Indicator labels 1.1: machine-readable.** Every TAXII indicator now carries the labels as a STIX 2.1 property extension (`extension-definition--fcd19ca0-463f-48cd-850e-446e7431aa23`, [JSON Schema](/schemas/indicator-labels-1.1.json)) plus a `dusa-provenance:<lane>` tag. The CSV lanes take `?labels=1` for a `provenance` column. Our Sentinel and Defender hunting queries and custom detections return `Provenance` and `Origin` columns, with two settings, `lanes` and `skip_shared_egress`. Nothing is filtered by default. Unchanged indicators are not re-sent, so there's no ingestion burst; until an older indicator gains its labels, queries read it as `unlabelled`.
