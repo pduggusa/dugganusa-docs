@@ -10,9 +10,9 @@ sidebar:
 | | Free | Pro | Enterprise |
 |---|---|---|---|
 | Price | $0 | $99 a month, or $948 a year (20% off) | $995 a month, or $9,950 a year (two months free) |
-| Billing | none | card and other methods through Stripe | the same, or NET-30 invoice |
+| Billing | none | your Microsoft bill, through [Microsoft Marketplace](https://marketplace.microsoft.com/en-us/product/dugganusa.dugganusa-threat-intel), or card | the same, or NET-30 invoice |
 
-Checkout adjusts the USD price for regional purchasing power. Every allowance resets at 00:00 UTC.
+Card checkout lowers the USD price in 73 countries, by 30 to 70 percent, to match local purchasing power. Microsoft Marketplace charges the list price. Every allowance resets at 00:00 UTC.
 
 The templates, rules, queries and playbooks in the public repository are free and open source (MIT). Your plan decides how much of our service the key can use each day. The DUSA AI Pack is the exception: it is not open source, and it comes with Pro and Enterprise.
 
@@ -42,7 +42,6 @@ Status: **Live** = enforced in our code and served now (checked against the code
 
 ### Not live yet
 
-- **Buy through Azure Marketplace** (Pro and Enterprise plans, on your Microsoft bill; not for Free): **Built**: in Microsoft certification, not live
 - **Install from Sentinel Content hub**: **Built**: submitted to Microsoft (pull request 15880), not merged
 - **Related cases on Defender XDR without Sentinel** (Microsoft Graph): **Planned**: design only
 
