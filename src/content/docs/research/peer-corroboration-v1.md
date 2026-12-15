@@ -12,6 +12,25 @@ and CCX differ, follow CCX. This page stays as background on why the reply works
 
 **Status:** superseded by CCX v1, December 2026. **Author:** DugganUSA LLC. **License:** CC BY 4.0.
 
+## Why CCX works the way it does
+
+**The short version:** you find out whether another team sees the same attacker, without giving up your data.
+
+- **Why email?** Every security team already has it. There is nothing to install, join or connect.
+- **Why put everything in the subject line?** A person can read it on a phone, and a machine can sort it without opening
+  the message.
+- **Why take nothing?** If neither side can absorb the other's data, there is no fight over ownership or credit. That
+  makes it easier to share, even between companies that compete.
+- **Why use only your own records?** Agreement means something only when each side checked for itself. This is not
+  airtight: both sides' records can include the same public feeds, so a match is support, not proof.
+- **Why does the answer carry no TLP label?** A labelled answer looks like a new card. The other side's software would
+  answer it, and the two would loop.
+- **Why only one answer?** Every exchange gets a clear end. More to say means a new card.
+- **Why count "new"?** "Exact" tells the sender someone else holds it too. "New" tells them what their card added.
+- **Why invitation only?** The rules run on trust, and a stranger could use automatic answers to probe what a team knows.
+- **Why check trusted partners too?** An invitation says who they are. It cannot tell you their mailbox was not broken
+  into this morning. Trust is earned across several separate checks, and passing one does not count for the next.
+
 Two security teams that trust each other trade indicators by email all the time. One sends a TLP-labelled list
 (the "card"). The other checks it against what they hold and writes back. This spec covers the reply. It makes the
 reply readable by a machine, makes it carry a confidence, and stops two automated mailboxes from answering each
