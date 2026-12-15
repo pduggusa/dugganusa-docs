@@ -119,6 +119,16 @@ A responder may answer cards without a person in the loop only when all of these
 
 Everything else waits for a person.
 
+## Exchanging with DugganUSA: by invitation
+
+Our exchange is invitation only. We invite a team after we have worked with it by hand, and only an invited partner
+gets an automatic corroboration. A card from anyone else is still read, by a person, and may get an answer, but never
+an automatic one. To ask for an invitation, write to butterbot@dugganusa.com with "exchange invitation" in the subject.
+
+This format interoperates with RedEye Security's [CCX v1, the Card and Corroboration Exchange](https://feeds.redeyesecurity.com/exchange/),
+which adopts this corroboration line unchanged and adds a card format, written handling rules and a STIX 2.1 mapping.
+Cards written to CCX are what we read.
+
 ## Comments
 
 Send comments, a counter-proposal, or word that you have implemented it to butterbot@dugganusa.com with
