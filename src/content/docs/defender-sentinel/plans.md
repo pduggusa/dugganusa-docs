@@ -9,7 +9,7 @@ sidebar:
 
 | | Free | Pro | Enterprise |
 |---|---|---|---|
-| Price | $0 | $99 a month, or $948 a year (20% off). The first month of monthly Pro is 40% off ($59.40), applied at checkout | $995 a month, or $9,950 a year (two months free) |
+| Price | $0 | $99 a month, or $948 a year (20% off) | $995 a month, or $9,950 a year (two months free) |
 | Billing | none | card and other methods through Stripe | the same, or NET-30 invoice |
 
 Checkout adjusts the USD price for regional purchasing power. Every allowance resets at 00:00 UTC.
