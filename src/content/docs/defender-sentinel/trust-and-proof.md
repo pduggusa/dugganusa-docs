@@ -14,7 +14,7 @@ cases. That keeps two things small: what of yours we have to protect, and what a
 |---|---|
 | **Account email, API key record, usage** | Our Azure tenant. Per call we also log the time, path, user agent and a daily-rotating fingerprint of the calling address. Every byte, per component, is on [What we give, what we take](/defender-sentinel/data-sovereignty/). |
 | **Payment card data** | **Never on our systems.** You pay through Stripe-hosted checkout, or on your Microsoft invoice through Azure Marketplace. |
-| **Your logs, alerts, cases, files** | **Never sent to us.** Our playbooks run in your tenant and only look up indicators against our API. |
+| **Your logs, alerts, cases, files** | **Never sent to us.** Our playbooks run in your tenant. They do send us the one address, domain or file hash being looked up, because that is how a lookup works. [The full list](/defender-sentinel/data-sovereignty/). |
 
 ## Here's proof
 
@@ -23,7 +23,7 @@ we can show you, a partner or an auditor. Ask for any of them by name at sales@d
 
 | Control | Running since | Receipt |
 |---|---|---|
-| Secrets in Azure Key Vault | 2025-09-30 | From day one; on 2026-12-04 every app secret was checked and moved to a Key Vault reference |
+| Secrets in Azure Key Vault | 2025-09-30 | In use since that date. Not every app secret was in it until 2026-12-04, when we checked them all and moved the rest |
 | Automated rules gate on every commit | 2025-10-13 | Judge Dredd checks each commit against our rules before it lands |
 | Human approval for every production deploy | 2025-10-24 | Written rule: no deploy without a named human saying yes. Since 2026-10-21 each yes is also a signed approval record (1,251 so far) |
 | Standard CI/CD pipeline | 2025-10-27 | Our security site deploys only through GitHub Actions: code scanning (Semgrep), secret scanning (gitleaks) and the rules gate, then deploy |

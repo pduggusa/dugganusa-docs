@@ -15,6 +15,20 @@
 		w.clarity('set', 'page_type', 'docs');
 		w.clarity('set', 'docs_section', p.split('/')[1] || 'home');
 		fire('docs_view');
+		// What a careful buyer is checking, by the PAGE, never by the person: count doubts, then answer them. (2026-12-16)
+		const DOUBTS: Record<string, string[]> = {
+			cost: ['tools', 'defender-sentinel/prices', 'defender-sentinel/customer-cost', 'defender-sentinel/plans', 'account/plans'],
+			data: ['defender-sentinel/data-sovereignty', 'defender-sentinel/gdpr-and-sovereignty'],
+			proof: ['test-us', 'defender-sentinel/trust-and-proof', 'defender-sentinel/controls', 'defender-sentinel/case-study-our-own-queue'],
+			fit: ['siem/am-i-ready', 'defender-sentinel/requirements', 'defender-sentinel/by-licence', 'defender-sentinel/how-it-fits'],
+		};
+		const here = p.replace(/^\/|\/$/g, '');
+		const doubt = Object.keys(DOUBTS).find((k) => DOUBTS[k].includes(here));
+		if (doubt) { w.clarity('set', 'doubt', doubt); fire(`doubt_${doubt}`); }
+		// Clarity counts link scanners as people. A visit with no mouse, touch, key or wheel is probably a machine.
+		const hands = () => { for (const t of HANDS) removeEventListener(t, hands, true); w.clarity('set', 'hands', 'yes'); fire('hands_on'); };
+		const HANDS = ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart'];
+		for (const t of HANDS) addEventListener(t, hands, { capture: true, passive: true });
 		if (p.startsWith('/defender-sentinel/prices')) fire('pricing_view'); // same name as the www funnel step
 		document.addEventListener('click', (e) => {
 			const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
