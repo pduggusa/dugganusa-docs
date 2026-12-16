@@ -5,7 +5,15 @@ sidebar:
   order: 7.5
 ---
 
-**The short version: we bring the intelligence to your data. Your data does not come to us.** The product installs into your Microsoft tenant, in the region you pick. Your logs, cases and people stay there.
+**The short version: we bring the intelligence to your data. Your logs and cases do not come to us.** The product installs into your Microsoft tenant, in the region you pick. Your logs, cases and people stay there.
+
+## Can everything stay in the EU?
+
+**Not everything, not yet.** DugganUSA's own service runs in the United States, and we do not offer an EU-hosted one today.
+
+- **Stays in your EU region:** your logs, cases, rules and playbooks.
+- **Can stay in the EU:** the AI summary, if you pick the right [model deployment](#choose-where-your-ai-model-runs).
+- **Goes to the United States:** your API key and feed downloads, and each address, domain or hash you look up. You can turn the lookups off.
 
 What does reach us is small: your API key, and the public address, domain or file hash being looked up. We are in the United States. You can turn the lookups off and keep the rest.
 
@@ -13,7 +21,7 @@ This page is about the product. It is not legal advice, and it is not a certific
 
 ## Where we stand: you deploy it, you own it
 
-We call it **deploy sovereignty**. Five promises, and you can check each one:
+We call it **deploy sovereignty**: you deploy the product in your own Microsoft tenant, in the region you choose, and you own what it creates. Five promises, and you can check each one:
 
 1. **You choose the region.** Our templates create everything in your own subscription.
 2. **You hold the keys.** Your DugganUSA key sits in your own Key Vault. We have no sign-in to your tenant.
