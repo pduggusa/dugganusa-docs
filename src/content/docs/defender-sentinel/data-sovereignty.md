@@ -156,7 +156,7 @@ First Look, the rules, the hunting queries, the custom detections, related cases
 
 ## What you control
 
-- **Your data stays in your workspace and your region.** Indicators are copied into your workspace; your incidents, logs and summaries never leave it through our templates.
+- **Your data stays in your workspace.** Indicators are copied into your workspace; your incidents and logs never leave it through our templates. **One exception to know about: the AI Pack.** It sends the structured case facts listed above to your own Azure OpenAI. If that model is a *Global* deployment, Microsoft can process them in any Azure region. Choose a Data Zone or regional deployment to keep them closer: [Keeping your data in your country](/defender-sentinel/gdpr-and-sovereignty/#choose-where-your-ai-model-runs).
 - **Stop the flow** at any time: delete the TAXII connection, the automation rule or the playbooks. Every resource we create starts with `DUSA` (see [remove everything](/defender-sentinel/architecture/#remove-everything)).
 - **Revoke the key** from your DugganUSA dashboard or by email; every call stops at once.
 - **Send less**: lower `MaxIndicators`, list your domains in `SkipDomains`, set `RelatedLookbackDays=0`, use `DUSA-AI-Summary` rather than `DUSA-AI-Analyst` (or no AI Pack at all), never deploy report-hit.
@@ -164,3 +164,5 @@ First Look, the rules, the hunting queries, the custom detections, related cases
 - **Ask us to delete** what we hold about your key (counters, page-view rows, feed hits): email patrick@dugganusa.com with the subject "Data Request". Governing documents: our [privacy policy](https://www.dugganusa.com/post/dugganusa-privacy-policy) and [terms](https://analytics.dugganusa.com/terms).
 
 Corrected 2026-12-14: version references updated (current release 1.16.2; user agents as the templates send them today, DUSA-Enrich-Incident/1.10.0 and DUSA-Report-Hit/1.9.1).
+
+Corrected 2026-12-16: this page said your summaries never leave your region. That is not true when your AI model is a Global deployment, because Microsoft can process a prompt in any region. The line above now says so.

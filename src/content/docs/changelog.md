@@ -5,6 +5,12 @@ description: Changes to the API, feeds and MCP servers that affect integrations.
 
 Corrections, including our own mistakes, are also published at [analytics.dugganusa.com/updates](https://analytics.dugganusa.com/updates).
 
+## 2026-12-16
+
+- **New page: [Keeping your data in your country](/defender-sentinel/gdpr-and-sovereignty/).** For customers with GDPR or data-sovereignty rules: what stays in your region, what reaches us, which AI setting to choose, and what is still on the roadmap.
+- **Correction: AI summaries can be processed outside your region.** Our data page said they never are. With a Global Azure OpenAI deployment, Microsoft can process the prompt in any region. The page now says so, and how to avoid it.
+- **New page: [A report for your managers](/defender-sentinel/manager-report/).** One page from your own cases, in three editions: Sentinel, Defender XDR, and one for small teams with Defender for Business.
+
 ## 2026-12-15
 
 - **New page: [How we handle peer intel](/research/peer-intake-safety/).** The protections every TLP-labelled card goes through, trusted partners included. [CCX](https://feeds.redeyesecurity.com/exchange/), run by RedEye Security, is now the standard we follow, and RedEye handles intake; our [corroboration draft](/research/peer-corroboration-v1/) stays as background. Nothing in the API or feeds changed.
