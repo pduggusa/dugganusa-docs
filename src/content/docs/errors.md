@@ -14,7 +14,7 @@ JSON endpoints return a body with `success: false`, an `error` string and usuall
 | `403` | The key is valid but not for this resource (for example a key without feed scope on the STIX bundle), or the request was refused as automated | Check your plan and the endpoint's requirements |
 | `404` | Unknown path or object | Check the URL against the [endpoint reference](/reference/endpoints/) |
 | `429` | Daily quota or per-minute limit reached | Wait for `X-RateLimit-Reset`, or upgrade |
-| `5xx` | Our fault | Retry with backoff; current service status is at `GET /api/v1/status` |
+| `5xx` | Our fault | Retry with backoff; if it keeps happening, write to help@dugganusa.com |
 
 An unrecognized key:
 
