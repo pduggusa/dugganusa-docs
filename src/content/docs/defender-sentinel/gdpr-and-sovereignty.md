@@ -1,5 +1,5 @@
 ---
-title: Keeping your data in your country
+title: Keeping your data in your country (deploy sovereignty)
 description: For customers with GDPR or data-sovereignty rules. What runs in your own region today, what reaches DugganUSA in the United States, the one AI setting to choose, and what we do not offer yet.
 sidebar:
   order: 7.5
@@ -10,6 +10,18 @@ sidebar:
 What does reach us is small: your API key, and the public address, domain or file hash being looked up. We are in the United States. You can turn the lookups off and keep the rest.
 
 This page is about the product. It is not legal advice, and it is not a certificate. Your own privacy lead decides what your rules need. Here is what they will want to know.
+
+## Where we stand: you deploy it, you own it
+
+We call it **deploy sovereignty**. Five promises, and you can check each one:
+
+1. **You choose the region.** Our templates create everything in your own subscription.
+2. **You hold the keys.** Your DugganUSA key sits in your own Key Vault. We have no sign-in to your tenant.
+3. **You can read it first.** The core pack is public and MIT licensed. The AI Pack is private, but you get the full template to read before you deploy it.
+4. **You choose the AI, or none.** The core pack has no AI in it. The AI Pack uses a model you own.
+5. **You can leave.** Your cases, notes and rules stay. Nearly all our indicators expire on their own, and nothing we installed needs us to keep your tenant working: [what if we disappear tomorrow?](/defender-sentinel/faq/#what-if-dugganusa-disappears-tomorrow)
+
+What we cannot promise yet is a DugganUSA service hosted in your country. It is on the [roadmap](#on-the-roadmap) below.
 
 ## Pick how much leaves
 

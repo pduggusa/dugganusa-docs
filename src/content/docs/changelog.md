@@ -7,6 +7,8 @@ Corrections, including our own mistakes, are also published at [analytics.duggan
 
 ## 2026-12-16
 
+- **New page: [Get started: pick one of three](/defender-sentinel/get-started/).** Defender only, Sentinel without AI, or Sentinel with the AI Pack.
+- **Correction:** the overview page still said we were not live in Microsoft Marketplace. Pro and Enterprise are.
 - **New page: [Keeping your data in your country](/defender-sentinel/gdpr-and-sovereignty/).** For customers with GDPR or data-sovereignty rules: what stays in your region, what reaches us, which AI setting to choose, and what is still on the roadmap.
 - **Correction: AI summaries can be processed outside your region.** Our data page said they never are. With a Global Azure OpenAI deployment, Microsoft can process the prompt in any region. The page now says so, and how to avoid it.
 - **New page: [A report for your managers](/defender-sentinel/manager-report/).** One page from your own cases, in three editions: Sentinel, Defender XDR, and one for small teams with Defender for Business.
