@@ -1,0 +1,51 @@
+---
+title: "Tools: work it out before you buy"
+description: A cost calculator and free checks you can run yourself, with the steps for each. What DugganUSA costs, whether your Sentinel is ready, whether your site is affected, and whether a package is safe to install. Plus what we are not.
+sidebar:
+  label: Calculator and tools
+---
+
+import Calculator from '../../components/Calculator.astro';
+
+Work out the cost and check the fit yourself. No sales call, and nothing on this page needs a card.
+
+## What we are not
+
+- **Not another console.** Our data shows up in the Defender or Sentinel you already have.
+- **Not another agent.** There is nothing to install on your computers.
+- **Not a copy of your logs.** Your logs and cases stay with you. [What does reach us, line by line](/defender-sentinel/data-sovereignty/).
+- **Not a replacement for Defender.** We feed it outside threat data.
+- **Not a big company.** We are two people with no SOC 2 report today. [Check us instead](/defender-sentinel/trust-and-proof/).
+
+## What will it cost me?
+
+<Calculator />
+
+**How to use it**
+
+1. **Cases a month.** In Sentinel, open Incidents, set the time range to the last 30 days, and use the count. No Sentinel? Pick "No Sentinel, Defender only" under "Where Sentinel runs".
+2. **Where Sentinel runs.** Pick your workspace's region. If it isn't listed, pick the closest one; Microsoft's price varies by region.
+3. **Workspaces.** Count your clients' workspaces too if you manage them.
+4. **AI.** Untick both boxes to see the cost without it. AI is always optional.
+5. **Read the two bills apart.** "DugganUSA" is what you pay us. "Microsoft, on your Azure" is what the pieces add to your Azure bill.
+
+**A worked example.** One workspace in East US, 150 cases a month, the Pro plan, a summary on every case: $99.00 to us and about $4.22 to $5.46 to Microsoft. That is about $103.22 to $104.46 a month at list prices.
+
+**When is Free enough?** Free includes 25 lookups a day. We allow 10 lookups per case, so Free covers about 75 cases a month, without the AI. The feed itself is the same on every plan.
+
+It is an estimate, not a quote. Where each number comes from: [What it costs you to run](/defender-sentinel/customer-cost/). Prices in your country: [Prices by country](/defender-sentinel/prices/).
+
+## Free checks you can run now
+
+| Your question | Use this | How | What you need |
+|---|---|---|---|
+| Is my Sentinel ready for a feed? | [Am I ready?](/siem/am-i-ready/) | Paste one block into Azure Cloud Shell. It only reads | Access to the workspace |
+| Is my website loading something bad? | [Am I affected?](/search/am-i-affected/) | Enter your domain. We email the result. It checks the homepage only | An email address |
+| Is this package safe to install? | [Check a package](/agents/check-package/) | Ask from your AI assistant, or add it to your build | Nothing for the first 25 checks a day |
+| Have you seen this address? | [Enrichment](/search/enrichment/) | Look up one address and read the verdict | A free key |
+
+A clean answer means we hold nothing on it. It does not mean it is safe.
+
+## Ready to try it?
+
+[Pick one of three setups](/defender-sentinel/get-started/): Defender only, Sentinel without AI, or Sentinel with the AI Pack. You can stop at any step and keep everything you have.

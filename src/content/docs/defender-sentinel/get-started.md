@@ -15,7 +15,7 @@ You can stop at any step and keep everything you have. Nobody has to use AI. The
 | **Our plan** | Free to start | Free to start, Pro for full answers | Pro ($99 a month) or Enterprise ($995 a month) |
 | **Microsoft costs** | $0 beyond your Defender licence | Sentinel and Logic Apps usage | The same, plus your model's usage |
 
-What Microsoft charges, with worked examples: [What it costs you to run](/defender-sentinel/customer-cost/).
+Put in your own numbers: [the calculator](/tools/#what-will-it-cost-me). What Microsoft charges, with worked examples: [What it costs you to run](/defender-sentinel/customer-cost/).
 
 ## 1. Defender only
 

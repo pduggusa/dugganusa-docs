@@ -7,6 +7,7 @@ Corrections, including our own mistakes, are also published at [analytics.duggan
 
 ## 2026-12-16
 
+- **New page: [Calculator and tools](/tools/).** Work out the cost with your own numbers, run the free checks, and read what we are not.
 - **New page: [Get started: pick one of three](/defender-sentinel/get-started/).** Defender only, Sentinel without AI, or Sentinel with the AI Pack.
 - **Correction:** the overview page still said we were not live in Microsoft Marketplace. Pro and Enterprise are.
 - **New page: [Keeping your data in your country](/defender-sentinel/gdpr-and-sovereignty/).** For customers with GDPR or data-sovereignty rules: what stays in your region, what reaches us, which AI setting to choose, and what is still on the roadmap.
