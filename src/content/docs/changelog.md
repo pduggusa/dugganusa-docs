@@ -7,6 +7,9 @@ Corrections, including our own mistakes, are also published at [analytics.duggan
 
 ## 2026-12-16
 
+- **Correction: our feed costs a little more in Sentinel than we said.** We measured 0.91 GB in 30 days, not 0.75. The calculator now uses 1 GB, about $1 to $1.60 a month more. [One query shows your real number](/defender-sentinel/customer-cost/#see-your-own-number).
+- **The Sentinel connection offers up to 20,000 threats at a time.** Our docs did not say so. [Now they do](/siem/sentinel/).
+- **New: [How to fire us](/test-us/#how-to-fire-us).** What you keep, and what stops.
 - **New page: [Test us yourself](/test-us/).** Defender alone, or Defender with our feed: three free checks, how to score them, and when not to buy.
 - **New page: [Calculator and tools](/tools/).** Work out the cost with your own numbers, run the free checks, and read what we are not.
 - **New page: [Get started: pick one of three](/defender-sentinel/get-started/).** Defender only, Sentinel without AI, or Sentinel with the AI Pack.

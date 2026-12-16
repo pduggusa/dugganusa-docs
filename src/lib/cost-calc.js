@@ -6,11 +6,11 @@ export const PLANS = {
   enterprise: { name: 'Enterprise', month: 995, year: 9950, lookups: 50000 },
 };
 export const REGIONS = {
-  eastus: { name: 'East US', feed: 3.23 },
-  centralus: { name: 'Central US', feed: 3.92 },
-  uksouth: { name: 'UK South', feed: 4.04 },
-  westeurope: { name: 'West Europe', feed: 4.2 },
-  australiaeast: { name: 'Australia East', feed: 4.69 },
+  eastus: { name: 'East US', feed: 4.3 },
+  centralus: { name: 'Central US', feed: 5.22 },
+  uksouth: { name: 'UK South', feed: 5.38 },
+  westeurope: { name: 'West Europe', feed: 5.59 },
+  australiaeast: { name: 'Australia East', feed: 6.24 },
 };
 const CASE = { low: 31 * 0.000025, high: 60 * 0.000125 };
 const SUMMARY = { low: (3000 * 0.75 + 800 * 4.5) / 1e6, high: (5000 * 0.75 + 800 * 4.5) / 1e6 };

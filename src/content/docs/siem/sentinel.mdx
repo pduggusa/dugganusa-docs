@@ -102,6 +102,8 @@ ThreatIntelIndicators
 
 **Expected result:** one row per indicator type (`ipv4-addr`, `domain-name`, `url`, `file`, and others) with a count. On a free key the first poll brings about 1,000 objects; a paid key brings more. Any rows at all means the connection works.
 
+**How much of our list you get:** up to 20,000 threats at a time on a paid key, not the full list. Our campaign research always goes first. The complete list is in the [CSV block lists and the STIX bundle](/feed/csv-blocklists/).
+
 <Shot file="sentinel-05-verify-kql.png" alt="Advanced hunting in the Defender portal. The query above has run and the results grid shows indicator types such as ipv4-addr, domain-name, url and file, each with a count greater than zero." />
 
 `SourceSystem` is the connector's friendly name. The deployment names it `DugganUSA`; a connection set up by hand under another name, such as `DugganUSA-Threat-Intelligence`, also contains "DugganUSA", which is why the query uses `has` rather than `==`. If you named it something without "DugganUSA", filter on our STIX identity instead: `tostring(Data.created_by_ref) == "identity--f4a8c3d2-1b9e-4f7a-8c2d-9e3f5b6a7c8d"`.

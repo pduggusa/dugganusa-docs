@@ -72,6 +72,24 @@ This proves the path our feed uses. It works the same for any list, not only our
 | More wrong than useful | [Tell us](mailto:butterbot@dugganusa.com). Raise the confidence floor and try again, or drop us |
 | No alerts at all | Normal for a small, quiet network. It doesn't prove we work, and it doesn't prove you are safe |
 
+## How to fire us
+
+Any time. You don't have to tell us why.
+
+1. In Sentinel, open **Data connectors**, then **Threat Intelligence - TAXII**, and delete our connection. If you use our scripts instead, stop the schedule.
+2. If you pay us, cancel where you bought it: the Azure portal for Marketplace, or your billing page for a card.
+
+| You keep | You lose |
+|---|---|
+| Our detection rules, searches and workbook. They are your copies, under the MIT licence | New threats from us. Rules that match our list go quiet as it ages out |
+| Every note and tag we added to your cases | Our answers on new cases. They will read `unknown` |
+| Your logs, cases and settings. They live in your tenant, not ours | |
+| What you learned doing it | |
+
+Most of our entries expire on their own in 30 to 120 days. Our own campaign research has no end date, so delete those entries if you want a clean slate. Piece by piece: [What if DugganUSA disappears?](/defender-sentinel/faq/#what-if-dugganusa-disappears-tomorrow)
+
+Our goal is that you understand your own setup well enough not to need us. Stay because it is useful.
+
 ## What we would tell a friend
 
 - **Most of our list is other people's good work.** On December 2, 2026 about three quarters of the entries we checked came from public lists, each credited by name. You could collect those yourself. We clean them up and deliver them to the tools you already own.

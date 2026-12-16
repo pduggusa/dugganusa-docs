@@ -15,32 +15,46 @@ This page is about **your Microsoft bill**, not our price. Our plans are on [Fre
 
 Our indicators land in the `ThreatIntelIndicators` table (and a little in `ThreatIntelObjects`). That table is **not** on Microsoft's list of free data sources, so it is billed like other Analytics-tier data. Sentinel also re-writes every active indicator every 7 to 10 days, and each re-write is a new billed row.
 
-**Measured in our own workspace, 30 days to 2026-12-06:**
+**Measured in our own workspace, 30 days to 2026-12-16:**
 
 | | Our feed |
 |---|---|
-| `ThreatIntelIndicators` billed size | 711.3 MB |
-| `ThreatIntelObjects` billed size | 40.5 MB |
-| **Total** | **about 0.75 GB per 30 days** |
-| Rows per indicator per month | 6.44 (543,706 rows for 84,403 indicators) |
+| `ThreatIntelIndicators` billed size | 851 MB |
+| `ThreatIntelObjects` billed size | 56 MB |
+| **Total** | **about 0.91 GB per 30 days** |
+| **What we use in the tables below** | **1 GB**, rounded up |
+| Rows per indicator per month | 6.44 (measured 30 days to 2026-12-06) |
 
 (Our workspace also holds Microsoft's own threat-intelligence connectors, which are not counted above.) Your volume will be close to ours if you import the whole collection; it grows if our feed grows, and it is lower if you drop indicator types with ingestion rules.
 
+### See your own number
+
+Don't take ours. Open **Logs** in your Sentinel workspace, paste this, and run it:
+
+```kusto
+union withsource=Table ThreatIntelIndicators, ThreatIntelObjects
+| where TimeGenerated > ago(30d)
+| where SourceSystem has "DugganUSA"
+| summarize Rows = count(), GB = round(sum(_BilledSize) / 1e9, 3) by Table
+```
+
+Add the two `GB` figures and multiply by your region's price below. That is what our feed cost you in the last 30 days. If you named the connection something without "DugganUSA", change the name in the third line. To see every feed you pay for, not just ours, replace `by Table` with `by SourceSystem` and delete the third line.
+
 **Price**, Sentinel simplified pricing, pay-as-you-go "Analysis" meter (this one price covers Log Analytics ingestion and Sentinel for workspaces on simplified pricing; workspaces created before July 2023 may be on classic pricing with two meters):
 
-| Region | Price per GB | Our feed, 0.75 GB a month |
+| Region | Price per GB | Our feed, 1 GB a month |
 |---|---|---|
-| East US | $4.30 | **$3.23** |
-| Central US | $5.22 | $3.92 |
-| UK South | $5.38 | $4.04 |
-| West Europe | $5.59 | $4.20 |
-| Australia East | $6.24 | $4.69 |
+| East US | $4.30 | **$4.30** |
+| Central US | $5.22 | $5.22 |
+| UK South | $5.38 | $5.38 |
+| West Europe | $5.59 | $5.59 |
+| Australia East | $6.24 | $6.24 |
 
 - **Retention:** the first **90 days are free** on a Sentinel workspace (Analytics tier); longer is charged. [Learn: Sentinel billing, updated 2026-12-05](https://learn.microsoft.com/en-us/azure/sentinel/billing)
 - **Free trial:** the first 10 GB a day is free for 31 days when you turn Sentinel on (20 workspaces per tenant). Same page.
 - **Commitment tiers** (100 GB a day and up) lower the per-GB price; at that size our feed is a rounding error.
 - **The Microsoft 365 E5 and E7 data grant does not cover our feed.** The grant (up to 5 MB per user per day, under EA, EAS or CSP) lists Entra sign-in and audit logs, Defender for Cloud Apps shadow-IT data, Information Protection logs and the Defender advanced hunting tables; `ThreatIntelIndicators` is not on the list ([Azure offer page](https://azure.microsoft.com/en-us/pricing/offers/sentinel-microsoft-365-offer), read 2026-12-06). It can cover the sign-in logs our sign-in rules need. Whether the Defender for Servers allowance covers threat-intelligence tables: **UNKNOWN**, check your bill.
-- **ISOC.** Microsoft's Ignite 2026 Sentinel blog says the Integrated Security Operations Center offers "lower-cost ingestion at $2.4 per GB". We found no such meter in the Retail Prices API (East US pay-as-you-go is still $4.30 on 2026-12-06) and have not run our feed in an ISOC tenant, so the tables below do not use it. If it applied, our feed would be about $1.80 a month.
+- **ISOC.** Microsoft's Ignite 2026 Sentinel blog says the Integrated Security Operations Center offers "lower-cost ingestion at $2.4 per GB". We found no such meter in the Retail Prices API (East US pay-as-you-go is still $4.30 on 2026-12-06) and have not run our feed in an ISOC tenant, so the tables below do not use it. If it applied, our feed would be about $2.40 a month.
 
 ### 2. Logic Apps runs (the playbooks)
 
@@ -118,17 +132,17 @@ Defender for Business custom indicators + Exchange block list, both by script.
 
 | Item | Low | High |
 |---|---|---|
-| Feed ingestion (0.75 GB) | $3.23 | $3.23 |
+| Feed ingestion (1 GB) | $4.30 | $4.30 |
 | Enrich playbook runs (1,500) | 1,500 × 31 × $0.000025 = $1.16 | 1,500 × 60 × $0.000125 = $11.25 |
 | Related-case queries, repeating-pattern rule | $0 | $0 |
 | Key Vault reads | under $0.01 | under $0.01 |
-| **Total without the AI summary** | **about $4.40** | **about $14.50** |
+| **Total without the AI summary** | **about $5.50** | **about $15.60** |
 | AI summary (1,500 cases) | 1,500 × $0.0059 = $8.78 | 1,500 × $0.0074 = $11.03 |
-| **Total with the AI summary** | **about $13.20** | **about $25.50** |
+| **Total with the AI summary** | **about $14.20** | **about $26.60** |
 
 DugganUSA plan: **Pro** (up to 500 lookups a day against Pro's 2,000).
 
-In West Europe the feed line becomes $4.20 instead of $3.23; Logic Apps and Azure OpenAI regional prices were not checked.
+In West Europe the feed line becomes $5.59 instead of $4.30; Logic Apps and Azure OpenAI regional prices were not checked.
 
 ### C. Small SOC on Sentinel, 5 incidents a day
 
@@ -136,10 +150,10 @@ In West Europe the feed line becomes $4.20 instead of $3.23; Logic Apps and Azur
 
 | Item | Low | High |
 |---|---|---|
-| Feed ingestion | $3.23 | $3.23 |
+| Feed ingestion | $4.30 | $4.30 |
 | Enrich playbook runs | $0.12 | $1.13 |
 | AI summary (optional; needs Pro) | $0.88 | $1.10 |
-| **Total** | **about $3.35** (no AI) | **about $5.45** (with AI) |
+| **Total** | **about $4.40** (no AI) | **about $6.55** (with AI) |
 
 DugganUSA plan: **Free** covers 25 lookups a day, which is 5 incidents only if you set `MaxIndicators` to 5 or fewer; at the default of 10, use Pro.
 
@@ -149,10 +163,10 @@ DugganUSA plan: **Free** covers 25 lookups a day, which is 5 incidents only if y
 
 | Item, per client | Low | High |
 |---|---|---|
-| Feed ingestion | $3.23 | $3.23 |
+| Feed ingestion | $4.30 | $4.30 |
 | Enrich playbook runs | $0.47 | $4.50 |
 | AI summary (optional) | $3.51 | $4.41 |
-| **Total per client** | **about $3.70** (no AI) | **about $12.15** (with AI) |
+| **Total per client** | **about $4.75** (no AI) | **about $13.20** (with AI) |
 
 DugganUSA plan: **Enterprise** (one subscription covers every client you manage). 20 clients × 20 incidents × 10 lookups is 4,000 lookups a day, from the 50,000-a-day query allowance.
 
