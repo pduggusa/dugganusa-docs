@@ -35,7 +35,6 @@ Status: **Live** = enforced in our code and served now (checked against the code
 | **Search API queries**. Status: Live | 10 a day, 6 indexes, 20 results per call | 2,000 a day, all customer indexes, 500 results | 50,000 a day, all customer indexes, 1,000 results |
 | **MCP tool calls** (for AI agents). Status: Live | 100 a day (25 without a key) | 10,000 a day | 100,000 a day |
 | **Enterprise analytics endpoints** (trending indicators, similar domains, typosquat detection, correlation report) and pattern analysis. Status: Live | no | no | yes |
-| **Behavioural intelligence API**. Status: listed on the pricing page; we did not find where the code enforces it, so treat it as **unverified** | no | no | yes |
 | **MSP coverage**: one subscription covers the MSP's own stack and every client it manages. Status: Live (a licence term on the pricing page, not a code limit) | no | no (own internal stack only) | yes |
 | **Butterbot assistant** for code examples and integration help. Status: Live | no | 30 turns a day | 100 turns a day |
 | **Support**. Status: Live (live prices list support for Pro and Enterprise only) | none stated (email us anyway) | best-effort email | best-effort email, NET-30 invoicing |
