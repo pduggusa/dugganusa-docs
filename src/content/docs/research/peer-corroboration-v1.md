@@ -144,6 +144,12 @@ A responder may answer cards without a person in the loop only when all of these
 
 Everything else waits for a person.
 
+## Protecting your signing key
+
+CCX v2 adds [signing and encryption](https://feeds.redeyesecurity.com/exchange/#crypto), so each team now has keys to
+look after. Lock the spare copy with six or more words picked at random by a computer, never by you: length from real
+randomness beats clever symbols ([xkcd 936](https://xkcd.com/936/)).
+
 ## Join the exchange
 
 Everything starts at [CCX](https://feeds.redeyesecurity.com/exchange/): the format, the rules, invitations and comments on
