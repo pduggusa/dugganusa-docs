@@ -79,7 +79,7 @@ A 3 to 4 sentence summary of the case, written by **your own** Azure OpenAI depl
 
 #### DUSA AI Pack: DUSA-AI-Analyst (Pro and Enterprise) <Badge text="Live" variant="success" />
 
-Your own Azure OpenAI model gets our lookup of this case's public indicators (up to 10) and can ask our read-only Jeevesus service for more (at most 5 calls, each one listed in the comment), reads what our edge did with them, and writes a summary with one of four fixed next steps.
+Your own Azure OpenAI model gets our lookup of this case's public indicators (up to 10) and can ask our read-only Jeevesus service for more (at most 5 calls, each one listed in the comment), reads what our edge did with them, and writes a summary with one of three fixed next steps.
 
 - **Lands in:** An incident comment
 - **Status:** **Live** for Pro and Enterprise since 2026-12-06 (download: [How do I get the AI Pack?](/defender-sentinel/faq/#how-do-i-get-the-ai-pack))
@@ -138,7 +138,7 @@ What the playbook never does: close a case, lower a severity, or change anything
 
 - **Level 1 and level 2 are automation**: tags, the enrichment, related cases, the daily pattern rule and, with the AI Pack, a written summary.
 - **Level 3 is a person.** Every AI comment is advisory only. The AI Pack never closes a case, changes severity, adds tags or runs a response action. Its next step is always one of a short fixed list, checked by the playbook; anything else is dropped.
-- **A real case from 2026-12-06**, in our own workspace: a reconnaissance probe whose addresses our edge had already blocked or sent to a decoy. The AI Pack described the family field as a behaviour label ("labelled config_probe"), not as malware, read what our edge had done with each address, and suggested *Close as mitigated at the edge*. Closing it was still a person's decision.
+- **What it will not say:** that your estate is safe. What an address did at our edge is not evidence about your network, so the AI Pack tells you what your own logs still have to show.
 - **The first run of a new AI Pack playbook may post an honest HTTP 403** ("not written") comment. Azure role assignments take a few minutes to apply; later cases get the summary.
 
 ## What the verdicts mean

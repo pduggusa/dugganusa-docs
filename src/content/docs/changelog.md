@@ -7,6 +7,9 @@ Corrections, including our own mistakes, are also published at [analytics.duggan
 
 ## 2026-12-17
 
+- **Correction, AI Pack 0.3.1: our edge is not your network.** The AI Pack could tell you a case was safe, and suggest closing it, because *our* edge had blocked the address. That was true for our own sites and wrong for yours. It now says what is known about the address and what your own logs still have to show.
+  - **On 0.3.0:** you have the corrected instructions already. Redeploy the analyst for a second fix: it read the wrong site when a link had another link inside it.
+  - **On anything older:** [redeploy both](/defender-sentinel/faq/#how-do-i-get-the-ai-pack). If you closed a case because of that suggestion, look at it again.
 - **DUSA AI Pack 0.3.0 (Pro and Enterprise).** Better answers: the verdict comes first, and the analyst checks every indicator itself, up to 10 per case. The instructions we write for your model now come from us on each run, so they improve without a redeploy.
   - **What changed about your data:** `DUSA-AI-Summary` used to send us nothing. It now sends your key, its name and its version to fetch those instructions, and no case details. Use your own instructions (`OwnInstructions`) and it never contacts us. [Line by line](/defender-sentinel/data-sovereignty/#dusa-ai-pack-pro-and-enterprise).
   - **To update:** [get fresh links](/defender-sentinel/faq/#how-do-i-get-the-ai-pack) and redeploy both, with your Key Vault name. Your 0.1.2 copies keep working until then.

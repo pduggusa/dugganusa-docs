@@ -129,9 +129,9 @@ Indicator values that the playbooks look up, your key, and the usual connection 
 A separate pack for **Pro and Enterprise** customers, delivered privately (it is not in the public repository and not open source). It is **live** since 2026-12-06: your Pro or Enterprise key downloads it, see [How do I get the AI Pack?](#how-do-i-get-the-ai-pack).
 
 - **DUSA-AI-Summary** writes a short summary of each case from its structured facts. It runs on **your own** Azure OpenAI. It asks us for its instructions with your key, and sends us no case details. Set `OwnInstructions` to use your own, and it never contacts us.
-- **DUSA-AI-Analyst** lets your own Azure OpenAI model look the case's public indicators up in our read-only Jeevesus service, at most 5 calls, each one listed in the comment, and read what our edge did with them. Behaviour labels such as `config_probe` are described as labels, not as malware. It ends with one of four fixed next steps.
+- **DUSA-AI-Analyst** lets your own Azure OpenAI model look the case's public indicators up in our read-only Jeevesus service, at most 5 calls, each one listed in the comment, and read what our edge did with them. Behaviour labels such as `config_probe` are described as labels, not as malware. It ends with one of three fixed next steps.
 - **It cannot close or change a case.** It writes one comment. It never closes a case, changes severity, adds tags or runs a response action. Levels 1 and 2 are automation; level 3, the decision, is your person.
-- **A real case, 2026-12-06:** a reconnaissance probe whose addresses our edge had already blocked or sent to a decoy. The suggested next step was *Close as mitigated at the edge*.
+- **It never tells you that you're safe.** What an address did at our edge says who it is, not what it did to you. Until December 17, 2026 the pack could suggest *Close as mitigated at the edge*, which was right for us and not for you. [What we changed](/changelog/).
 - **Expect one HTTP 403 at first.** Right after deploying, the first case or two may get an honest "not written (HTTP 403)" comment while Azure role assignments apply. That takes minutes.
 
 What each one sends, and what we record: [What we give, what we take](/defender-sentinel/data-sovereignty/#dusa-ai-pack-pro-and-enterprise).
@@ -152,7 +152,7 @@ Nothing is deleted or locked. The AI Pack writes one plain line on a case saying
 
 ### How do I get the AI Pack?
 
-**Live** since 2026-12-06 (current version 0.3.0).
+**Live** since 2026-12-06 (current version 0.3.1).
 
 - **Your key is the ticket.** Ask for download links with your Pro or Enterprise key, sent as a header (never in the address, where it would end up in logs):
 
