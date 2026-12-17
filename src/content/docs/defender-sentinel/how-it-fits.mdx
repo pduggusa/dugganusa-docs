@@ -72,14 +72,14 @@ Installs the connector page, five rules, eight hunting queries and a workbook. [
 
 #### DUSA AI Pack: DUSA-AI-Summary (Pro and Enterprise) <Badge text="Live" variant="success" />
 
-A 3 to 4 sentence summary of the case, written by **your own** Azure OpenAI deployment from the case's structured facts only, ending with one of a fixed set of next steps. Sends nothing to DugganUSA.
+A 3 to 4 sentence summary of the case, written by **your own** Azure OpenAI deployment from the case's structured facts only, ending with one of a fixed set of next steps. It asks DugganUSA for its instructions and sends us no case details. Use your own instructions and it never contacts us.
 
 - **Lands in:** An incident comment
 - **Status:** **Live** for Pro and Enterprise since 2026-12-06 (download: [How do I get the AI Pack?](/defender-sentinel/faq/#how-do-i-get-the-ai-pack)). Release 1.8.0 had an earlier version inside the enrich playbook; 1.9.0 removed it from the core pack
 
 #### DUSA AI Pack: DUSA-AI-Analyst (Pro and Enterprise) <Badge text="Live" variant="success" />
 
-Your own Azure OpenAI model looks this case's public indicators up in our read-only Jeevesus service (at most 5 calls, each one listed in the comment), reads what our edge did with them, and writes a summary with one of four fixed next steps.
+Your own Azure OpenAI model gets our lookup of this case's public indicators (up to 10) and can ask our read-only Jeevesus service for more (at most 5 calls, each one listed in the comment), reads what our edge did with them, and writes a summary with one of four fixed next steps.
 
 - **Lands in:** An incident comment
 - **Status:** **Live** for Pro and Enterprise since 2026-12-06 (download: [How do I get the AI Pack?](/defender-sentinel/faq/#how-do-i-get-the-ai-pack))

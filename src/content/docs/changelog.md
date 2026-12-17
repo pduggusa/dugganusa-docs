@@ -7,6 +7,10 @@ Corrections, including our own mistakes, are also published at [analytics.duggan
 
 ## 2026-12-17
 
+- **DUSA AI Pack 0.3.0 (Pro and Enterprise).** Better answers: the verdict comes first, and the analyst checks every indicator itself, up to 10 per case. The instructions we write for your model now come from us on each run, so they improve without a redeploy.
+  - **What changed about your data:** `DUSA-AI-Summary` used to send us nothing. It now sends your key, its name and its version to fetch those instructions, and no case details. Use your own instructions (`OwnInstructions`) and it never contacts us. [Line by line](/defender-sentinel/data-sovereignty/#dusa-ai-pack-pro-and-enterprise).
+  - **To update:** [get fresh links](/defender-sentinel/faq/#how-do-i-get-the-ai-pack) and redeploy both, with your Key Vault name. Your 0.1.2 copies keep working until then.
+- **[What happens when your plan ends](/defender-sentinel/faq/#what-happens-when-my-plan-ends).** What you built is yours. What comes from us stops.
 - **The trust page links our Dun & Bradstreet business record.** [Look us up](/trust/#what-you-can-confirm-without-asking-us). The small business badge there is not a certification.
 - **Correction: we were selling an API that was switched off.** Enterprise listed a Behavioural intelligence API. We retired it on October 18, 2026, after two weeks with no use, and kept it on the price list until today. It is off our price page now, and nothing else in Enterprise changed. Our Microsoft Marketplace listing still mentions it until we update it there. If you bought Enterprise for it, email support@dugganusa.com.
 - **New page: [Can you trust DugganUSA?](/trust/)** Who we are, what others can confirm about us, what we do not claim, and how to test us.

@@ -85,7 +85,7 @@ All of it runs **inside your tenant, under your control**. What comes back to us
 | Indicators over TAXII into `ThreatIntelIndicators` | Your API key (in the `Authorization` header) on every call |
 | An enrichment answer per indicator looked up | The indicator values the playbook looks up (an IP, a domain, the host of a URL, a file hash) |
 | Related-case logic, rules, hunting queries, playbooks | Only if you deploy the optional report-hit playbook: values on your incidents that exactly match a DugganUSA indicator (from 1.9.0; 1.8.0 and earlier sent every IP and URL entity, so redeploy it) |
-| The DUSA AI Pack (Pro and Enterprise, LIVE), on **your own** Azure OpenAI | The AI summary sends us nothing. The AI analyst sends up to 5 public indicator values per case, from Microsoft's Azure OpenAI service |
+| The DUSA AI Pack (Pro and Enterprise, LIVE), on **your own** Azure OpenAI | Both playbooks ask us for their instructions with your key, and no case details. The AI analyst also sends up to 10 public indicator values per case |
 | | The usual connection details: the calling address (Microsoft's, for Sentinel and Logic Apps), time, and a user agent naming the playbook and its version, such as `DUSA-Enrich-Incident/1.9.0` |
 
 Incident and alert titles, comments, closing notes, user, device and mailbox names, your logs and the AI Pack's summaries never leave your tenant through our templates. Our application does not store the indicator values the enrich playbook looks up against your key; it keeps daily counts per key.

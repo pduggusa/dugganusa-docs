@@ -25,14 +25,14 @@ All of it runs **in your tenant, under your control**. What comes back to us is 
 | One enrichment answer per indicator the playbook looks up | The indicator values the enrich playbook looks up: an IP, a domain, the host part of a URL, a file hash |
 | Related-case logic over your own cases | nothing (it never calls us) |
 | Analytic rules, hunting queries, the repeating-pattern rule, First Look | nothing (they never call us) |
-| AI Pack: `DUSA-AI-Summary` (on **your** Azure OpenAI; Pro and Enterprise) | nothing (it never calls us) |
-| AI Pack: `DUSA-AI-Analyst` (on **your** Azure OpenAI; Pro and Enterprise) | up to 5 lookups per case through our read-only Jeevesus service: public indicator values, from Microsoft's Azure OpenAI service |
+| AI Pack: `DUSA-AI-Summary` (on **your** Azure OpenAI; Pro and Enterprise) | your key, the playbook's name and its version, once per case, to fetch the instructions for your model (from AI Pack 0.3.0). No case details. Nothing at all if you use your own instructions |
+| AI Pack: `DUSA-AI-Analyst` (on **your** Azure OpenAI; Pro and Enterprise) | the same request for instructions; then up to 10 public indicator values the playbook looks up, and up to 5 tool calls per case from Microsoft's Azure OpenAI service |
 | Device and mail block-list syncs | the CSV download requests |
 | | **Only if you deploy and attach the optional report-hit playbook:** values on your incidents that exactly match a DugganUSA indicator (release 1.9.0; earlier releases sent more, see below) |
 
 ## Never sent to us by our templates
 
-We read every HTTP action in the six public templates and the two AI Pack playbooks. Only four kinds of call go to a DugganUSA host (`analytics.dugganusa.com`): the TAXII poll, the enrich playbook's lookup, the report-hit post, and the AI analyst's lookups. Nothing in any of them sends us:
+We read every HTTP action in the six public templates and the two AI Pack playbooks. Only five kinds of call go to a DugganUSA host (`analytics.dugganusa.com`): the TAXII poll, the enrich playbook's lookup, the report-hit post, the AI analyst's lookups, and the AI Pack's request for instructions. Nothing in any of them sends us:
 
 - incident or alert titles, descriptions, comments or closing notes;
 - user names, device names, mailbox names or email addresses;
@@ -91,21 +91,23 @@ These make **no** call to DugganUSA. Related cases and First Look query your wor
 
 A separate pack, delivered privately to Pro and Enterprise customers, built and running in our own workspace since 2026-12-06. Both playbooks call **your own** Azure OpenAI deployment, at temperature 0, and treat everything from the case and from our results as data, never as instructions. Both are advisory only: one comment per case, never a close, severity change, tag or response action.
 
-**`DUSA-AI-Summary` sends nothing to DugganUSA.**
+**Both playbooks fetch their instructions from us (AI Pack 0.3.0 and later).** On each run the playbook asks `https://analytics.dugganusa.com/api/v1/ai-pack/recipe/...` for the instructions your model should follow. It sends your key (in a header), its own name and its version. It sends nothing about the case. We record the time, a one-way hash of your key (first 16 characters), your plan, the playbook's name and version, and a keyed hash of the calling address. The instructions are hidden from the playbook's run history. Everything else in the playbook is yours to read: what it collects, what it withholds, the search it runs, the safety rules and the checks on what the model writes. Our server cannot change those.
+
+**`DUSA-AI-Summary` sends us no case details.** Set `OwnInstructions` to use your own instructions, and it never contacts us. Versions before 0.3.0 never contacted us either.
 
 | | |
 |---|---|
 | **Sent to your Azure OpenAI** | One object of structured fields: the case's severity and MITRE tactics and techniques; per indicator the value, verdict, confidence, family and actor, source lanes, neighbour count, edge request and trap counts, first and last seen dates and tooling strength (read back from the DUSA enrichment comment); and related cases as numbers, statuses, classifications, reasons, dates and link kinds. |
 | **Never sent anywhere** | Case titles, descriptions, closing notes, comments, tasks, accounts, hosts and mailboxes, and the free-text "What it did" and "Tooling" cells. |
-| **We record** | Nothing. We cannot see that you run it. |
+| **We record** | Only the request for instructions, described above. With your own instructions: nothing, and we cannot see that you run it. |
 
 **`DUSA-AI-Analyst` looks indicators up in our read-only Jeevesus service.**
 
 | | |
 |---|---|
-| **Sent to your Azure OpenAI** | The case's severity, MITRE tactics and techniques, alert product names and analytic rule IDs (resource names, never titles), and up to 5 public indicator values (IP addresses, domain names, file hashes) with the edge trap and block counts from the enrichment comment. |
+| **Sent to your Azure OpenAI** | The case's severity, MITRE tactics and techniques, alert product names and analytic rule IDs (resource names, never titles), and up to 10 public indicator values (IP addresses, domain names, file hashes) with the edge trap and block counts from the enrichment comment and our lookup result for each. |
 | **Withheld before the model sees anything** | Public DNS resolvers; private, loopback, link-local, CGNAT, documentation, multicast and reserved addresses; reserved and internal names; your `SkipDomains` (each entry also covers its subdomains from AI Pack 0.1.2, the first version we deliver; the earlier 0.1.0 matched only an entry's last two labels, so subdomains of `internal.contoso.com` or `example.co.uk` entries were not withheld); and any value that is not a plain, canonical address, domain or hash. The comment says how many values were withheld and why, without repeating them. |
-| **Sent to DugganUSA** | Your Azure OpenAI's MCP client calls `https://analytics.dugganusa.com/api/v1/mcp`, at most 5 times per case, with your key (read from **your** Key Vault by the playbook, sent only in a request header) and `User-Agent: DUSA-AI-Analyst/0.1.0`. The arguments are indicator values, or a family, actor or vendor name one of our own results returned. Every call is listed in the case comment. The calls come from Microsoft's Azure OpenAI service, not from your network. |
+| **Sent to DugganUSA** | First the playbook itself looks up each of those values, one lookup each. Then your Azure OpenAI's MCP client calls `https://analytics.dugganusa.com/api/v1/mcp`, at most 5 times per case, with your key (read from **your** Key Vault by the playbook, sent only in a request header) and `User-Agent: DUSA-AI-Analyst/0.3.0`. The arguments are indicator values, or a family, actor or vendor name one of our own results returned. Every call is listed in the case comment. The calls come from Microsoft's Azure OpenAI service, not from your network. |
 | **We record** | One row per call in our MCP call log (`mcp_calls`): time, method, tool name, status, time taken and result count; a one-way hash of your key (first 16 characters); a keyed hash of the calling address (Microsoft's) and the country Cloudflare reports for it; the user agent (first 200 characters); your plan tier; and the client name if the caller sends one. **Not** the tool arguments, with one exception: when the model uses the `search` tool, its query text goes into our search-query log, with no key, address or user agent attached. |
 | **How long** | We found no automatic deletion: kept until you ask us to delete. |
 | **Counts against** | Your key's MCP tool calls (Pro 10,000 a day, Enterprise 100,000). |
@@ -148,18 +150,19 @@ Because Microsoft shares nothing, each call our code makes to us names itself in
 |---|---|---|
 | Enrich playbook | `DUSA-Enrich-Incident/1.10.0` | the page-view row for each lookup |
 | Report-hit playbook | `DUSA-Report-Hit/1.9.1` | the page-view row for each report |
-| AI Pack analyst | `DUSA-AI-Analyst/0.1.2` | the MCP call log |
+| AI Pack analyst | `DUSA-AI-Analyst/0.3.0` | the MCP call log, and one row per request for instructions |
+| AI Pack summary | `DUSA-AI-Summary/0.3.0` | one row per request for instructions |
 | Defender for Endpoint sync | names the script and its version, for example `dugganusa-mde-indicator-sync/1.0` | the page-view row for each CSV download |
 | TAXII connector | whatever Microsoft Sentinel sends | the page-view row for each poll |
 
-First Look, the rules, the hunting queries, the custom detections, related cases and `DUSA-AI-Summary` make no call to us, so we cannot see that you use them.
+First Look, the rules, the hunting queries, the custom detections, related cases and `DUSA-AI-Summary` with your own instructions make no call to us, so we cannot see that you use them.
 
 ## What you control
 
 - **Your data stays in your workspace.** Indicators are copied into your workspace; your incidents and logs never leave it through our templates. **One exception to know about: the AI Pack.** It sends the structured case facts listed above to your own Azure OpenAI. If that model is a *Global* deployment, Microsoft can process them in any Azure region. Choose a Data Zone or regional deployment to keep them closer: [Keeping your data in your country](/defender-sentinel/gdpr-and-sovereignty/#choose-where-your-ai-model-runs).
 - **Stop the flow** at any time: delete the TAXII connection, the automation rule or the playbooks. Every resource we create starts with `DUSA` (see [remove everything](/defender-sentinel/architecture/#remove-everything)).
 - **Revoke the key** from your DugganUSA dashboard or by email; every call stops at once.
-- **Send less**: lower `MaxIndicators`, list your domains in `SkipDomains`, set `RelatedLookbackDays=0`, use `DUSA-AI-Summary` rather than `DUSA-AI-Analyst` (or no AI Pack at all), never deploy report-hit.
+- **Send less**: lower `MaxIndicators`, list your domains in `SkipDomains`, set `RelatedLookbackDays=0`, use `DUSA-AI-Summary` rather than `DUSA-AI-Analyst`, with your own instructions if you want no call to us (or no AI Pack at all), never deploy report-hit.
 - **Use separate keys** for the feed and the playbooks if you want to stop one without the other.
 - **Ask us to delete** what we hold about your key (counters, page-view rows, feed hits): email patrick@dugganusa.com with the subject "Data Request". Governing documents: our [privacy policy](https://www.dugganusa.com/post/dugganusa-privacy-policy) and [terms](https://analytics.dugganusa.com/terms).
 

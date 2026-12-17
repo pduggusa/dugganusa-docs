@@ -116,7 +116,7 @@ Everything we create carries a recognisable name: Logic Apps `DUSA-…`, rules a
 
 ### What leaves my tenant?
 
-Indicator values that the playbooks look up, your key, and the usual connection details, including a user agent that names the playbook and version (`DUSA-Enrich-Incident/1.10.0`). Only if you deploy the optional report-hit playbook: values on your incidents that exactly match a DugganUSA indicator, checked first against your own `ThreatIntelIndicators`, never private, reserved or public-resolver addresses. Only with the AI Pack's analyst: up to 5 public indicator values per case. Titles, comments, closing notes, user, device and mailbox names, and your logs do not leave.
+Indicator values that the playbooks look up, your key, and the usual connection details, including a user agent that names the playbook and version (`DUSA-Enrich-Incident/1.10.0`). Only if you deploy the optional report-hit playbook: values on your incidents that exactly match a DugganUSA indicator, checked first against your own `ThreatIntelIndicators`, never private, reserved or public-resolver addresses. Only with the AI Pack: a request for its instructions that carries no case details, and with the analyst up to 10 public indicator values per case. Titles, comments, closing notes, user, device and mailbox names, and your logs do not leave.
 
 **Running report-hit from 1.8.0 or earlier?** Those versions sent every IP and URL entity on the incident. Redeploy it at 1.9.0 or disable it, and rotate any token a sent URL could have carried. Details: [report-hit](/defender-sentinel/data-sovereignty/#report-hit-playbook-optional). Line by line: [What we give, what we take](/defender-sentinel/data-sovereignty/).
 
@@ -128,7 +128,7 @@ Indicator values that the playbooks look up, your key, and the usual connection 
 
 A separate pack for **Pro and Enterprise** customers, delivered privately (it is not in the public repository and not open source). It is **live** since 2026-12-06: your Pro or Enterprise key downloads it, see [How do I get the AI Pack?](#how-do-i-get-the-ai-pack).
 
-- **DUSA-AI-Summary** writes a short summary of each case from its structured facts. It runs on **your own** Azure OpenAI and sends **nothing** to DugganUSA.
+- **DUSA-AI-Summary** writes a short summary of each case from its structured facts. It runs on **your own** Azure OpenAI. It asks us for its instructions with your key, and sends us no case details. Set `OwnInstructions` to use your own, and it never contacts us.
 - **DUSA-AI-Analyst** lets your own Azure OpenAI model look the case's public indicators up in our read-only Jeevesus service, at most 5 calls, each one listed in the comment, and read what our edge did with them. Behaviour labels such as `config_probe` are described as labels, not as malware. It ends with one of four fixed next steps.
 - **It cannot close or change a case.** It writes one comment. It never closes a case, changes severity, adds tags or runs a response action. Levels 1 and 2 are automation; level 3, the decision, is your person.
 - **A real case, 2026-12-06:** a reconnaissance probe whose addresses our edge had already blocked or sent to a decoy. The suggested next step was *Close as mitigated at the edge*.
@@ -136,9 +136,23 @@ A separate pack for **Pro and Enterprise** customers, delivered privately (it is
 
 What each one sends, and what we record: [What we give, what we take](/defender-sentinel/data-sovereignty/#dusa-ai-pack-pro-and-enterprise).
 
+### What happens when my plan ends?
+
+**What you built is yours. What comes from us stops.**
+
+| You keep | Stops with the plan |
+|---|---|
+| The playbooks, automation and rules in your Azure | The instructions we write for the AI Pack |
+| Your cases, notes, history and every summary already written | The full enrichment answer and the analyst's lookups |
+| Your own AI model and its settings | The higher daily limits. Your key becomes a Free key |
+
+Nothing is deleted or locked. The AI Pack writes one plain line on a case saying our part did not run, and that this is **not a result**: triage that case as usual. You can put your own instructions in the summary playbook (`OwnInstructions`) and keep using it. You are free to make a better one.
+
+**No sales calls. Challenge our docs and we act on it. Fire us whenever you want.**
+
 ### How do I get the AI Pack?
 
-**Live** since 2026-12-06 (AI Pack 0.1.2).
+**Live** since 2026-12-06 (current version 0.3.0).
 
 - **Your key is the ticket.** Ask for download links with your Pro or Enterprise key, sent as a header (never in the address, where it would end up in logs):
 
@@ -150,6 +164,8 @@ What each one sends, and what we record: [What we give, what we take](/defender-
 - **Links expire after 15 minutes (and a few downloads each) and are tied to your key.** Ask again whenever you need fresh ones; asking does not use any of your daily queries. You can ask about 30 times an hour.
 - **A Free key gets a polite no** (HTTP 403) with a link to [pricing](https://analytics.dugganusa.com/pricing?utm_source=docs&utm_medium=defender-sentinel-faq&utm_campaign=defender) and to [Free, Pro and Enterprise](/defender-sentinel/plans/).
 - **Deploy the core pack's `DUSA-Enrich-Incident` first**, into the same resource group. The AI Pack reads its comment.
+- **Have your Key Vault name ready.** Both playbooks read your DugganUSA key from your own Key Vault.
+- **Your copy is marked.** Each download carries an ID for the key that fetched it. It stays in the file: the playbook never reads it or sends it.
 
 ### What if DugganUSA disappears tomorrow?
 

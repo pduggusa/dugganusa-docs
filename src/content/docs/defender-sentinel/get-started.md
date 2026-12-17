@@ -55,7 +55,7 @@ Do step 2 first. The AI Pack reads the comment the enrichment playbook writes.
 4. **Open the `deploy_to_azure_url`** for `dusa-ai-summary`. The Azure portal opens with the form ready. Links last 15 minutes. Ask again any time; it costs you nothing.
 5. **Pick the same resource group** as the enrichment playbook, fill in your model, and deploy.
 
-Start with the **summary**. It sends nothing to us. Add the **analyst** later if you want your model to look things up in our records, at most 5 times a case.
+Start with the **summary**. It asks us for its instructions, and sends us no case details. Add the **analyst** later if you want your model to look things up in our records, at most 5 times a case.
 
 The first case or two may say "not written (HTTP 403)". Azure takes a few minutes to apply the permissions.
 
