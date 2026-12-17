@@ -5,6 +5,12 @@ description: Changes to the API, feeds and MCP servers that affect integrations.
 
 Corrections, including our own mistakes, are also published at [analytics.dugganusa.com/updates](https://analytics.dugganusa.com/updates).
 
+## 2026-12-17
+
+- **New page: [Can you trust DugganUSA?](/trust/)** Who we are, what others can confirm about us, what we do not claim, and how to test us.
+- **Correction:** the feed comparison page said Free was 10 queries a day and left out that a free key can also poll the feed every hour. [Fixed](/siem/best-threat-intel-feed-for-microsoft-defender/).
+- **Every page now carries a trademark line.** Microsoft asks for one, and we had missed it.
+
 ## 2026-12-16
 
 - **Our Microsoft Sentinel solution is live in Microsoft Marketplace.** Microsoft published it on December 17, 2026. [How to install it](/siem/sentinel-content-hub/).

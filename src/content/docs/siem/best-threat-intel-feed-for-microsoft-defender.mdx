@@ -1,6 +1,6 @@
 ---
-title: What's the best threat intel feed for Microsoft Defender and Sentinel?
-description: How to choose a threat intelligence feed for Microsoft Defender and Microsoft Sentinel, in plain words. Seven questions to ask any feed, where the free and paid options fit, and how to test one in an afternoon.
+title: "Best free and paid threat intel feeds for Microsoft Sentinel and Defender: a small team's guide"
+description: The best free threat intelligence feeds for Microsoft Sentinel and Microsoft Defender in a small business, what paid feeds add, seven questions to ask any of them, and how to test one in an afternoon.
 sidebar:
   order: 0.5
 ---
@@ -8,6 +8,8 @@ import { Badge } from '@astrojs/starlight/components';
 
 
 **Short answer:** the best feed is the one that plugs straight into Defender and Sentinel, tells you how sure it is about every indicator, says where each one came from, fixes its mistakes in public, and costs what your shop can pay. Test it on your own data before you pay anything. Any honest vendor will let you, including us.
+
+**No budget?** Turn on Microsoft's own threat intelligence first. Then add one free feed that connects over TAXII. Ours is one: a free key can poll it every hour.
 
 ## Seven questions to ask any feed
 
@@ -24,13 +26,14 @@ import { Badge } from '@astrojs/starlight/components';
 ## Where the options fit
 
 - **Microsoft's own threat intelligence.** Start here: it's already in the Defender portal. Microsoft folded its Defender Threat Intelligence product into Defender XDR and Microsoft Sentinel "at no additional cost" when the standalone product retired on August 1, 2026 ([Microsoft's announcement](https://techcommunity.microsoft.com/t5/microsoft-defender-threat/mdti-is-converging-into-microsoft-sentinel-and-defender-xdr/ba-p/4427991)). A paid feed should add something on top of that, not replace it.
-- **Free public lists** (abuse.ch, Spamhaus DROP, and others). Real value, zero cost, and widely used. Their limits: no single confidence scale across lists, and you build the plumbing yourself.
+- **Free public lists and communities** (abuse.ch, Spamhaus DROP, MISP's public feeds, and others). Real value, zero cost, and widely used. Their limits: no single confidence scale across them, and you may have to build some of the plumbing yourself.
+- **CISA's Known Exploited Vulnerabilities list.** Free, and worth using. It tells you what to patch first. It is not a list of bad addresses, so use it next to a feed, not in place of one.
 - **Big commercial feeds.** Deep research teams and broad coverage, priced for large security teams. Usually "contact sales".
 - **DugganUSA.** Built for the one-person security team and the MSP. Details below.
 
 ## Where DugganUSA fits
 
-We sit on top of Microsoft's free intel, not instead of it.
+We sit on top of Microsoft's free intel, not instead of it. New to us? [Who we are, and how to check](/trust/).
 
 <a href="https://cloudsecurityalliance.org/star/registry/dugganusa-llc/services/dusa-for-microsoft-defender"><Badge text="CSA STAR Level 1" variant="success" /></a> <a href="https://cloudsecurityalliance.org/star/registry/dugganusa-llc/services/dusa-for-microsoft-defender"><Badge text="CSA STAR for AI Level 1" variant="success" /></a>
 
@@ -41,7 +44,7 @@ We sit on top of Microsoft's free intel, not instead of it.
 - **On the CSA STAR Registry:** our Cloud Security Alliance [STAR Level 1 and STAR for AI Level 1 listing](https://cloudsecurityalliance.org/star/registry/dugganusa-llc/services/dusa-for-microsoft-defender) (listed December 4, 2026) answers 594 security questions in public, 283 for the cloud service and 311 for AI, including every one where the answer is no. Both are self-assessments, not audits.
 - **Corrections in public:** [analytics.dugganusa.com/updates](https://analytics.dugganusa.com/updates).
 - **Answers your incidents for you:** a [playbook](/siem/enrich-incidents/) writes what we know into every new incident.
-- **Price:** Free to test (10 queries a day). Pro is $99 a month. Enterprise is $995 a month, and one Enterprise subscription covers an MSP's own stack and every client it manages. Current prices: [analytics.dugganusa.com/pricing](https://analytics.dugganusa.com/pricing?utm_source=docs&utm_medium=siem-best-threat-intel-feed-for-microsoft-defender&utm_campaign=defender).
+- **Price:** Free, with no card: poll the feed up to 24 times a day per TAXII collection, plus 10 searches a day. Pro is $99 a month. Enterprise is $995 a month, and one Enterprise subscription covers an MSP's own stack and every client it manages. Current prices: [analytics.dugganusa.com/pricing](https://analytics.dugganusa.com/pricing?utm_source=docs&utm_medium=siem-best-threat-intel-feed-for-microsoft-defender&utm_campaign=defender).
 
 ## Don't trust us. Test it.
 
