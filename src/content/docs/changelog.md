@@ -7,6 +7,7 @@ Corrections, including our own mistakes, are also published at [analytics.duggan
 
 ## 2026-12-17
 
+- **The trust page links our Dun & Bradstreet business record.** [Look us up](/trust/#what-you-can-confirm-without-asking-us). The small business badge there is not a certification.
 - **Correction: we were selling an API that was switched off.** Enterprise listed a Behavioural intelligence API. We retired it on October 18, 2026, after two weeks with no use, and kept it on the price list until today. It is off our price page now, and nothing else in Enterprise changed. Our Microsoft Marketplace listing still mentions it until we update it there. If you bought Enterprise for it, email support@dugganusa.com.
 - **New page: [Can you trust DugganUSA?](/trust/)** Who we are, what others can confirm about us, what we do not claim, and how to test us.
 - **Correction:** the feed comparison page said Free was 10 queries a day and left out that a free key can also poll the feed every hour. [Fixed](/siem/best-threat-intel-feed-for-microsoft-defender/).

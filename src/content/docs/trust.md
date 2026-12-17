@@ -26,6 +26,9 @@ We're a feed, so we never ask for access to your network, your logs or your case
 | **594 security questions, answered in public** | [Cloud Security Alliance STAR registry](https://cloudsecurityalliance.org/star/registry/dugganusa-llc) | These are self-assessments, not audits. |
 | **Our labelling method has a DOI** | [Zenodo, 10.5281/zenodo.25168510](https://doi.org/10.5281/zenodo.25168510) | It is archived and citable, not peer reviewed. |
 | **The detection rules are open** | [GitHub](https://github.com/pduggusa/dugganusa-sentinel) | Read them before you run them. |
+| **We have a business record** | [Dun & Bradstreet profile](https://profiles.dunsregistered.com/SBBProfile.aspx?duns=ca01e8cb27767b5f66690b327a5e8cf3&ProfileURL=https://www.dnb.com/business-directory/company-profiles/dugganusa-llc.ca01e8cb27767b5f66690b327a5e8cf3) | We told them we are a small business. The badge below is not a certification or an endorsement. |
+
+<a href="https://profiles.dunsregistered.com/SBBProfile.aspx?duns=ca01e8cb27767b5f66690b327a5e8cf3&amp;ProfileURL=https://www.dnb.com/business-directory/company-profiles/dugganusa-llc.ca01e8cb27767b5f66690b327a5e8cf3" rel="noopener"><img src="/img/dnb-small-business-badge-2026.jpg" alt="Dun &amp; Bradstreet - Small Business Badge - DugganUSA LLC" width="1404" height="284" loading="lazy" style="max-width:100%;height:auto" /></a>
 
 ## What we tell you about ourselves
 
