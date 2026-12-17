@@ -7,6 +7,7 @@ Corrections, including our own mistakes, are also published at [analytics.duggan
 
 ## 2026-12-16
 
+- **Our Microsoft Sentinel solution is live in Microsoft Marketplace.** Microsoft published it on December 17, 2026. [How to install it](/siem/sentinel-content-hub/).
 - **Correction: our feed costs a little more in Sentinel than we said.** We measured 0.91 GB in 30 days, not 0.75. The calculator now uses 1 GB, about $1 to $1.60 a month more. [One query shows your real number](/defender-sentinel/customer-cost/#see-your-own-number).
 - **The Sentinel connection offers up to 20,000 threats at a time.** Our docs did not say so. [Now they do](/siem/sentinel/).
 - **New: [How to fire us](/test-us/#how-to-fire-us).** What you keep, and what stops.

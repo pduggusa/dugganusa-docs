@@ -202,7 +202,7 @@ To check your own workspace after your next poll, run `ThreatIntelIndicators | w
 
 - **Pro and Enterprise:** best-effort email support at **butterbot@dugganusa.com** (support@dugganusa.com reaches the same inbox). That is what our live pricing says. There is no phone line and no guaranteed response time.
 - **Free:** the same address, but no commitment.
-- **Content hub:** the solution we submitted to Microsoft is listed as **partner-supported**: we support it, not Microsoft.
+- **Content hub:** [our Sentinel solution](/siem/sentinel-content-hub/) is **partner-supported**: we support it, not Microsoft.
 
 We are a small company, and we would rather say so than promise round-the-clock cover we do not have.
 
@@ -212,7 +212,7 @@ We are a small company, and we would rather say so than promise round-the-clock 
 
 ### Microsoft MVPs
 
-Microsoft MVPs: email butterbot@dugganusa.com from your MVP profile address (or include your MVP profile link) for a free Pro key. Private offers through Azure Marketplace will be available once our listing is live.
+Microsoft MVPs: email butterbot@dugganusa.com from your MVP profile address (or include your MVP profile link) for a free Pro key. You can also request a private offer from [our Microsoft Marketplace listing](https://marketplace.microsoft.com/en-us/product/dugganusa.azure-sentinel-solution-dugganusa).
 
 ## For the security reviewer
 

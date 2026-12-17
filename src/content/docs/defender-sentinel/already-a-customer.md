@@ -37,7 +37,7 @@ Buying on Microsoft Marketplace upgrades your existing key when Microsoft confir
 
 ## If you already used Deploy to Azure
 
-You are connected. When the solution appears in the Content hub you can install it for the rules, hunting queries and workbook. Do not make a second feed connection: Sentinel allows one, and refuses another with a message about two connectors with the same kind and context ID. That message means you are already connected and nothing changed.
+You are connected. You can also install [our Sentinel solution](/siem/sentinel-content-hub/), live in Microsoft Marketplace since December 17, 2026, for the rules, hunting queries and workbook. Do not make a second feed connection: Sentinel allows one, and refuses another with a message about two connectors with the same kind and context ID. That message means you are already connected and nothing changed.
 
 ## Service providers
 

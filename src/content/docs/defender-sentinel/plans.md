@@ -42,7 +42,7 @@ Status: **Live** = enforced in our code and served now (checked against the code
 
 ### Not live yet
 
-- **Install from Sentinel Content hub**: **Built**: submitted to Microsoft (pull request 15880), not merged
+- **Find us by searching inside Sentinel's Content hub**: **Coming**: not showing yet when we checked on December 17, 2026. The same solution is live: [install it from Microsoft Marketplace](/siem/sentinel-content-hub/)
 - **Related cases on Defender XDR without Sentinel** (Microsoft Graph): **Planned**: design only
 
 ### Why each line sits where it does

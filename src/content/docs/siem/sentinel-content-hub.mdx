@@ -1,19 +1,21 @@
 ---
-title: Sentinel Content hub solution (submitted)
-description: The DugganUSA Threat Intelligence solution for the Microsoft Sentinel Content hub. Submitted to Microsoft on December 4, 2026 and waiting for review; use Deploy to Azure today.
+title: Sentinel solution in Microsoft Marketplace
+description: The DugganUSA Threat Intelligence solution for the Microsoft Sentinel Content hub. Live in Microsoft Marketplace since December 17, 2026.
 sidebar:
   order: 2
   badge:
-    text: Submitted
-    variant: note
+    text: Live
+    variant: success
 ---
 
 import Shot from '../../../components/Shot.astro';
 
 **Not sure you're ready? [Run the 2-minute check](/siem/am-i-ready/).**
 
-:::caution[Submitted to Microsoft, waiting for review: use Deploy to Azure today]
-We sent the **DugganUSA Threat Intelligence** solution to Microsoft on December 4, 2026 ([pull request #15880](https://github.com/Azure/Azure-Sentinel/pull/15880)). Microsoft reviews it before it appears in the Content hub. Until it is, searching the Content hub for "DugganUSA" finds nothing. **To connect today, use [Deploy to Azure](/siem/sentinel/)**: it creates the same connection. This page describes the solution so you know what to expect, and we will update it when the listing is live.
+:::tip[Live in Microsoft Marketplace since December 17, 2026]
+Install **DugganUSA Threat Intelligence for Microsoft Sentinel** from [our Marketplace listing](https://marketplace.microsoft.com/en-us/product/dugganusa.azure-sentinel-solution-dugganusa): select **Get it now** and choose your Sentinel workspace.
+
+**Searching inside Sentinel may not find it yet.** When we checked our own workspace on December 17, 2026, the Content hub did not show it. Use the Marketplace link until it does.
 :::
 
 ## What the solution adds
@@ -31,13 +33,15 @@ No. The solution is free to install and works with any DugganUSA key, Free inclu
 
 ## If you already used Deploy to Azure
 
-You do not need to do anything. When the solution is listed you can install it for the rules, hunting queries and workbook. Do **not** create a second connection from its connector page: Sentinel rejects it with `There are two connectors with different names and the same kind and context ID.` That message means you are already connected and nothing changed.
+You do not need to do anything. You can install the solution for the rules, hunting queries and workbook. Do **not** create a second connection from its connector page: Sentinel rejects it with `There are two connectors with different names and the same kind and context ID.` That message means you are already connected and nothing changed.
 
-## Steps (once the solution is listed)
+## Steps
 
 These steps are written against the Microsoft Defender portal, where Sentinel now lives. The Azure portal has the same pages under **Microsoft Sentinel**.
 
 ### 1. Install the solution
+
+From [the Marketplace listing](https://marketplace.microsoft.com/en-us/product/dugganusa.azure-sentinel-solution-dugganusa), select **Get it now** and follow the form. Or, once the Content hub shows it:
 
 1. Go to [security.microsoft.com](https://security.microsoft.com).
 2. In the left menu, select **Microsoft Sentinel > Content management > Content hub**.
