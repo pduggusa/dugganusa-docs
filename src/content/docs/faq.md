@@ -26,6 +26,18 @@ Small and mid-size defenders, people building with AI agents, and anyone who nee
 
 The free tier is real and stays free. Paid tiers raise volume and add full context. Current limits and prices are live at [/api/v1/billing/prices](https://analytics.dugganusa.com/api/v1/billing/prices) and on the [plans page](/account/plans/).
 
+## Can I evaluate it before paying?
+
+Yes, and we would rather you did. Feed files and TAXII pulls do not use up the free tier's daily queries, so you can run the feed in your SIEM or firewall for weeks and judge it on what it catches. If a trial needs more, email butterbot@dugganusa.com and say what you are testing.
+
+## When does a key get switched off?
+
+After 30 days unused (free and complimentary keys only, never paid subscriptions), for fake sign-ups, or when you replace it. Details on [Authentication](/authentication/#when-we-switch-a-key-off).
+
+## Whose data is it?
+
+Yours, on every tier. The feed comes to you and your own tools do the matching, so your logs never leave your network and we never see what you match.
+
 ## How do I sign up?
 
 Get a free API key at [analytics.dugganusa.com/stix/register](https://analytics.dugganusa.com/stix/register). One key works across the feed, the API, the MCP servers and the Checks Action. The [quickstart](/quickstart/) takes about five minutes.

@@ -49,3 +49,14 @@ The MCP servers and the account endpoints accept the header only.
 ## Rotate or revoke
 
 A key is per person and revocable. If one leaks, delete it with `DELETE /api/v1/api-keys/self` (Bearer the old key) and register again. See [API keys](/account/keys/).
+
+## When we switch a key off
+
+Four cases, the same for everyone. Tough, but fair:
+
+- **Unused for 30 days.** A free or complimentary key nobody has used for 30 days is switched off. An open key nobody uses is risk with no benefit. Register again any time; it takes a minute.
+- **Never for paying customers going quiet.** A key with a paid subscription, through Stripe or Microsoft Marketplace, is never switched off for being idle.
+- **Fake sign-ups.** If the welcome email bounces, or the key belongs to a batch of throwaway registrations, it is switched off and that address cannot register again.
+- **When you replace it.** Rotating or deleting your key switches the old one off.
+
+Think we got yours wrong? Email butterbot@dugganusa.com and a person will look.
