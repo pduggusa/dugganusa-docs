@@ -5,6 +5,12 @@ description: Changes to the API, feeds and MCP servers that affect integrations.
 
 Corrections, including our own mistakes, are also published at [analytics.dugganusa.com/updates](https://analytics.dugganusa.com/updates).
 
+## 2026-12-25
+
+- **Price policy written down.** An Enterprise annual plan keeps its price for the full term, including through any sale; other plans keep their price for the period paid, and any change applies at renewal with an email first. Regional card prices stay automatic. [Price policy](/account/plans/#price-policy).
+- **The DUSA platform is for sale.** Nothing changes for your integration: same endpoints, same keys. [Why](https://www.dugganusa.com/post/christmas-eve-ghosts-would-you-have-been-fine).
+- **Holidays:** people off until New Year's; Butterbot answers mail and the feeds run as usual.
+
 ## 2026-12-17
 
 - **Correction, AI Pack 0.3.1: our edge is not your network.** The AI Pack could tell you a case was safe, and suggest closing it, because *our* edge had blocked the address. That was true for our own sites and wrong for yours. It now says what is known about the address and what your own logs still have to show.

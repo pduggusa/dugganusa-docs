@@ -26,6 +26,14 @@ Small and mid-size defenders, people building with AI agents, and anyone who nee
 
 The free tier is real and stays free. Paid tiers raise volume and add full context. Current limits and prices are live at [/api/v1/billing/prices](https://analytics.dugganusa.com/api/v1/billing/prices) and on the [plans page](/account/plans/).
 
+## Will the price go up?
+
+Today's prices are launch prices. An Enterprise annual plan keeps its price for the full term, including through any sale of the platform. Other plans keep their price for the period you have paid for, and any change applies at renewal with an email first. Card prices are lower in 73 countries, automatically. [Price policy](/account/plans/#price-policy).
+
+## Is DugganUSA for sale?
+
+The DUSA platform is, as of December 25, 2026. The service keeps running. [Why it is worth buying](https://www.dugganusa.com/post/christmas-eve-ghosts-would-you-have-been-fine); inquiries to butterbot@dugganusa.com.
+
 ## Can I evaluate it before paying?
 
 Yes, and we would rather you did. Feed files and TAXII pulls do not use up the free tier's daily queries, so you can run the feed in your SIEM or firewall for weeks and judge it on what it catches. If a trial needs more, email butterbot@dugganusa.com and say what you are testing.

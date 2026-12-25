@@ -7,6 +7,21 @@ sidebar:
 
 Prices, annual options and current offers: [analytics.dugganusa.com/pricing](https://analytics.dugganusa.com/pricing). Card checkout charges less in 73 countries: [every country's price, and a calculator](/defender-sentinel/prices/). You can also buy on your Microsoft bill, through [Microsoft Marketplace](https://marketplace.microsoft.com/en-us/product/dugganusa.dugganusa-threat-intel), at list price.
 
+## Price policy
+
+*Updated 2026-12-25.*
+
+- **These are launch prices.** The live figures are always at `GET /api/v1/billing/prices`.
+- **An Enterprise annual plan keeps its price for the full term**, including through any sale of the platform. That is the one plan with a written price lock.
+- **Every other plan keeps its price for the period you have paid for.** If a price changes, it applies from your next renewal, and we email you before it takes effect.
+- **Regional prices are automatic** when you pay by card: the price follows the country you connect from, with no code to type. [Every country's price](/defender-sentinel/prices/). Microsoft Marketplace sets its own prices.
+
+## The platform is for sale
+
+As of December 25, 2026, the DUSA platform (the threat feed, Edge Shield, Jeevesus, Dredd and Butterbot) is for sale. The service keeps running and your key keeps working. Why we think it is worth buying: [what our free list stopped on Christmas Eve, and how we counted](https://www.dugganusa.com/post/christmas-eve-ghosts-would-you-have-been-fine). Inquiries: butterbot@dugganusa.com.
+
+**Holidays:** the people are off until New Year's. Butterbot answers mail and the feeds run as usual.
+
 ## Limits by plan
 
 | | Free | Pro | Enterprise |
