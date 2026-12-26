@@ -164,7 +164,7 @@ First Look, the rules, the hunting queries, the custom detections, related cases
 - **Revoke the key** from your DugganUSA dashboard or by email; every call stops at once.
 - **Send less**: lower `MaxIndicators`, list your domains in `SkipDomains`, set `RelatedLookbackDays=0`, use `DUSA-AI-Summary` rather than `DUSA-AI-Analyst`, with your own instructions if you want no call to us (or no AI Pack at all), never deploy report-hit.
 - **Use separate keys** for the feed and the playbooks if you want to stop one without the other.
-- **Ask us to delete** what we hold about your key (counters, page-view rows, feed hits): email patrick@dugganusa.com with the subject "Data Request". Governing documents: our [privacy policy](https://www.dugganusa.com/post/dugganusa-privacy-policy) and [terms](https://analytics.dugganusa.com/terms).
+- **Ask us to delete** what we hold about your key (counters, page-view rows, feed hits): email security@dugganusa.com. Governing documents: our [privacy policy](https://www.dugganusa.com/post/dugganusa-privacy-policy) and [terms](https://analytics.dugganusa.com/terms).
 
 Corrected 2026-12-14: version references updated (current release 1.16.2; user agents as the templates send them today, DUSA-Enrich-Incident/1.10.0 and DUSA-Report-Hit/1.9.1).
 

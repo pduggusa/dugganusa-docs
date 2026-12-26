@@ -64,7 +64,7 @@ This one is easy to miss. With a **Global** model deployment, Microsoft can proc
 | Do you receive personal data? | No names, mailboxes or devices. An IP address can count as personal data under GDPR. Lookups send public addresses from your cases, and private ones are never sent |
 | Where is DugganUSA's service? | Azure, Central US. Requests pass through Cloudflare's worldwide network |
 | Do you store what we look up? | The enrichment lookup's value is not stored against your key. The exceptions are on the [line-by-line page](/defender-sentinel/data-sovereignty/) |
-| Can we have our records deleted? | Yes. Email patrick@dugganusa.com with the subject "Data Request" |
+| Can we have our records deleted? | Yes. Email security@dugganusa.com |
 | Can we stop it? | Yes, at once. Remove the playbook or revoke the key. Everything in your tenant stays yours |
 | Is there a list of companies you use? | Yes, in our [privacy policy](https://www.dugganusa.com/post/dugganusa-privacy-policy) |
 | Is there a data processing agreement? | **Not a standard one yet.** If you need one, ask us before you buy |
