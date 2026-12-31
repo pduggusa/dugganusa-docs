@@ -16,7 +16,7 @@ This is the path to use today. Other Microsoft pages:
 | You want | Page |
 |---|---|
 | Connect Sentinel now | This page |
-| Install our rules, hunting queries and workbook from Microsoft Marketplace | [Sentinel solution](/siem/sentinel-content-hub/) |
+| Install our rules, hunting queries and workbook | [Sentinel solution](/siem/sentinel-content-hub/) |
 | Hunt and alert in Microsoft Defender XDR | [Defender XDR hunting and detections](/siem/defender-xdr/) |
 | Find our indicators in the Defender portal | [Our intel in Microsoft Defender](/siem/defender-threat-intelligence/) |
 | Look up every new incident's IPs, domains, URLs and hashes automatically | [Answer incidents automatically](/siem/enrich-incidents/) |
@@ -29,10 +29,10 @@ You need all four of these:
 
 1. **A Log Analytics workspace with Microsoft Sentinel turned on.**
 2. **Permission to deploy into that workspace's resource group.** Contributor or Owner on the resource group works. Narrower role combinations may work; we have not tested them.
-3. **A DugganUSA API key.** Register free at [analytics.dugganusa.com/stix/register](https://analytics.dugganusa.com/stix/register?utm_source=docs&utm_medium=siem-sentinel&utm_campaign=defender). The same key works for the feed, search and MCP servers. Keep it out of URLs, chat and tickets: you paste it into one masked field below and nowhere else.
+3. **A paid DugganUSA API key.** Sentinel collects the feed from Microsoft Azure, and free keys do not work from Azure (since December 31, 2026). [See plans](https://analytics.dugganusa.com/pricing?utm_source=docs&utm_medium=siem-sentinel&utm_campaign=defender). The same key works for the feed, search and MCP servers. Keep it out of URLs, chat and tickets: you paste it into one masked field below and nowhere else.
 4. **The resource group that holds your Sentinel workspace** (step 1).
 
-A free key allows 10 search queries a day and 24 feed pulls a day per collection. See [Quota and polling](#quota-and-polling).
+Every key gets 24 feed pulls a day per collection. See [Quota and polling](#quota-and-polling).
 
 ## Step 1: Find your workspace's resource group
 
@@ -100,7 +100,7 @@ ThreatIntelIndicators
 | summarize count() by tostring(split(ObservableKey, ':')[0])
 ```
 
-**Expected result:** one row per indicator type (`ipv4-addr`, `domain-name`, `url`, `file`, and others) with a count. On a free key the first poll brings about 1,000 objects; a paid key brings more. Any rows at all means the connection works.
+**Expected result:** one row per indicator type (`ipv4-addr`, `domain-name`, `url`, `file`, and others) with a count. Any rows at all means the connection works.
 
 **How much of our list you get:** up to 20,000 threats at a time on a paid key, not the full list. Our campaign research always goes first. The complete list is in the [CSV block lists and the STIX bundle](/feed/csv-blocklists/).
 
@@ -153,13 +153,13 @@ A full poll of 10,000 objects is 100 pages, so it costs 100 queries. A poll that
 
 | Plan | Daily quota | Full polls the quota covers per day |
 |---|---|---|
-| Free | 10 | None: one poll reaches about 1,000 objects. Poll once a day (`OnceADay`) |
+| Free | 10 | Does not work from Azure |
 | Pro | 2,000 | 20 |
 | Enterprise | 50,000 | 500 |
 
-Feed pulls have their own allowance of 24 a day per collection on every plan, so an hourly poll fits on a free key; before 2026-12-06 pulls counted as queries and a free hourly poller was refused about 14 times a day. Other tools polling the same collection with the same key share the 24.
+Feed pulls have their own allowance of 24 a day per collection on every plan, so an hourly poll fits every plan. Other tools polling the same collection with the same key share the 24.
 
-Free keys receive real-time data, the same indicators paid tiers receive. The difference is volume. Current plans: [Plans](/account/plans/).
+Free keys receive the same real-time indicators, but not from Azure. Current plans: [Plans](/account/plans/).
 
 ## Test the TAXII server yourself
 

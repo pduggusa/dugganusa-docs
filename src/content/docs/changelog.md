@@ -5,6 +5,11 @@ description: Changes to the API, feeds and MCP servers that affect integrations.
 
 Corrections, including our own mistakes, are also published at [analytics.dugganusa.com/updates](https://analytics.dugganusa.com/updates).
 
+## 2026-12-31
+
+- **Free keys no longer work from Microsoft Azure.** Sentinel's feed connection and our playbooks run in Azure, so they need Pro or Enterprise. The cost of free service to Azure customers does not fit our mission. Free keys still work from every other cloud and from your own network. [Plans](/account/plans/).
+- **We stopped selling through Microsoft Marketplace.** Payment is through Stripe. The Sentinel solution installs from [GitHub](https://github.com/pduggusa/dugganusa-sentinel#readme).
+
 ## 2026-12-25
 
 - **Price policy written down.** An Enterprise annual plan keeps its price for the full term, including through any sale; other plans keep their price for the period paid, and any change applies at renewal with an email first. Regional card prices stay automatic. [Price policy](/account/plans/#price-policy).

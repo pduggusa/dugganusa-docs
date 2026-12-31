@@ -13,7 +13,7 @@ cases. That keeps two things small: what of yours we have to protect, and what a
 | About you | Where it lives |
 |---|---|
 | **Account email, API key record, usage** | Our Azure tenant. Per call we also log the time, path, user agent and a daily-rotating fingerprint of the calling address. Every byte, per component, is on [What we give, what we take](/defender-sentinel/data-sovereignty/). |
-| **Payment card data** | **Never on our systems.** You pay through Stripe-hosted checkout, or on your Microsoft invoice through Azure Marketplace. |
+| **Payment card data** | **Never on our systems.** You pay through Stripe-hosted checkout. |
 | **Your logs, alerts, cases, files** | **Never sent to us.** Our playbooks run in your tenant. They do send us the one address, domain or file hash being looked up, because that is how a lookup works. [The full list](/defender-sentinel/data-sovereignty/). |
 
 ## Here's proof

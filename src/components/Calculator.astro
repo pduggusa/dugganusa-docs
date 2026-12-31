@@ -7,8 +7,8 @@ import { REGIONS } from '../lib/cost-calc.js';
 	<form class="dc-form" onsubmit="return false">
 		<label>Country
 			<select name="country">
-				{countries.map((c) => <option value={c.code} data-discount={c.discount} data-market={c.marketplace ? '1' : '0'} selected={c.code === 'US'}>{c.name}</option>)}
-				<option value="other" data-discount="0" data-market="0">Another country</option>
+				{countries.map((c) => <option value={c.code} data-discount={c.discount} selected={c.code === 'US'}>{c.name}</option>)}
+				<option value="other" data-discount="0">Another country</option>
 			</select>
 		</label>
 		<label>Plan
@@ -16,9 +16,6 @@ import { REGIONS } from '../lib/cost-calc.js';
 		</label>
 		<label>Pay
 			<select name="term"><option value="month">Monthly</option><option value="year">Yearly</option></select>
-		</label>
-		<label>Pay with
-			<select name="pay"><option value="card">Card</option><option value="marketplace">Microsoft bill (Marketplace)</option></select>
 		</label>
 		<label>Cases a month, all workspaces
 			<input name="cases" type="number" min="0" max="1000000" step="1" value="150" inputmode="numeric" />
@@ -67,11 +64,9 @@ import { REGIONS } from '../lib/cost-calc.js';
 			const c = el('country').selectedOptions[0];
 			const free = el('plan').value === 'free';
 			const sentinel = el('region').value !== 'none';
-			const sold = c.dataset.market === '1';
-			const viaMs = el('pay').value === 'marketplace' && sold && !free;
 			for (const n of ['summary', 'analyst']) el(n).disabled = free || !sentinel;
 			const i = {
-				plan: el('plan').value as keyof typeof PLANS, term: el('term').value, pay: viaMs ? 'marketplace' : 'card', discount: Number(c.dataset.discount),
+				plan: el('plan').value as keyof typeof PLANS, term: el('term').value, pay: 'card', discount: Number(c.dataset.discount),
 				region: el('region').value, cases: el('cases').value, workspaces: el('workspaces').value, summary: el('summary').checked, analyst: el('analyst').checked,
 			};
 			const r = estimate(i);
@@ -81,14 +76,12 @@ import { REGIONS } from '../lib/cost-calc.js';
 			set('total', span(r.total));
 			const go = root.querySelector<HTMLAnchorElement>('[data-o="go"]')!;
 			const tag = '?utm_source=docs&utm_medium=calculator&utm_campaign=prices';
-			go.href = free ? `https://analytics.dugganusa.com/stix/register${tag}` : viaMs ? 'https://marketplace.microsoft.com/en-us/product/dugganusa.dugganusa-threat-intel' : `https://analytics.dugganusa.com/pricing${tag}`;
-			go.textContent = free ? 'Get a free key' : viaMs ? 'Buy on Microsoft Marketplace' : `Buy ${i.plan === 'pro' ? 'Pro' : 'Enterprise'} by card`;
+			go.href = free ? `https://analytics.dugganusa.com/stix/register${tag}` : `https://analytics.dugganusa.com/pricing${tag}`;
+			go.textContent = free ? 'Get a free key' : `Buy ${i.plan === 'pro' ? 'Pro' : 'Enterprise'} by card`;
 			root.querySelector<HTMLElement>('.dc-free')!.hidden = free;
 			const notes: string[] = [];
 			if (r.regional && !free) notes.push(`${c.textContent} pays ${r.regional}% less by card.`);
-			if (el('pay').value === 'marketplace' && !sold && !free) notes.push('Marketplace does not sell our plans there, so this shows the card price.');
-			if (viaMs && i.discount) notes.push(`Marketplace charges list price today. By card it is ${i.discount}% less.`);
-			if (free && sentinel) notes.push('The AI needs Pro or Enterprise.');
+			if (free && sentinel) notes.push('Sentinel needs Pro or Enterprise: free keys do not work from Azure.');
 			if (!sentinel) notes.push('Block lists in Defender add nothing to your Microsoft bill. Case notes and AI need Sentinel.');
 			else if (!r.fits) notes.push(`That is up to ${r.lookupsPerDay.toLocaleString('en-US')} lookups a day, more than any plan includes. Talk to us.`);
 			else if (r.fits !== i.plan && (PLANS[r.fits as keyof typeof PLANS].lookups > PLANS[i.plan].lookups)) notes.push(Number(i.workspaces) > 1 ? 'Managing clients? One Enterprise plan covers them all.' : `${PLANS[r.fits as keyof typeof PLANS].name} fits this better: up to ${r.lookupsPerDay.toLocaleString('en-US')} lookups a day.`);

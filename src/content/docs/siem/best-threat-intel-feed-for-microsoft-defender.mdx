@@ -9,7 +9,7 @@ import { Badge } from '@astrojs/starlight/components';
 
 **Short answer:** the best feed is the one that plugs straight into Defender and Sentinel, tells you how sure it is about every indicator, says where each one came from, fixes its mistakes in public, and costs what your shop can pay. Test it on your own data before you pay anything. Any honest vendor will let you, including us.
 
-**No budget?** Turn on Microsoft's own threat intelligence first. Then add one free feed that connects over TAXII. Ours is one: a free key can poll it every hour.
+**No budget?** Turn on Microsoft's own threat intelligence first. Then add one free feed that connects over TAXII. Ours is free for Defender when you load it from your own computer. For Sentinel it needs a paid plan, because free keys do not work from Azure.
 
 ## Seven questions to ask any feed
 
@@ -38,7 +38,7 @@ We sit on top of Microsoft's free intel, not instead of it. New to us? [Who we a
 <a href="https://cloudsecurityalliance.org/star/registry/dugganusa-llc/services/dusa-for-microsoft-defender"><Badge text="CSA STAR Level 1" variant="success" /></a> <a href="https://cloudsecurityalliance.org/star/registry/dugganusa-llc/services/dusa-for-microsoft-defender"><Badge text="CSA STAR for AI Level 1" variant="success" /></a>
 
 
-- **Plugs in:** Microsoft's built-in TAXII connector, with [one-click Deploy to Azure](/siem/sentinel/). Our Sentinel solution is [live in Microsoft Marketplace](/siem/sentinel-content-hub/).
+- **Plugs in:** Microsoft's built-in TAXII connector, with [one-click Deploy to Azure](/siem/sentinel/). Our [Sentinel solution](/siem/sentinel-content-hub/) adds rules and a workbook.
 - **Confidence on every indicator,** capped at 95, because nothing is 100.
 - **Source on every indicator.** Our own sensors and research are labeled as ours. Public lists we pass along are labeled as theirs, never as our own observations.
 - **On the CSA STAR Registry:** our Cloud Security Alliance [STAR Level 1 and STAR for AI Level 1 listing](https://cloudsecurityalliance.org/star/registry/dugganusa-llc/services/dusa-for-microsoft-defender) (listed December 4, 2026) answers 594 security questions in public, 283 for the cloud service and 311 for AI, including every one where the answer is no. Both are self-assessments, not audits.
@@ -48,7 +48,7 @@ We sit on top of Microsoft's free intel, not instead of it. New to us? [Who we a
 
 ## Don't trust us. Test it.
 
-1. Get a free key: [analytics.dugganusa.com/stix/register](https://analytics.dugganusa.com/stix/register?utm_source=docs&utm_medium=siem-best-threat-intel-feed-for-microsoft-defender&utm_campaign=defender).
+1. Get a key (free for Defender only; Sentinel needs [Pro](https://analytics.dugganusa.com/pricing)): [analytics.dugganusa.com/stix/register](https://analytics.dugganusa.com/stix/register?utm_source=docs&utm_medium=siem-best-threat-intel-feed-for-microsoft-defender&utm_campaign=defender).
 2. Check you're ready in two minutes: [Am I ready?](/siem/am-i-ready/)
 3. Connect it: [Deploy to Azure](/siem/sentinel/).
 4. After it's had a few days, see what it matched in your own traffic and DNS: [the workbook and hunting queries](/siem/sentinel-content-hub/).

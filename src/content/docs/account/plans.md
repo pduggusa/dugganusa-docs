@@ -5,7 +5,9 @@ sidebar:
   order: 2
 ---
 
-Prices, annual options and current offers: [analytics.dugganusa.com/pricing](https://analytics.dugganusa.com/pricing). Card checkout charges less in 73 countries: [every country's price, and a calculator](/defender-sentinel/prices/). You can also buy on your Microsoft bill, through [Microsoft Marketplace](https://marketplace.microsoft.com/en-us/product/dugganusa.dugganusa-threat-intel), at list price.
+Prices, annual options and current offers: [analytics.dugganusa.com/pricing](https://analytics.dugganusa.com/pricing). Card checkout charges less in 73 countries: [every country's price, and a calculator](/defender-sentinel/prices/). We take payment through Stripe only. We no longer sell through Microsoft Marketplace.
+
+**Free keys do not work from Microsoft Azure (since December 31, 2026).** The cost of free service to Azure customers does not fit our mission. Free keys work from every other cloud and from your own network. Paid keys work everywhere. Need an exception? Ask us from the pricing page.
 
 ## Price policy
 
@@ -14,7 +16,7 @@ Prices, annual options and current offers: [analytics.dugganusa.com/pricing](htt
 - **These are launch prices.** The live figures are always at `GET /api/v1/billing/prices`.
 - **An Enterprise annual plan keeps its price for the full term**, including through any sale of the platform. That is the one plan with a written price lock.
 - **Every other plan keeps its price for the period you have paid for.** If a price changes, it applies from your next renewal, and we email you before it takes effect.
-- **Regional prices are automatic** when you pay by card: the price follows the country you connect from, with no code to type. [Every country's price](/defender-sentinel/prices/). Microsoft Marketplace sets its own prices.
+- **Regional prices are automatic** when you pay by card: the price follows the country you connect from, with no code to type. [Every country's price](/defender-sentinel/prices/).
 
 ## The platform is for sale
 

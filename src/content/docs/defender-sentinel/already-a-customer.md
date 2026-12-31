@@ -11,7 +11,7 @@ sidebar:
 |---|---|
 | A **free** key | Use it. The feed, the rules, the hunting queries and the workbook all work on Free |
 | **Pro or Enterprise, bought on Microsoft Marketplace** | Use the key you were shown when you activated. Do not buy again |
-| **Pro or Enterprise, paid by card or invoice** | Use the same key. Do not buy again on Marketplace |
+| **Pro or Enterprise, paid by card or invoice** | Use the same key. |
 | **No key yet** | [Get a free one](https://analytics.dugganusa.com/stix/register?utm_source=docs&utm_medium=already-a-customer&utm_campaign=defender). You can upgrade later |
 
 Your plan belongs to the key, not to the way you installed. [What each plan includes](/defender-sentinel/plans/).
@@ -28,7 +28,7 @@ Put the key in one place and let everything read it from there. Do not keep it i
 
 ## If you were given a new key
 
-Buying on Microsoft Marketplace upgrades your existing key when Microsoft confirms that your sign-in email is the one your key is registered to. Otherwise you get a new key, shown once. **Your old key keeps working, so nothing stops.** To move over:
+We stopped selling through Microsoft Marketplace on December 31, 2026. If you bought there and were given a new key, it was shown once. **Your old key keeps working, so nothing stops.** To move over:
 
 1. **Playbooks:** in the Key Vault, open the `dugganusa-api-key` secret and select **New version**. Save the new key there. The playbooks use it from their next run.
 2. **The feed:** on the **Threat Intelligence - TAXII** connector page, delete the DugganUSA entry, then [connect again](/siem/sentinel/) with the new key. Indicators you already have stay in your workspace.
@@ -37,7 +37,7 @@ Buying on Microsoft Marketplace upgrades your existing key when Microsoft confir
 
 ## If you already used Deploy to Azure
 
-You are connected. You can also install [our Sentinel solution](/siem/sentinel-content-hub/), live in Microsoft Marketplace since December 17, 2026, for the rules, hunting queries and workbook. Do not make a second feed connection: Sentinel allows one, and refuses another with a message about two connectors with the same kind and context ID. That message means you are already connected and nothing changed.
+You are connected. You can also install [our Sentinel solution](/siem/sentinel-content-hub/) for the rules, hunting queries and workbook. Do not make a second feed connection: Sentinel allows one, and refuses another with a message about two connectors with the same kind and context ID. That message means you are already connected and nothing changed.
 
 ## Service providers
 

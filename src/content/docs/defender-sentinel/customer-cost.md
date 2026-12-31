@@ -155,7 +155,7 @@ In West Europe the feed line becomes $5.59 instead of $4.30; Logic Apps and Azur
 | AI summary (optional; needs Pro) | $0.88 | $1.10 |
 | **Total** | **about $4.40** (no AI) | **about $6.55** (with AI) |
 
-DugganUSA plan: **Free** covers 25 lookups a day, which is 5 incidents only if you set `MaxIndicators` to 5 or fewer; at the default of 10, use Pro.
+DugganUSA plan: **Pro**. The playbook runs in Azure, and free keys do not work from there.
 
 ### D. MSSP, per client workspace, 20 incidents a day
 

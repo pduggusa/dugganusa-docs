@@ -63,7 +63,7 @@ The rest of this page takes each kind of reader in turn.
 - **Nothing for Entra Application Proxy** or the published internal apps behind it.
 - **Domain controls are not ours to fix, but worth fixing:** more than one admin with MFA on the domain registrar account, and DNSSEC and CAA records where the registrar and DNS host support them. Good mail authentication does not protect a domain whose registrar login is a single point of failure.
 
-**What it costs them:** DugganUSA **Free**, $0. Microsoft: **no extra charge** for custom indicators or block-list entries, and **no Azure cost at all**. The only cost is wherever they run the two scripts: a machine they already own, or a small scheduled job (not measured by us). Their time: an afternoon to set up both scripts on a schedule, then a weekly look at what the alerts flagged before switching to block.
+**What it costs them:** DugganUSA **Free**, $0. Microsoft: **no extra charge** for custom indicators or block-list entries, and **no Azure cost at all**. The only cost is wherever they run the two scripts: a machine they already own, or a small scheduled job outside Azure (not measured by us). Their time: an afternoon to set up both scripts on a schedule, then a weekly look at what the alerts flagged before switching to block.
 
 **Free first, Pro when they outgrow it.** Free gives 10 search queries a day, which is plenty for an occasional "is this address bad?". When someone starts looking addresses up every day, or wants the full answer (confidence, family, neighbours, what it did at our edge) instead of a verdict, Pro is $99 a month.
 
@@ -99,7 +99,7 @@ The next three readers are the upgrade path: the same tools, plus Sentinel, plus
 
 **What it costs them (50 incidents a day):**
 
-- DugganUSA: **Pro**. 50 incidents with up to 10 indicators each is up to 500 lookups a day, well inside Pro's 2,000. Free's 25 a day would cover two or three incidents.
+- DugganUSA: **Pro**. 50 incidents with up to 10 indicators each is up to 500 lookups a day, well inside Pro's 2,000. Free keys do not work here, because the playbook runs in Azure.
 - Microsoft: roughly **$4 to $26 a month** (East US list prices) on top of what they already pay, depending on region and on whether the AI Pack summary is on. Breakdown: [worked example B](/defender-sentinel/customer-cost/#b-soc-on-sentinel-50-incidents-a-day).
 - Their Microsoft licence is the bigger number by far: at 2,500 seats, E5 lists at $150,000 a month. On E5 or E7 they also get Security Copilot units and a Sentinel data grant that can cover sign-in logs, but **not** our feed. See [By Microsoft licence](/defender-sentinel/by-licence/).
 

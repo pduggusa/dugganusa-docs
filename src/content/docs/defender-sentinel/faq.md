@@ -26,7 +26,7 @@ Sentinel, the enrich playbook and related cases are worth it only when someone's
 
 - **Microsoft:** no extra charge for Defender custom indicators or Exchange block-list entries, and no Azure resources are involved.
 - **DugganUSA:** both syncs fit Free's 24 feed pulls a day per file, so Free is enough.
-- **Where the scripts run:** a machine you already own, or a scheduled job (the Defender sync needs Node 18; the Exchange sync needs PowerShell 7).
+- **Where the scripts run:** a machine you already own, or a scheduled job outside Azure. Free keys do not work from Azure (the Defender sync needs Node 18; the Exchange sync needs PowerShell 7).
 - **When to pay:** Pro, $99 a month, when 10 search queries a day is not enough or you want the full answer on each address.
 
 ### Does it work with Business Premium (Defender for Business)?
@@ -224,11 +224,11 @@ We are a small company, and we would rather say so than promise round-the-clock 
 
 ### Is it available in Azure Marketplace?
 
-**Not live yet.** Until it is, install from our [public repository](https://github.com/pduggusa/dugganusa-sentinel) and buy plans at [analytics.dugganusa.com/pricing](https://analytics.dugganusa.com/pricing?utm_source=docs&utm_medium=defender-sentinel-faq&utm_campaign=defender).
+**No.** We stopped selling through Microsoft Marketplace on December 31, 2026. Install from our [public repository](https://github.com/pduggusa/dugganusa-sentinel) and buy plans at [analytics.dugganusa.com/pricing](https://analytics.dugganusa.com/pricing?utm_source=docs&utm_medium=defender-sentinel-faq&utm_campaign=defender).
 
 ### Microsoft MVPs
 
-Microsoft MVPs: email butterbot@dugganusa.com from your MVP profile address (or include your MVP profile link) for a free Pro key. You can also request a private offer from [our Microsoft Marketplace listing](https://marketplace.microsoft.com/en-us/product/dugganusa.azure-sentinel-solution-dugganusa).
+Microsoft MVPs: email butterbot@dugganusa.com from your MVP profile address (or include your MVP profile link) for a free Pro key.
 
 ## For the security reviewer
 

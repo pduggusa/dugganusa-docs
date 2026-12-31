@@ -22,7 +22,7 @@ We're a feed, so we never ask for access to your network, your logs or your case
 
 | What | Where to look | What it does not mean |
 |---|---|---|
-| **Our Microsoft Sentinel solution is live** | [Microsoft Marketplace](https://marketplace.microsoft.com/en-us/product/dugganusa.azure-sentinel-solution-dugganusa) | It passed Microsoft's certification to be listed. That is not an endorsement. |
+| **Microsoft merged our Sentinel solution** | [Pull request 15880](https://github.com/Azure/Azure-Sentinel/pull/15880) | They reviewed the code and accepted it. That is not an endorsement. |
 | **594 security questions, answered in public** | [Cloud Security Alliance STAR registry](https://cloudsecurityalliance.org/star/registry/dugganusa-llc) | These are self-assessments, not audits. |
 | **Our labelling method has a DOI** | [Zenodo, 10.5281/zenodo.25168510](https://doi.org/10.5281/zenodo.25168510) | It is archived and citable, not peer reviewed. |
 | **The detection rules are open** | [GitHub](https://github.com/pduggusa/dugganusa-sentinel) | Read them before you run them. |
@@ -48,7 +48,7 @@ We're a feed, so we never ask for access to your network, your logs or your case
 ## Test us in an afternoon
 
 1. [Get a free key](https://analytics.dugganusa.com/stix/register?utm_source=docs&utm_medium=trust&utm_campaign=defender). No card.
-2. [Connect it to Microsoft Sentinel](/siem/sentinel/). A free key can poll the feed every hour.
+2. [Connect it to Microsoft Sentinel](/siem/sentinel/). Sentinel runs in Azure, so this step needs a paid plan. A free key works from your own network, for example in a firewall or Splunk.
 3. After a few days, look at what it matched in your own logs. [Here is how to score it](/test-us/), and when not to buy.
 4. Not for you? [How to fire us](/test-us/#how-to-fire-us). We won't make a scene.
 

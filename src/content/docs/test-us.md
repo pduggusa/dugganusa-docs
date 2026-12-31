@@ -77,7 +77,7 @@ This proves the path our feed uses. It works the same for any list, not only our
 Any time. You don't have to tell us why.
 
 1. In Sentinel, open **Data connectors**, then **Threat Intelligence - TAXII**, and delete our connection. If you use our scripts instead, stop the schedule.
-2. If you pay us, cancel where you bought it: the Azure portal for Marketplace, or your billing page for a card.
+2. If you pay us, cancel on your billing page.
 
 | You keep | You lose |
 |---|---|

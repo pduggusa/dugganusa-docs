@@ -12,7 +12,7 @@ You can stop at any step and keep everything you have. Nobody has to use AI. The
 | **Good for** | Small IT teams with Defender and no Sentinel | Teams that work cases and want fixed, predictable logic | Teams that want a first draft written on every case |
 | **What happens** | Known-bad addresses and files raise alerts on your computers | The feed, the rules, and our answer written on each case | All of that, plus a short summary and one suggested next step |
 | **AI** | None | None | Your own Azure OpenAI model. It writes a comment and never closes a case |
-| **Our plan** | Free to start | Free to start, Pro for full answers | Pro ($99 a month) or Enterprise ($995 a month) |
+| **Our plan** | Free to start | Pro ($99 a month) | Pro ($99 a month) or Enterprise ($995 a month) |
 | **Microsoft costs** | $0 beyond your Defender licence | Sentinel and Logic Apps usage | The same, plus your model's usage |
 
 Put in your own numbers: [the calculator](/tools/#what-will-it-cost-me). What Microsoft charges, with worked examples: [What it costs you to run](/defender-sentinel/customer-cost/).
@@ -33,7 +33,7 @@ Put in your own numbers: [the calculator](/tools/#what-will-it-cost-me). What Mi
 
 This is the normal install. The public pack contains no AI at all.
 
-1. [Get a free key](https://analytics.dugganusa.com/stix/register?utm_source=docs&utm_medium=get-started&utm_campaign=sentinel).
+1. [Choose a paid plan](https://analytics.dugganusa.com/pricing?utm_source=docs&utm_medium=get-started&utm_campaign=defender). Sentinel collects the feed from Microsoft Azure, and free keys do not work from Azure.
 2. Connect the feed: [Microsoft Sentinel guide](/siem/sentinel/).
 3. Add the enrichment playbook: [Answer incidents automatically](/siem/enrich-incidents/).
 4. Add the rules: [START-HERE](https://github.com/pduggusa/dugganusa-sentinel/blob/main/docs/START-HERE.md) lists every Deploy to Azure button in order, with a check that each one worked.
@@ -44,7 +44,7 @@ Wait for one real case and read the comment. If it helps, you are done.
 
 Do step 2 first. The AI Pack reads the comment the enrichment playbook writes.
 
-1. **Have a Pro or Enterprise key.** Buy through [Microsoft Marketplace](https://marketplace.microsoft.com/en-us/product/dugganusa.dugganusa-threat-intel) on your Microsoft bill, or by card on our [pricing page](https://analytics.dugganusa.com/pricing?utm_source=docs&utm_medium=get-started&utm_campaign=ai-pack).
+1. **Have a Pro or Enterprise key.** Buy by card on our [pricing page](https://analytics.dugganusa.com/pricing?utm_source=docs&utm_medium=get-started&utm_campaign=ai-pack).
 2. **Have a model.** Use an Azure OpenAI deployment you own. Must your data stay in the EU? Read [this first](/defender-sentinel/gdpr-and-sovereignty/#choose-where-your-ai-model-runs).
 3. **Ask for your links.** Run this with your key. Never put the key in a web address.
 

@@ -1,6 +1,6 @@
 ---
-title: Sentinel solution in Microsoft Marketplace
-description: The DugganUSA Threat Intelligence solution for the Microsoft Sentinel Content hub. Live in Microsoft Marketplace since December 17, 2026.
+title: Sentinel solution
+description: The DugganUSA Threat Intelligence solution for Microsoft Sentinel, with rules, hunting queries and a workbook. Install it from GitHub.
 sidebar:
   order: 2
   badge:
@@ -12,10 +12,8 @@ import Shot from '../../../components/Shot.astro';
 
 **Not sure you're ready? [Run the 2-minute check](/siem/am-i-ready/).**
 
-:::tip[Live in Microsoft Marketplace since December 17, 2026]
-Install **DugganUSA Threat Intelligence for Microsoft Sentinel** from [our Marketplace listing](https://marketplace.microsoft.com/en-us/product/dugganusa.azure-sentinel-solution-dugganusa): select **Get it now** and choose your Sentinel workspace.
-
-**Searching inside Sentinel may not find it yet.** When we checked our own workspace on December 17, 2026, the Content hub did not show it. Use the Marketplace link until it does.
+:::note[Changed December 31, 2026]
+We no longer offer this through Microsoft Marketplace. Install it from [our GitHub page](https://github.com/pduggusa/dugganusa-sentinel#readme) instead. If you already installed it, nothing changes.
 :::
 
 ## What the solution adds
@@ -29,7 +27,7 @@ The solution is partner-supported: DugganUSA supports it, not Microsoft.
 
 ## Do I have to buy something first?
 
-No. The solution is free to install and works with any DugganUSA key, Free included. If you already bought Pro or Enterprise, on Microsoft Marketplace or by card, use that key and do not buy again. [Already a customer?](/defender-sentinel/already-a-customer/)
+Not to install it. The feed it reads needs a paid key, because Sentinel runs in Azure and free keys do not work from there. If you already have Pro or Enterprise, use that key and do not buy again. [Already a customer?](/defender-sentinel/already-a-customer/)
 
 ## If you already used Deploy to Azure
 
@@ -41,15 +39,9 @@ These steps are written against the Microsoft Defender portal, where Sentinel no
 
 ### 1. Install the solution
 
-From [the Marketplace listing](https://marketplace.microsoft.com/en-us/product/dugganusa.azure-sentinel-solution-dugganusa), select **Get it now** and follow the form. Or, once the Content hub shows it:
-
-1. Go to [security.microsoft.com](https://security.microsoft.com).
-2. In the left menu, select **Microsoft Sentinel > Content management > Content hub**.
-3. In the search box, type `DugganUSA`.
-4. Select **DugganUSA Threat Intelligence** (provider DugganUSA), then **Install**.
-5. Wait for the status to change to **Installed**.
-
-<Shot file="contenthub-01-search-install.png" alt="Microsoft Sentinel Content hub with DugganUSA typed in the search box. The DugganUSA Threat Intelligence solution is selected and its details pane shows the provider DugganUSA and the Install button." />
+1. Open [our GitHub page](https://github.com/pduggusa/dugganusa-sentinel#readme) and find **Microsoft Sentinel Content hub solution**.
+2. Select its **Deploy to Azure** button and sign in.
+3. Pick the resource group and workspace that Sentinel uses, then **Review + create** and **Create**.
 
 ### 2. Open the connector
 
@@ -68,7 +60,7 @@ From [the Marketplace listing](https://marketplace.microsoft.com/en-us/product/d
 
 On the connector page you have two choices:
 
-- **Deploy to Azure** (recommended): select the button and fill in the same form as [step 3 of the Sentinel guide](/siem/sentinel/#step-3-fill-in-the-form): resource group, workspace **name** (not a display name), API key, **OnceADay** or **OnceAnHour** polling (both fit a free key), and the default 7-day import. Then **Review + create**, **Create**.
+- **Deploy to Azure** (recommended): select the button and fill in the same form as [step 3 of the Sentinel guide](/siem/sentinel/#step-3-fill-in-the-form): resource group, workspace **name** (not a display name), API key, **OnceADay** or **OnceAnHour** polling, and the default 7-day import. Then **Review + create**, **Create**.
 - **By hand**: the page lists the values to enter in Microsoft's **Threat Intelligence - TAXII** connector. They are the same values as [Set it up by hand](/siem/sentinel/#set-it-up-by-hand-instead).
 
 <Shot file="contenthub-04-connector-page.png" alt="The DugganUSA Threat Intelligence (via TAXII) connector page: description on the left, connection status and the Deploy to Azure button with the manual TAXII values on the right." />

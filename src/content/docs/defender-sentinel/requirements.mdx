@@ -137,6 +137,8 @@ From release 1.9.0, `GrantResponderRole=false` switches off every role assignmen
 
 ## What a Free key can and cannot do here
 
+**Free keys do not work from Microsoft Azure.** Sentinel's feed connection and the playbooks run in Azure, so they need Pro or Enterprise. The Free column applies to scripts you run on your own computer or outside Azure.
+
 | | Free | Pro | Enterprise |
 |---|---|---|---|
 | Feed pulls (TAXII polls, CSV files) | 24 a day per collection or file; past that, HTTP 429 | 24 a day per collection or file; past that, each pull uses a query | same as Pro |

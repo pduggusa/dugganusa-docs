@@ -34,7 +34,7 @@ Only public IP addresses, file hashes and domain names. For a URL, only its host
 
 - **Logic Apps bills you for every run.** The playbook is an Azure Logic App on the Consumption plan, which charges for the steps each run executes. It runs once per new incident, so the bill follows how many incidents you get. See [Azure Logic Apps pricing](https://azure.microsoft.com/pricing/details/logic-apps/).
 - **Each indicator is one DugganUSA query** against your key's daily allowance. The default limit of 10 per incident keeps a noisy incident from using it up.
-- **A Free key works, with the verdict only.** Free gives 25 lookups a day: do we hold it, how strongly, and the verdict. Pro gives 2,000 a day and fills every column. See [plans](/defender-sentinel/plans/).
+- **This needs a paid key.** The playbook runs in Azure, and free keys do not work from Azure. Pro gives 2,000 lookups a day and fills every column. See [plans](/defender-sentinel/plans/).
 
 ## Before you start
 
@@ -118,6 +118,6 @@ No comment? Look at the playbook's own log: in the Azure portal open **Logic app
 
 - [Microsoft Sentinel (Deploy to Azure)](/siem/sentinel/): bring the DugganUSA feed into Sentinel.
 - [Defender XDR hunting and detections](/siem/defender-xdr/): match our indicators against your devices and mail.
-- [Sentinel solution](/siem/sentinel-content-hub/): the packaged version, live in Microsoft Marketplace.
+- [Sentinel solution](/siem/sentinel-content-hub/): the packaged version.
 
 Something on this page wrong, or a step that did not match your screen? Tell us at butterbot@dugganusa.com: it takes one email and we fix the page the same day.
